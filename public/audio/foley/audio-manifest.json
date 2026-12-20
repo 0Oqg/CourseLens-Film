@@ -1,0 +1,725 @@
+{
+  "version": 1,
+  "fps": 30,
+  "source_manifest": "../sfx/audio-manifest.json",
+  "ffmpeg": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+  "measurement": "Offline PCM measurements. Sample peak is distinct from true peak. RMS is distinct from LUFS. Output container delay is accounted for during mastering.",
+  "assets": [
+    {
+      "id": "click",
+      "file": "click.wav",
+      "sha256": "24716fe27b0a1688fdd3c120f295a33374f0967ca6f927efca65d3e0099c651e",
+      "source": {
+        "id": "fs:687107",
+        "title": "Mouse 2 Button Fast Click",
+        "author": "aphom000",
+        "page_url": "https://freesound.org/people/aphom000/sounds/687107/",
+        "license": "CC0-1.0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "license_checked_at": "2026-12-20T17:31:34.576133+00:00",
+        "download_url": "https://cdn.freesound.org/previews/687/687107_11545182-hq.mp3",
+        "download_kind": "mp3-preview-hq",
+        "is_preview": true,
+        "file": "fs-687107.mp3",
+        "sha256": "87489f6452057091ef80f98aa84958d684def418806b9780b05e5ffaf13e728c",
+        "analysis": {
+          "codec": "mp3",
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 0.240917,
+          "sample_peak_dbfs": -9.776,
+          "rms_dbfs": -36.985,
+          "energy_window_seconds": 0.01,
+          "energy_peak_seconds": 0.145,
+          "active_start_seconds": 0.01,
+          "active_end_seconds": 0.24,
+          "activity_threshold_db_below_peak_rms": -40
+        }
+      },
+      "changes": [
+        {
+          "action": "decode_and_resample",
+          "input": "mp3-preview-hq",
+          "sample_rate": 48000,
+          "channels": 1
+        },
+        {
+          "action": "sample_peak_normalize",
+          "target_dbfs": -2.0,
+          "gain_db": 7.77587
+        },
+        {
+          "action": "quantize_and_write",
+          "codec": "pcm_s24le",
+          "container": "wav"
+        }
+      ],
+      "analysis": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 1,
+        "samples_per_channel": 11564,
+        "duration_seconds": 0.240916667,
+        "duration_frames": 8,
+        "sample_peak_dbfs": -2.0,
+        "rms_dbfs": -29.209232,
+        "energy_window_seconds": 0.01,
+        "energy_peak_seconds": 0.145,
+        "energy_peak_frames": 4.35,
+        "peak_window_rms_dbfs": -17.84369,
+        "activity_threshold_db_below_peak_rms": -40,
+        "active_start_seconds": 0.01,
+        "active_end_seconds": 0.24,
+        "sync_reference": "10 ms RMS maximum, center of the strongest window",
+        "sync_seconds": 0.145,
+        "sync_frames": 4.35
+      }
+    },
+    {
+      "id": "click2",
+      "file": "click2.wav",
+      "sha256": "07b4e5630d03771fceed41c481c653ba1145ccc6a4a6676da0f4f9aae68aae92",
+      "source": {
+        "id": "fs:596879",
+        "title": "AA Foley Mouse Click Central.wav",
+        "author": "Pepe827",
+        "page_url": "https://freesound.org/people/Pepe827/sounds/596879/",
+        "license": "CC0-1.0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "license_checked_at": "2026-12-20T17:31:34.583923+00:00",
+        "download_url": "https://cdn.freesound.org/previews/596/596879_10068370-hq.mp3",
+        "download_kind": "mp3-preview-hq",
+        "is_preview": true,
+        "file": "fs-596879.mp3",
+        "sha256": "8c1c3dd0daf632f78e9d630218709e9a9753ecdfe5dfa3ce6e17ea564dfd66f2",
+        "analysis": {
+          "codec": "mp3",
+          "sample_rate": 48000,
+          "channels": 2,
+          "duration_seconds": 0.334146,
+          "sample_peak_dbfs": -30.661,
+          "rms_dbfs": -53.418,
+          "energy_window_seconds": 0.01,
+          "energy_peak_seconds": 0.045,
+          "active_start_seconds": 0.0,
+          "active_end_seconds": 0.334146,
+          "activity_threshold_db_below_peak_rms": -40
+        }
+      },
+      "changes": [
+        {
+          "action": "decode_and_resample",
+          "input": "mp3-preview-hq",
+          "sample_rate": 48000,
+          "channels": 2
+        },
+        {
+          "action": "sample_peak_normalize",
+          "target_dbfs": -2.0,
+          "gain_db": 28.660564
+        },
+        {
+          "action": "quantize_and_write",
+          "codec": "pcm_s24le",
+          "container": "wav"
+        }
+      ],
+      "analysis": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "samples_per_channel": 16039,
+        "duration_seconds": 0.334145833,
+        "duration_frames": 11,
+        "sample_peak_dbfs": -2.0,
+        "rms_dbfs": -24.757754,
+        "energy_window_seconds": 0.01,
+        "energy_peak_seconds": 0.045,
+        "energy_peak_frames": 1.35,
+        "peak_window_rms_dbfs": -15.027769,
+        "activity_threshold_db_below_peak_rms": -40,
+        "active_start_seconds": 0.0,
+        "active_end_seconds": 0.334145833,
+        "sync_reference": "10 ms RMS maximum, center of the strongest window",
+        "sync_seconds": 0.045,
+        "sync_frames": 1.35
+      }
+    },
+    {
+      "id": "air",
+      "file": "air.wav",
+      "sha256": "b1fd44f0bca222d144d1cd8040a0c596053a499d9c4d027c8a7d28a97500c7d0",
+      "source": {
+        "id": "fs:878248",
+        "title": "UI Hover Micro Swish",
+        "author": "Qvantor",
+        "page_url": "https://freesound.org/people/Qvantor/sounds/878248/",
+        "license": "CC0-1.0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "license_checked_at": "2026-12-20T17:31:34.576133+00:00",
+        "download_url": "https://cdn.freesound.org/previews/878/878248_19512113-hq.mp3",
+        "download_kind": "mp3-preview-hq",
+        "is_preview": true,
+        "file": "fs-878248.mp3",
+        "sha256": "139400a14b62ba2dc238edfd7c8eed5e7710861cdbe8b1288670d8fb0b93a6b8",
+        "analysis": {
+          "codec": "mp3",
+          "sample_rate": 48000,
+          "channels": 2,
+          "duration_seconds": 0.215938,
+          "sample_peak_dbfs": -5.984,
+          "rms_dbfs": -27.822,
+          "energy_window_seconds": 0.01,
+          "energy_peak_seconds": 0.035,
+          "active_start_seconds": 0.0,
+          "active_end_seconds": 0.12,
+          "activity_threshold_db_below_peak_rms": -40
+        }
+      },
+      "changes": [
+        {
+          "action": "decode_and_resample",
+          "input": "mp3-preview-hq",
+          "sample_rate": 48000,
+          "channels": 2
+        },
+        {
+          "action": "sample_peak_normalize",
+          "target_dbfs": -2.0,
+          "gain_db": 3.984202
+        },
+        {
+          "action": "quantize_and_write",
+          "codec": "pcm_s24le",
+          "container": "wav"
+        }
+      ],
+      "analysis": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "samples_per_channel": 10365,
+        "duration_seconds": 0.2159375,
+        "duration_frames": 7,
+        "sample_peak_dbfs": -2.0,
+        "rms_dbfs": -23.837811,
+        "energy_window_seconds": 0.01,
+        "energy_peak_seconds": 0.035,
+        "energy_peak_frames": 1.05,
+        "peak_window_rms_dbfs": -13.262664,
+        "activity_threshold_db_below_peak_rms": -40,
+        "active_start_seconds": 0.0,
+        "active_end_seconds": 0.12,
+        "sync_reference": "10 ms RMS maximum, center of the strongest window",
+        "sync_seconds": 0.035,
+        "sync_frames": 1.05
+      }
+    },
+    {
+      "id": "keys",
+      "file": "keys.wav",
+      "sha256": "ff2413a7e775e4544c602a54dbf19acaafaa3f2a2a0c5841cd79958977cfac37",
+      "source": {
+        "id": "fs:786019",
+        "title": "keyboard typing",
+        "author": "miyuki.y",
+        "page_url": "https://freesound.org/people/miyuki.y/sounds/786019/",
+        "license": "CC0-1.0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "license_checked_at": "2026-12-20T17:31:40.448273+00:00",
+        "download_url": "https://cdn.freesound.org/previews/786/786019_16811179-hq.mp3",
+        "download_kind": "mp3-preview-hq",
+        "is_preview": true,
+        "file": "fs-786019.mp3",
+        "sha256": "e052fe6949b6e3deda0e7db2831a88adc496d779d54ecae8be3e46e7597a8f67",
+        "analysis": {
+          "codec": "mp3",
+          "sample_rate": 48000,
+          "channels": 2,
+          "duration_seconds": 3.673771,
+          "sample_peak_dbfs": -10.029,
+          "rms_dbfs": -36.647,
+          "energy_window_seconds": 0.01,
+          "energy_peak_seconds": 3.515,
+          "active_start_seconds": 0.04,
+          "active_end_seconds": 3.673771,
+          "activity_threshold_db_below_peak_rms": -40
+        }
+      },
+      "changes": [
+        {
+          "action": "decode_and_resample",
+          "input": "mp3-preview-hq",
+          "sample_rate": 48000,
+          "channels": 2
+        },
+        {
+          "action": "extract",
+          "start_seconds": 0.08,
+          "end_seconds": 1.585,
+          "fade_in_seconds": 0.012,
+          "fade_out_seconds": 0.072,
+          "fade_curve": "sine squared"
+        },
+        {
+          "action": "sample_peak_normalize",
+          "target_dbfs": -2.0,
+          "gain_db": 12.140179
+        },
+        {
+          "action": "quantize_and_write",
+          "codec": "pcm_s24le",
+          "container": "wav"
+        }
+      ],
+      "analysis": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "samples_per_channel": 72240,
+        "duration_seconds": 1.505,
+        "duration_frames": 46,
+        "sample_peak_dbfs": -2.0,
+        "rms_dbfs": -27.388112,
+        "energy_window_seconds": 0.01,
+        "energy_peak_seconds": 0.555,
+        "energy_peak_frames": 16.65,
+        "peak_window_rms_dbfs": -17.582013,
+        "activity_threshold_db_below_peak_rms": -40,
+        "active_start_seconds": 0.0,
+        "active_end_seconds": 1.49,
+        "sync_reference": "first keystroke onset, two adjacent 1 ms RMS windows above -16 dB relative to maximum 1 ms RMS",
+        "sync_seconds": 0.047,
+        "sync_frames": 1.41
+      }
+    },
+    {
+      "id": "paper",
+      "file": "paper.wav",
+      "sha256": "d2a95ac575e5623e433b8f6f444b5da1ec3fedb207f7baca5b9d4aa07decd521",
+      "source": {
+        "id": "fs:840192",
+        "title": "Turning a page in a book",
+        "author": "pierreluclandry",
+        "page_url": "https://freesound.org/people/pierreluclandry/sounds/840192/",
+        "license": "CC0-1.0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "license_checked_at": "2026-12-20T17:31:40.011678+00:00",
+        "download_url": "https://cdn.freesound.org/previews/840/840192_14540612-hq.mp3",
+        "download_kind": "mp3-preview-hq",
+        "is_preview": true,
+        "file": "fs-840192.mp3",
+        "sha256": "a63ccc0591dc799d428148c83c4602d61be2675a8c5400ca0f1f40daec03ee9b",
+        "analysis": {
+          "codec": "mp3",
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 2.368438,
+          "sample_peak_dbfs": -20.625,
+          "rms_dbfs": -48.981,
+          "energy_window_seconds": 0.01,
+          "energy_peak_seconds": 0.355,
+          "active_start_seconds": 0.0,
+          "active_end_seconds": 1.6,
+          "activity_threshold_db_below_peak_rms": -40
+        }
+      },
+      "changes": [
+        {
+          "action": "decode_and_resample",
+          "input": "mp3-preview-hq",
+          "sample_rate": 48000,
+          "channels": 1
+        },
+        {
+          "action": "sample_peak_normalize",
+          "target_dbfs": -2.0,
+          "gain_db": 18.625137
+        },
+        {
+          "action": "quantize_and_write",
+          "codec": "pcm_s24le",
+          "container": "wav"
+        }
+      ],
+      "analysis": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 1,
+        "samples_per_channel": 113685,
+        "duration_seconds": 2.3684375,
+        "duration_frames": 72,
+        "sample_peak_dbfs": -2.0,
+        "rms_dbfs": -30.355824,
+        "energy_window_seconds": 0.01,
+        "energy_peak_seconds": 0.355,
+        "energy_peak_frames": 10.65,
+        "peak_window_rms_dbfs": -13.764079,
+        "activity_threshold_db_below_peak_rms": -40,
+        "active_start_seconds": 0.0,
+        "active_end_seconds": 1.6,
+        "sync_reference": "10 ms RMS maximum, center of the strongest window",
+        "sync_seconds": 0.355,
+        "sync_frames": 10.65
+      }
+    },
+    {
+      "id": "page",
+      "file": "page.wav",
+      "sha256": "6c9bcdae4131392cf2b0eed6bc3f11d2fc4683ea2d2e9d7b17d988d4199ee85a",
+      "source": {
+        "id": "fs:885858",
+        "title": "Single Page Turn",
+        "author": "esperantist",
+        "page_url": "https://freesound.org/people/esperantist/sounds/885858/",
+        "license": "CC0-1.0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "license_checked_at": "2026-12-20T17:31:40.089559+00:00",
+        "download_url": "https://cdn.freesound.org/previews/885/885858_2630805-hq.mp3",
+        "download_kind": "mp3-preview-hq",
+        "is_preview": true,
+        "file": "fs-885858.mp3",
+        "sha256": "37663df8a31e4dfd81e1dc373451c3925afda593ae3fd3b51d509a33e344316a",
+        "analysis": {
+          "codec": "mp3",
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.114562,
+          "sample_peak_dbfs": -17.09,
+          "rms_dbfs": -40.058,
+          "energy_window_seconds": 0.01,
+          "energy_peak_seconds": 0.925,
+          "active_start_seconds": 0.0,
+          "active_end_seconds": 1.114562,
+          "activity_threshold_db_below_peak_rms": -40
+        }
+      },
+      "changes": [
+        {
+          "action": "decode_and_resample",
+          "input": "mp3-preview-hq",
+          "sample_rate": 48000,
+          "channels": 1
+        },
+        {
+          "action": "sample_peak_normalize",
+          "target_dbfs": -2.0,
+          "gain_db": 15.090422
+        },
+        {
+          "action": "quantize_and_write",
+          "codec": "pcm_s24le",
+          "container": "wav"
+        }
+      ],
+      "analysis": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 1,
+        "samples_per_channel": 53499,
+        "duration_seconds": 1.1145625,
+        "duration_frames": 34,
+        "sample_peak_dbfs": -2.0,
+        "rms_dbfs": -24.967994,
+        "energy_window_seconds": 0.01,
+        "energy_peak_seconds": 0.925,
+        "energy_peak_frames": 27.75,
+        "peak_window_rms_dbfs": -14.410311,
+        "activity_threshold_db_below_peak_rms": -40,
+        "active_start_seconds": 0.0,
+        "active_end_seconds": 1.1145625,
+        "sync_reference": "10 ms RMS maximum, center of the strongest window",
+        "sync_seconds": 0.925,
+        "sync_frames": 27.75
+      }
+    },
+    {
+      "id": "pencil",
+      "file": "pencil.wav",
+      "sha256": "d0fd27db47a079a8358347a030e23e1e434a5fab241ac09535388bca6e8cd1c1",
+      "source": {
+        "id": "fs:428338",
+        "title": "Underlining Stroke on Paper",
+        "author": "zembacraftworks",
+        "page_url": "https://freesound.org/people/zembacraftworks/sounds/428338/",
+        "license": "CC0-1.0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "license_checked_at": "2026-12-20T17:31:47.171134+00:00",
+        "download_url": "https://cdn.freesound.org/previews/428/428338_8617763-hq.mp3",
+        "download_kind": "mp3-preview-hq",
+        "is_preview": true,
+        "file": "fs-428338.mp3",
+        "sha256": "225199861fda3b6404fc7f5c943f48badb796e5834ff7a6492e1e2b641b27896",
+        "analysis": {
+          "codec": "mp3",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 2.008542,
+          "sample_peak_dbfs": -24.481,
+          "rms_dbfs": -44.837,
+          "energy_window_seconds": 0.01,
+          "energy_peak_seconds": 1.575,
+          "active_start_seconds": 0.23,
+          "active_end_seconds": 1.95,
+          "activity_threshold_db_below_peak_rms": -40
+        }
+      },
+      "changes": [
+        {
+          "action": "decode_and_resample",
+          "input": "mp3-preview-hq",
+          "sample_rate": 48000,
+          "channels": 2
+        },
+        {
+          "action": "extract",
+          "start_seconds": 0.2,
+          "end_seconds": 0.51,
+          "fade_in_seconds": 0.009,
+          "fade_out_seconds": 0.018,
+          "fade_curve": "sine squared"
+        },
+        {
+          "action": "sample_peak_normalize",
+          "target_dbfs": -2.0,
+          "gain_db": 25.43136
+        },
+        {
+          "action": "quantize_and_write",
+          "codec": "pcm_s24le",
+          "container": "wav"
+        }
+      ],
+      "analysis": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "samples_per_channel": 14880,
+        "duration_seconds": 0.31,
+        "duration_frames": 10,
+        "sample_peak_dbfs": -2.0,
+        "rms_dbfs": -17.351765,
+        "energy_window_seconds": 0.01,
+        "energy_peak_seconds": 0.215,
+        "energy_peak_frames": 6.45,
+        "peak_window_rms_dbfs": -11.254034,
+        "activity_threshold_db_below_peak_rms": -40,
+        "active_start_seconds": 0.02,
+        "active_end_seconds": 0.28,
+        "sync_reference": "10 ms RMS maximum, center of the strongest window",
+        "sync_seconds": 0.215,
+        "sync_frames": 6.45
+      }
+    },
+    {
+      "id": "rise",
+      "file": "rise.wav",
+      "sha256": "2b6df62c0c29e45554008a74c8edf5585cb965d5fcdd847d09b447564ac7a2cb",
+      "source": {
+        "id": "fs:859482",
+        "title": "Cinematic Riser #3 subtle",
+        "author": "BeaconStudio",
+        "page_url": "https://freesound.org/people/BeaconStudio/sounds/859482/",
+        "license": "CC0-1.0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "license_checked_at": "2026-12-20T17:31:46.981982+00:00",
+        "download_url": "https://cdn.freesound.org/previews/859/859482_18689440-hq.mp3",
+        "download_kind": "mp3-preview-hq",
+        "is_preview": true,
+        "file": "fs-859482.mp3",
+        "sha256": "5425022716bdc5a8a8ce9ceb534ce2fc1d0b81ad3bf8aa5a03dbd03c085ee927",
+        "analysis": {
+          "codec": "mp3",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 3.0,
+          "sample_peak_dbfs": -1.998,
+          "rms_dbfs": -19.672,
+          "energy_window_seconds": 0.01,
+          "energy_peak_seconds": 2.285,
+          "active_start_seconds": 0.33,
+          "active_end_seconds": 2.35,
+          "activity_threshold_db_below_peak_rms": -40
+        }
+      },
+      "changes": [
+        {
+          "action": "decode_and_resample",
+          "input": "mp3-preview-hq",
+          "sample_rate": 48000,
+          "channels": 2
+        },
+        {
+          "action": "sample_peak_normalize",
+          "target_dbfs": -2.0,
+          "gain_db": -0.001664
+        },
+        {
+          "action": "quantize_and_write",
+          "codec": "pcm_s24le",
+          "container": "wav"
+        }
+      ],
+      "analysis": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "samples_per_channel": 144000,
+        "duration_seconds": 3.0,
+        "duration_frames": 90,
+        "sample_peak_dbfs": -2.0,
+        "rms_dbfs": -19.673563,
+        "energy_window_seconds": 0.01,
+        "energy_peak_seconds": 2.285,
+        "energy_peak_frames": 68.55,
+        "peak_window_rms_dbfs": -8.728814,
+        "activity_threshold_db_below_peak_rms": -40,
+        "active_start_seconds": 0.33,
+        "active_end_seconds": 2.35,
+        "sync_reference": "10 ms RMS maximum, center of the strongest window",
+        "sync_seconds": 2.285,
+        "sync_frames": 68.55
+      }
+    },
+    {
+      "id": "hit",
+      "file": "hit.wav",
+      "sha256": "7212b5ecdce5b81f411168ddb7fdfa21980752ca1a63ccce9062344ae5b2bdfc",
+      "source": {
+        "id": "fs:812750",
+        "title": "Sound Design Elements Impact SFX PS 084",
+        "author": "AudioPapkin",
+        "page_url": "https://freesound.org/people/AudioPapkin/sounds/812750/",
+        "license": "CC0-1.0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "license_checked_at": "2026-12-20T17:31:47.496544+00:00",
+        "download_url": "https://cdn.freesound.org/previews/812/812750_8698658-hq.mp3",
+        "download_kind": "mp3-preview-hq",
+        "is_preview": true,
+        "file": "fs-812750.mp3",
+        "sha256": "4419e3f489917da2627a108936042fb17d5868e0e1bbe0d49a8009de2934333a",
+        "analysis": {
+          "codec": "mp3",
+          "sample_rate": 48000,
+          "channels": 2,
+          "duration_seconds": 1.76,
+          "sample_peak_dbfs": -0.176,
+          "rms_dbfs": -14.445,
+          "energy_window_seconds": 0.01,
+          "energy_peak_seconds": 0.175,
+          "active_start_seconds": 0.06,
+          "active_end_seconds": 1.38,
+          "activity_threshold_db_below_peak_rms": -40
+        }
+      },
+      "changes": [
+        {
+          "action": "decode_and_resample",
+          "input": "mp3-preview-hq",
+          "sample_rate": 48000,
+          "channels": 2
+        },
+        {
+          "action": "sample_peak_normalize",
+          "target_dbfs": -2.0,
+          "gain_db": -1.824429
+        },
+        {
+          "action": "quantize_and_write",
+          "codec": "pcm_s24le",
+          "container": "wav"
+        }
+      ],
+      "analysis": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "samples_per_channel": 84480,
+        "duration_seconds": 1.76,
+        "duration_frames": 53,
+        "sample_peak_dbfs": -2.0,
+        "rms_dbfs": -16.269199,
+        "energy_window_seconds": 0.01,
+        "energy_peak_seconds": 0.175,
+        "energy_peak_frames": 5.25,
+        "peak_window_rms_dbfs": -6.858552,
+        "activity_threshold_db_below_peak_rms": -40,
+        "active_start_seconds": 0.06,
+        "active_end_seconds": 1.38,
+        "sync_reference": "10 ms RMS maximum, center of the strongest window",
+        "sync_seconds": 0.175,
+        "sync_frames": 5.25
+      }
+    },
+    {
+      "id": "glass",
+      "file": "glass.wav",
+      "sha256": "248e20a06d9a42cbffc99eaece2076f1c305f9edbe96575ca979c5c96a76f5c8",
+      "source": {
+        "id": "fs:878247",
+        "title": "UI Hover Glass Ping",
+        "author": "Qvantor",
+        "page_url": "https://freesound.org/people/Qvantor/sounds/878247/",
+        "license": "CC0-1.0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "license_checked_at": "2026-12-20T17:31:51.405219+00:00",
+        "download_url": "https://cdn.freesound.org/previews/878/878247_19512113-hq.mp3",
+        "download_kind": "mp3-preview-hq",
+        "is_preview": true,
+        "file": "fs-878247.mp3",
+        "sha256": "7a2cc3b727ae7b49b658539497ad0eed8c466d1a765a2f970cec698d27011720",
+        "analysis": {
+          "codec": "mp3",
+          "sample_rate": 48000,
+          "channels": 2,
+          "duration_seconds": 0.404646,
+          "sample_peak_dbfs": -8.148,
+          "rms_dbfs": -30.517,
+          "energy_window_seconds": 0.01,
+          "energy_peak_seconds": 0.005,
+          "active_start_seconds": 0.0,
+          "active_end_seconds": 0.17,
+          "activity_threshold_db_below_peak_rms": -40
+        }
+      },
+      "changes": [
+        {
+          "action": "decode_and_resample",
+          "input": "mp3-preview-hq",
+          "sample_rate": 48000,
+          "channels": 2
+        },
+        {
+          "action": "sample_peak_normalize",
+          "target_dbfs": -2.0,
+          "gain_db": 6.147543
+        },
+        {
+          "action": "quantize_and_write",
+          "codec": "pcm_s24le",
+          "container": "wav"
+        }
+      ],
+      "analysis": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "samples_per_channel": 19423,
+        "duration_seconds": 0.404645833,
+        "duration_frames": 13,
+        "sample_peak_dbfs": -2.0,
+        "rms_dbfs": -24.369078,
+        "energy_window_seconds": 0.01,
+        "energy_peak_seconds": 0.005,
+        "energy_peak_frames": 0.15,
+        "peak_window_rms_dbfs": -10.439759,
+        "activity_threshold_db_below_peak_rms": -40,
+        "active_start_seconds": 0.0,
+        "active_end_seconds": 0.17,
+        "sync_reference": "10 ms RMS maximum, center of the strongest window",
+        "sync_seconds": 0.005,
+        "sync_frames": 0.15
+      }
+    }
+  ]
+}

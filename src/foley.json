@@ -1,0 +1,42 @@
+{
+  "click": {
+    "peak": 4.35,
+    "duration": 8
+  },
+  "click2": {
+    "peak": 1.35,
+    "duration": 11
+  },
+  "air": {
+    "peak": 1.05,
+    "duration": 7
+  },
+  "keys": {
+    "peak": 1.41,
+    "duration": 46
+  },
+  "paper": {
+    "peak": 10.65,
+    "duration": 72
+  },
+  "page": {
+    "peak": 27.75,
+    "duration": 34
+  },
+  "pencil": {
+    "peak": 6.45,
+    "duration": 10
+  },
+  "rise": {
+    "peak": 68.55,
+    "duration": 90
+  },
+  "hit": {
+    "peak": 5.25,
+    "duration": 53
+  },
+  "glass": {
+    "peak": 0.15,
+    "duration": 13
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "shot": "ask",
+    "kind": "keys",
+    "frame": 220,
+    "offset": -0.32,
+    "correlation": 0.3191
+  },
+  {
+    "shot": "ask",
+    "kind": "click",
+    "frame": 283,
+    "offset": -0.38,
+    "correlation": 0.1794
+  },
+  {
+    "shot": "switch",
+    "kind": "click",
+    "frame": 474,
+    "offset": -0.37,
+    "correlation": 0.1112
+  },
+  {
+    "shot": "switch",
+    "kind": "click2",
+    "frame": 598,
+    "offset": -0.38,
+    "correlation": 0.1493
+  },
+  {
+    "shot": "review",
+    "kind": "pencil",
+    "frame": 2524,
+    "offset": -0.2606,
+    "correlation": 0.9974
+  },
+  {
+    "shot": "edit",
+    "kind": "keys",
+    "frame": 3804,
+    "offset": -0.31,
+    "correlation": 0.1946
+  },
+  {
+    "shot": "loop",
+    "kind": "air",
+    "frame": 3132,
+    "offset": 0.32,
+    "correlation": 0.1316
+  },
+  {
+    "shot": "brand",
+    "kind": "hit",
+    "frame": 7237,
+    "offset": -0.47,
+    "correlation": 0.3446
+  },
+  {
+    "shot": "brand",
+    "kind": "glass",
+    "frame": 7297,
+    "offset": 0.43,
+    "correlation": 0.1302
+  }
+]

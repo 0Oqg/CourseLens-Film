@@ -1,0 +1,86 @@
+{
+  "provider": "freesound",
+  "query": "cinematic impact",
+  "license_policy": "cc0",
+  "ordering": "relevance; popularity is supporting evidence only",
+  "results": [
+    {
+      "id": "fs:804682",
+      "title": "PLASMA IMPACT TWO",
+      "author": "johnjohnfm",
+      "duration_seconds": 4.75,
+      "preview_url": "https://cdn.freesound.org/previews/804/804682_2403755-hq.mp3",
+      "downloads": 534,
+      "page_url": "https://freesound.org/people/johnjohnfm/sounds/804682/",
+      "license_label": "Creative Commons 0",
+      "description": "A cinematic plasma blast made from natural sounds with artificial processing. Engineered and produced by JOHN E. REYNOLDS for JOHNJOHNFM LLC.",
+      "rating": 4.7,
+      "rating_count": 20
+    },
+    {
+      "id": "fs:812751",
+      "title": "Sound Design Elements Impact SFX PS 085",
+      "author": "AudioPapkin",
+      "duration_seconds": 2.50079,
+      "preview_url": "https://cdn.freesound.org/previews/812/812751_8698658-hq.mp3",
+      "downloads": 131,
+      "page_url": "https://freesound.org/people/AudioPapkin/sounds/812751/",
+      "license_label": "Creative Commons 0",
+      "description": "Support me buy me coffee : https://ko-fi.com/audiopapkin Support me buy me coffee : https://buymeacoffee.com/audiopapkin Sound Design Elements Impact SFX ,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Tascam Portacapture x8 and Microphone - RØDE NTG5 Native Instruments Kontakt 8 REAPER DAW - audio processing My YouTube channel: https://www.youtube.com/channel/UC3LZ6GTrLwgmpXbLLQnS0lw",
+      "rating": 4.8,
+      "rating_count": 5
+    },
+    {
+      "id": "fs:812733",
+      "title": "Sound Design Elements Impact SFX PS 067",
+      "author": "AudioPapkin",
+      "duration_seconds": 2.21707,
+      "preview_url": "https://cdn.freesound.org/previews/812/812733_8698658-hq.mp3",
+      "downloads": 116,
+      "page_url": "https://freesound.org/people/AudioPapkin/sounds/812733/",
+      "license_label": "Creative Commons 0",
+      "description": "Support me buy me coffee : https://ko-fi.com/audiopapkin Support me buy me coffee : https://buymeacoffee.com/audiopapkin Sound Design Elements Impact SFX ,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Tascam Portacapture x8 and Microphone - RØDE NTG5 Native Instruments Kontakt 8 REAPER DAW - audio processing My YouTube channel: https://www.youtube.com/channel/UC3LZ6GTrLwgmpXbLLQnS0lw",
+      "rating": null,
+      "rating_count": null
+    },
+    {
+      "id": "fs:814882",
+      "title": "Sound Design Elements Impact SFX PS 088",
+      "author": "AudioPapkin",
+      "duration_seconds": 4.16,
+      "preview_url": "https://cdn.freesound.org/previews/814/814882_8698658-hq.mp3",
+      "downloads": 362,
+      "page_url": "https://freesound.org/people/AudioPapkin/sounds/814882/",
+      "license_label": "Creative Commons 0",
+      "description": "A powerful and cinematic sound design impact, perfect for trailers, transitions, and dramatic moments. Effects recorded from the field. Recording gear-Tascam Portacapture x8 and Microphone - RØDE NTG5 Native Instruments Kontakt 8 REAPER DAW - audio processing Support me buy me coffee : https://ko-fi.com/audiopapkin Support me buy me coffee : https://buymeacoffee.com/audiopapkin My YouTube channel: https://www.youtube.com/channel/UC3LZ6GTrLwgmpXbLLQnS0lw",
+      "rating": 5.0,
+      "rating_count": 7
+    },
+    {
+      "id": "fs:812750",
+      "title": "Sound Design Elements Impact SFX PS 084",
+      "author": "AudioPapkin",
+      "duration_seconds": 1.76,
+      "preview_url": "https://cdn.freesound.org/previews/812/812750_8698658-hq.mp3",
+      "downloads": 178,
+      "page_url": "https://freesound.org/people/AudioPapkin/sounds/812750/",
+      "license_label": "Creative Commons 0",
+      "description": "Support me buy me coffee : https://ko-fi.com/audiopapkin Support me buy me coffee : https://buymeacoffee.com/audiopapkin Sound Design Elements Impact SFX ,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Tascam Portacapture x8 and Microphone - RØDE NTG5 Native Instruments Kontakt 8 REAPER DAW - audio processing My YouTube channel: https://www.youtube.com/channel/UC3LZ6GTrLwgmpXbLLQnS0lw",
+      "rating": 5.0,
+      "rating_count": 6
+    },
+    {
+      "id": "fs:812693",
+      "title": "Sound Design Elements Impact SFX PS 033",
+      "author": "AudioPapkin",
+      "duration_seconds": 4.66721,
+      "preview_url": "https://cdn.freesound.org/previews/812/812693_8698658-hq.mp3",
+      "downloads": 112,
+      "page_url": "https://freesound.org/people/AudioPapkin/sounds/812693/",
+      "license_label": "Creative Commons 0",
+      "description": "Support me buy me coffee : https://ko-fi.com/audiopapkin Support me buy me coffee : https://buymeacoffee.com/audiopapkin Sound Design Elements Impact SFX ,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Tascam Portacapture x8 and Microphone - RØDE NTG5 Native Instruments Kontakt 8 REAPER DAW - audio processing My YouTube channel: https://www.youtube.com/channel/UC3LZ6GTrLwgmpXbLLQnS0lw",
+      "rating": 4.8,
+      "rating_count": 5
+    }
+  ]
+}

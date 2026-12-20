@@ -1,0 +1,110 @@
+[
+  {
+    "name": "blur-slide",
+    "summary": "标题逐词入场，y 0.38em→0 + blur 18→0 + opacity 0→1 三通道走同一条 ease-out 同步收敛，词间隔约 4f；副标题在标题收完前就错峰跟进",
+    "use": "几乎所有标题/副标题成对出现的场合；产品页首屏文案、章节小标题；需要\"专业但不抢戏\"的默认文字 reveal",
+    "duration": "约 4.0s（120f@30fps）",
+    "energy": "低（一次性收敛，无峰值无循环）",
+    "intention": "这是文字 reveal 的**默认解**——没有奇观、没有机械感，只是把词一个个 柔和地放到位。它的专业感全来自一件事：y、blur、opacity 三个通道共用 同一个进度 `p`、同一条缓动，所以词是\"从虚焦里浮出来\"而不是\"滑进来 顺便淡一下\"。当一支片里已经有别的重手法（乱码/滚轮），标题就该 用这一卡，让位给主角。",
+    "source": "references/shots/typography/blur-slide.md",
+    "updatedAt": "2026-10-02T21:01:48.000Z",
+    "styles": [
+      {
+        "key": "blur-slide",
+        "label": "blur-slide",
+        "description": "标题逐词入场，y 0.38em→0 + blur 18→0 + opacity 0→1 三通道走同一条 ease-out 同步收敛，词间隔约 4f；副标题在标题收完前就错峰跟进",
+        "media": {
+          "url": "./media/blur-slide.mp4?v=1790980736774",
+          "type": "mp4"
+        }
+      }
+    ],
+    "sourceUrl": "./source/blur-slide.md",
+    "category": "typography",
+    "tags": [
+      "typography"
+    ],
+    "addedAt": "2026-08-07T04:03:34.000Z"
+  },
+  {
+    "name": "depth-layer-moves",
+    "summary": "分层深度运镜——多层视差滑轨：3 层速度梯度横移出纵深，滑轨落定时主角浮起",
+    "use": "平面截图要\"有厚度\"的段落：卡组 / 列表 / 整页的横向巡览",
+    "duration": "4–5.5s 持续（demo 165f）",
+    "energy": "中（质感型）",
+    "intention": "整页平移是\"看页面\"，分层深度是\"在页面的空间里\"。视差滑轨给横移 加纵深（迪士尼多平面摄影机原理，Linear 片同款质感）。",
+    "source": "references/shots/camera/depth-layer-moves.md",
+    "updatedAt": "2026-10-02T21:01:48.000Z",
+    "styles": [
+      {
+        "key": "multiplane",
+        "label": "multiplane",
+        "description": "分层深度运镜——多层视差滑轨：3 层速度梯度横移出纵深，滑轨落定时主角浮起",
+        "media": {
+          "url": "./media/multiplane.mp4?v=1790980736798",
+          "type": "mp4"
+        }
+      }
+    ],
+    "sourceUrl": "./source/depth-layer-moves.md",
+    "category": "camera",
+    "tags": [
+      "camera"
+    ],
+    "addedAt": "2026-07-19T05:45:41.000Z"
+  },
+  {
+    "name": "logo-shrink-wordmark-lockup",
+    "summary": "霓虹切口大环快速收束成中央实心小白 O、过冲刹车时换成 video-shotcraft 标志，图标左移让位，字标字母逐个滑入完成 lockup，强调色标语收尾",
+    "use": "片尾品牌定妆：从满屏图形能量收束到\"图标+字标+标语\"的标准 lockup",
+    "duration": "约 4.4s（132f@30fps；收束 0.1–1.2s · 让位 1.5–2.1s · 字母 2–2.7s · 标语 3.2–3.7s）",
+    "energy": "中（收束段有冲击力，整体是沉稳的落定节奏）",
+    "intention": "片尾的\"盖章\"动作：满屏的霓虹大环携能量坍缩成一枚小图标，愈合缺口、转为纯白（从演出态到标准态），然后按品牌 lockup 的规范一步步落位——图标让位、字标进场、标语押尾。观众看到的是品牌从动态里\"站定\"。",
+    "source": "references/shots/outro/logo-shrink-wordmark-lockup.md",
+    "updatedAt": "2026-10-02T21:01:48.000Z",
+    "styles": [
+      {
+        "key": "logo-shrink-wordmark-lockup",
+        "label": "logo-shrink-wordmark-lockup",
+        "description": "霓虹切口大环快速收束成中央实心小白 O、过冲刹车时换成 video-shotcraft 标志，图标左移让位，字标字母逐个滑入完成 lockup，强调色标语收尾",
+        "media": {
+          "url": "./media/logo-shrink-wordmark-lockup.mp4?v=1790980736830",
+          "type": "mp4"
+        }
+      }
+    ],
+    "sourceUrl": "./source/logo-shrink-wordmark-lockup.md",
+    "category": "outro",
+    "tags": [
+      "outro"
+    ],
+    "addedAt": "2026-08-07T04:03:34.000Z"
+  },
+  {
+    "name": "marker-underline-title",
+    "summary": "大标题落定后，关键词下方马克笔下划线从左到右快速描画——变宽笔形、毛糙边缘、微上斜跟随斜体字势，贴着字底",
+    "use": "标题里强调单个关键词（new/free/AI…）；手写感/人味的品牌调性；正文标注式强调",
+    "duration": "标题落定 +4~8f 后起笔，划线 8–12f，总 1–1.5s",
+    "energy": "低（一笔点睛，不抢标题的戏）",
+    "intention": "打印体标题里突然出现一笔手绘马克笔，用材质反差把一个词从 排版里拎出来——像人拿笔在海报上圈重点。命门有三：**快** （8–12f 一笔呵成，慢了读作加载条）、**近**（贴着字底，离远了 读作分隔线不是强调）、**跟字势**（斜体词的划线必须左低右高 微上斜——斜向画反是最容易犯且一眼假的错，判例见已知坑）。",
+    "source": "references/shots/typography/marker-underline-title.md",
+    "updatedAt": "2026-10-02T21:01:48.000Z",
+    "styles": [
+      {
+        "key": "marker-underline-title",
+        "label": "marker-underline-title",
+        "description": "大标题落定后，关键词下方马克笔下划线从左到右快速描画——变宽笔形、毛糙边缘、微上斜跟随斜体字势，贴着字底",
+        "media": {
+          "url": "./media/marker-underline-title.mp4?v=1790980736832",
+          "type": "mp4"
+        }
+      }
+    ],
+    "sourceUrl": "./source/marker-underline-title.md",
+    "category": "typography",
+    "tags": [
+      "typography"
+    ],
+    "addedAt": "2026-07-19T05:45:41.000Z"
+  }
+]

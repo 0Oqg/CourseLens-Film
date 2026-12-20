@@ -1,0 +1,73 @@
+{
+  "provider": "freesound",
+  "query": "mouse click",
+  "license_policy": "cc0",
+  "ordering": "relevance; popularity is supporting evidence only",
+  "results": [
+    {
+      "id": "fs:687107",
+      "title": "Mouse 2 Button Fast Click",
+      "author": "aphom000",
+      "duration_seconds": 0.240907,
+      "preview_url": "https://cdn.freesound.org/previews/687/687107_11545182-hq.mp3",
+      "downloads": 3218,
+      "page_url": "https://freesound.org/people/aphom000/sounds/687107/",
+      "license_label": "Creative Commons 0",
+      "description": "Audio of a mouse's right button being clicked quickly.",
+      "rating": 4.8,
+      "rating_count": 64
+    },
+    {
+      "id": "fs:534104",
+      "title": "mouse-click-double-00.flac",
+      "author": "pbimal",
+      "duration_seconds": 0.470295,
+      "preview_url": "https://cdn.freesound.org/previews/534/534104_11830391-hq.mp3",
+      "downloads": 8108,
+      "page_url": "https://freesound.org/people/pbimal/sounds/534104/",
+      "license_label": "Creative Commons 0",
+      "description": "Double click mouse button.",
+      "rating": 4.7,
+      "rating_count": 115
+    },
+    {
+      "id": "fs:842182",
+      "title": "Computer Mouse Click Free",
+      "author": "AardsReal",
+      "duration_seconds": 0.743039,
+      "preview_url": "https://cdn.freesound.org/previews/842/842182_13307919-hq.mp3",
+      "downloads": 52,
+      "page_url": "https://freesound.org/people/AardsReal/sounds/842182/",
+      "license_label": "Creative Commons 0",
+      "description": "This is a free sample of a larger pack that can be downloaded for cheap on https://aards.itch.io/aards-sfx-packs. A simple mouse click. This free sample is public domain and can be used by anyone for anything without the need to credit.",
+      "rating": null,
+      "rating_count": null
+    },
+    {
+      "id": "fs:328670",
+      "title": "Mouse Click",
+      "author": "Moonrise_Mystery",
+      "duration_seconds": 0.419025,
+      "preview_url": "https://cdn.freesound.org/previews/328/328670_5449831-hq.mp3",
+      "downloads": 261,
+      "page_url": "https://freesound.org/people/Moonrise_Mystery/sounds/328670/",
+      "license_label": "Creative Commons 0",
+      "description": "I recorded me clicking a computer mouse with QuickTime Player, a computer app.",
+      "rating": null,
+      "rating_count": null
+    },
+    {
+      "id": "fs:596879",
+      "title": "AA Foley Mouse Click Central.wav",
+      "author": "Pepe827",
+      "duration_seconds": 0.334146,
+      "preview_url": "https://cdn.freesound.org/previews/596/596879_10068370-hq.mp3",
+      "downloads": 156,
+      "page_url": "https://freesound.org/people/Pepe827/sounds/596879/",
+      "license_label": "Creative Commons 0",
+      "description": "click central de raton / mouse center click",
+      "rating": 3.8,
+      "rating_count": 4
+    }
+  ]
+}

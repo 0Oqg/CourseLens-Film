@@ -1,0 +1,60 @@
+{
+  "provider": "freesound",
+  "query": "single page turn",
+  "license_policy": "cc0",
+  "ordering": "relevance; popularity is supporting evidence only",
+  "results": [
+    {
+      "id": "fs:840192",
+      "title": "Turning a page in a book",
+      "author": "pierreluclandry",
+      "duration_seconds": 2.36844,
+      "preview_url": "https://cdn.freesound.org/previews/840/840192_14540612-hq.mp3",
+      "downloads": 179,
+      "page_url": "https://freesound.org/people/pierreluclandry/sounds/840192/",
+      "license_label": "Creative Commons 0",
+      "description": "Flipping / turning of a single page in a book, recorded in studio without background noise, close to the microphone. Recorded using PodMic Dynamic Broadcast Microphone by Røde.",
+      "rating": null,
+      "rating_count": null
+    },
+    {
+      "id": "fs:726518",
+      "title": "Page Turn, Big Book",
+      "author": "supaluci",
+      "duration_seconds": 1.22651,
+      "preview_url": "https://cdn.freesound.org/previews/726/726518_3199189-hq.mp3",
+      "downloads": 321,
+      "page_url": "https://freesound.org/people/supaluci/sounds/726518/",
+      "license_label": "Creative Commons 0",
+      "description": "single page turn recorded and edited in audacity",
+      "rating": 3.8,
+      "rating_count": 10
+    },
+    {
+      "id": "fs:630019",
+      "title": "Singular Page Turn.wav",
+      "author": "Flem0527",
+      "duration_seconds": 1.04361,
+      "preview_url": "https://cdn.freesound.org/previews/630/630019_12715066-hq.mp3",
+      "downloads": 426,
+      "page_url": "https://freesound.org/people/Flem0527/sounds/630019/",
+      "license_label": "Creative Commons 0",
+      "description": "A single page in a Bible being turned",
+      "rating": 4.6,
+      "rating_count": 14
+    },
+    {
+      "id": "fs:885858",
+      "title": "Single Page Turn",
+      "author": "esperantist",
+      "duration_seconds": 1.11456,
+      "preview_url": "https://cdn.freesound.org/previews/885/885858_2630805-hq.mp3",
+      "downloads": 11,
+      "page_url": "https://freesound.org/people/esperantist/sounds/885858/",
+      "license_label": "Creative Commons 0",
+      "description": "Single page of a magazine turned. Recorded with Rode NT-USB Mini.",
+      "rating": null,
+      "rating_count": null
+    }
+  ]
+}

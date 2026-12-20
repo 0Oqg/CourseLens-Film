@@ -1,0 +1,73 @@
+{
+  "provider": "freesound",
+  "query": "pencil stroke",
+  "license_policy": "cc0",
+  "ordering": "relevance; popularity is supporting evidence only",
+  "results": [
+    {
+      "id": "fs:461703",
+      "title": "Parched Drawing Crispy Paper Shoji Pencil Stroke Scribble Long Steady",
+      "author": "leonelmail",
+      "duration_seconds": 3.85413,
+      "preview_url": "https://cdn.freesound.org/previews/461/461703_4437257-hq.mp3",
+      "downloads": 611,
+      "page_url": "https://freesound.org/people/leonelmail/sounds/461703/",
+      "license_label": "Creative Commons 0",
+      "description": "Paper action - scribbling a long stroke in pencil on shoji paper, steady.",
+      "rating": 4.5,
+      "rating_count": 12
+    },
+    {
+      "id": "fs:428338",
+      "title": "Underlining Stroke on Paper",
+      "author": "zembacraftworks",
+      "duration_seconds": 2.00853,
+      "preview_url": "https://cdn.freesound.org/previews/428/428338_8617763-hq.mp3",
+      "downloads": 2203,
+      "page_url": "https://freesound.org/people/zembacraftworks/sounds/428338/",
+      "license_label": "Creative Commons 0",
+      "description": "A quick underlining stroke on paper.",
+      "rating": 4.7,
+      "rating_count": 26
+    },
+    {
+      "id": "fs:632478",
+      "title": "Pencil writing on paper (3 strokes, Take B)",
+      "author": "ani_music",
+      "duration_seconds": 0.77805,
+      "preview_url": "https://cdn.freesound.org/previews/632/632478_3008343-hq.mp3",
+      "downloads": 250,
+      "page_url": "https://freesound.org/people/ani_music/sounds/632478/",
+      "license_label": "Creative Commons 0",
+      "description": "Writing on paper",
+      "rating": 4.7,
+      "rating_count": 3
+    },
+    {
+      "id": "fs:809936",
+      "title": "Pencil stroke sharp",
+      "author": "Trtle.T",
+      "duration_seconds": 1.48608,
+      "preview_url": "https://cdn.freesound.org/previews/809/809936_13513689-hq.mp3",
+      "downloads": 48,
+      "page_url": "https://freesound.org/people/Trtle.T/sounds/809936/",
+      "license_label": "Creative Commons 0",
+      "description": "Pencil scribbles/draws/writes/strokes in a sharp movement.",
+      "rating": null,
+      "rating_count": null
+    },
+    {
+      "id": "fs:860362",
+      "title": "Pencil Stroke",
+      "author": "sokworks",
+      "duration_seconds": 0.858146,
+      "preview_url": "https://cdn.freesound.org/previews/860/860362_19004943-hq.mp3",
+      "downloads": 102,
+      "page_url": "https://freesound.org/people/sokworks/sounds/860362/",
+      "license_label": "Creative Commons 0",
+      "description": "Crossing out a word on a page with a pencil. Recorded using a Zoom H1essential Stereo Recorder. Made for a game jam.",
+      "rating": 5.0,
+      "rating_count": 5
+    }
+  ]
+}

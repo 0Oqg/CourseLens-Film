@@ -1,0 +1,4587 @@
+{
+  "AGENTS.md": {
+    "sha256": "1a2b8e5e9c2cea517dbf7d225adeb358442d40e6f0552da77e2410db39e3e735",
+    "lines": 8,
+    "domains": {
+      "阅读与课件": [
+        2,
+        4
+      ],
+      "工作区": [
+        2,
+        1
+      ]
+    },
+    "sections": {
+      "CourseLens 开发入口": 1
+    }
+  },
+  "ARCHITECTURE.md": {
+    "sha256": "b7ec956867f151c18fad4c1b9d07a4df02be462421091b4247d4a10464016761",
+    "lines": 24,
+    "domains": {
+      "讨论与工具": [
+        8,
+        3
+      ],
+      "授权与查证": [
+        5,
+        10
+      ],
+      "阅读与课件": [
+        3,
+        3
+      ],
+      "笔记与识别": [
+        4,
+        9
+      ],
+      "复习与自测": [
+        4,
+        9
+      ],
+      "工作区": [
+        9,
+        1
+      ]
+    },
+    "sections": {
+      "CourseLens 架构约束（Phase 7 基线）": 1,
+      "运行时边界与职责": 5,
+      "核心域与协议约束": 18
+    }
+  },
+  "courselens/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0,
+    "domains": {},
+    "definitions": {}
+  },
+  "courselens/api/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0,
+    "domains": {},
+    "definitions": {}
+  },
+  "courselens/api/agent_tools.py": {
+    "sha256": "d417b8146c13a6081ce5874da8cd511c07bc1fba2d61ca81c6a2674f7a996470",
+    "lines": 547,
+    "domains": {
+      "讨论与工具": [
+        27,
+        1
+      ],
+      "授权与查证": [
+        55,
+        10
+      ],
+      "阅读与课件": [
+        19,
+        117
+      ],
+      "笔记与识别": [
+        12,
+        131
+      ],
+      "复习与自测": [
+        2,
+        375
+      ],
+      "工作区": [
+        24,
+        1
+      ]
+    },
+    "definitions": {
+      "course_material_catalog": 18,
+      "ToolExecutor": 34
+    }
+  },
+  "courselens/api/app.py": {
+    "sha256": "5fb59f73342b7ab2a732dbcf2712ee98dd0ed54d99389e43594b2be64cf3eff0",
+    "lines": 60,
+    "domains": {
+      "讨论与工具": [
+        2,
+        12
+      ],
+      "授权与查证": [
+        2,
+        8
+      ],
+      "笔记与识别": [
+        2,
+        7
+      ],
+      "工作区": [
+        14,
+        6
+      ]
+    },
+    "definitions": {
+      "invalid_request": 21,
+      "local_boundary": 29,
+      "health": 49,
+      "readiness": 54
+    }
+  },
+  "courselens/api/assessment.py": {
+    "sha256": "7f2bef8e2e740baf133618fe507cf0f119bc86e644d9ffe024aec7e4250bb133",
+    "lines": 189,
+    "domains": {
+      "讨论与工具": [
+        15,
+        13
+      ],
+      "授权与查证": [
+        5,
+        126
+      ],
+      "笔记与识别": [
+        8,
+        26
+      ],
+      "复习与自测": [
+        18,
+        13
+      ],
+      "工作区": [
+        8,
+        11
+      ]
+    },
+    "definitions": {
+      "QuizBody": 23,
+      "NoteDraftBody": 31,
+      "config_dict": 39,
+      "status": 46,
+      "prepare": 57,
+      "probe": 65,
+      "model_quiz": 81,
+      "saved_note_drafts": 87,
+      "note_drafts": 92,
+      "latest_review": 109,
+      "review": 116,
+      "automatic_review": 123,
+      "state": 143,
+      "cancel": 148,
+      "send": 153,
+      "execute": 161
+    }
+  },
+  "courselens/api/formulas.py": {
+    "sha256": "e7ef68afaa4bd5b59fcc447af89c45147323d550fd46b42d237b670209375877",
+    "lines": 93,
+    "domains": {
+      "笔记与识别": [
+        28,
+        6
+      ],
+      "复习与自测": [
+        2,
+        38
+      ],
+      "工作区": [
+        5,
+        6
+      ]
+    },
+    "definitions": {
+      "RegionBody": 18,
+      "list_formulas": 33,
+      "preview_page": 39,
+      "recognize_formula": 47,
+      "extract_text": 66,
+      "formula_image": 82,
+      "delete_formula": 91
+    }
+  },
+  "courselens/api/grants.py": {
+    "sha256": "8c5adb65316d47a322b8ed66b9b2d2fd8e0d180c40fd65089cfcdebb6d0ce11c",
+    "lines": 18,
+    "domains": {
+      "讨论与工具": [
+        1,
+        1
+      ],
+      "授权与查证": [
+        8,
+        1
+      ],
+      "工作区": [
+        3,
+        4
+      ]
+    },
+    "definitions": {
+      "list_all_grants": 12,
+      "revoke_existing_grant": 17
+    }
+  },
+  "courselens/api/learning.py": {
+    "sha256": "1b0d7e7481d0f69b487a32b36d7e27a4886071c6ec19e6ac1eb566c96d25401c",
+    "lines": 94,
+    "domains": {
+      "笔记与识别": [
+        3,
+        18
+      ],
+      "复习与自测": [
+        8,
+        56
+      ],
+      "工作区": [
+        8,
+        6
+      ]
+    },
+    "definitions": {
+      "LearningBody": 13,
+      "MarkBody": 17,
+      "MergeMarkBody": 21,
+      "RevisionBody": 25,
+      "AttemptBody": 29,
+      "checked": 34,
+      "list_all_marks": 42,
+      "marks": 52,
+      "reviews": 57,
+      "create_mark": 62,
+      "update_mark": 67,
+      "remove_mark": 72,
+      "merge_mark": 78,
+      "reopen": 83,
+      "quiz_detail": 88,
+      "submit": 93
+    }
+  },
+  "courselens/api/page_image.py": {
+    "sha256": "265c1b7418dd067f0d1d87308bce3c8596d44eb7d1715da5545da0964d615117",
+    "lines": 145,
+    "domains": {
+      "讨论与工具": [
+        1,
+        7
+      ],
+      "阅读与课件": [
+        20,
+        1
+      ],
+      "工作区": [
+        1,
+        13
+      ]
+    },
+    "definitions": {
+      "render_image": 22,
+      "render": 55,
+      "render_region_image": 63,
+      "render_region": 110,
+      "synthetic_vision_probe": 127
+    }
+  },
+  "courselens/api/providers.py": {
+    "sha256": "2aa9f42fedfc71e7ab64de3f6103023ccebd3f3c447c7b7a522ea4c7ef92f114",
+    "lines": 410,
+    "domains": {
+      "讨论与工具": [
+        10,
+        12
+      ],
+      "工作区": [
+        15,
+        1
+      ]
+    },
+    "definitions": {
+      "_parse_capacity": 34,
+      "ProviderInput": 41,
+      "EffortSetting": 63,
+      "ModelInput": 70,
+      "DefaultModel": 116,
+      "data_for": 121,
+      "entries": 128,
+      "development": 134,
+      "model_details": 138,
+      "model_key": 178,
+      "model_options": 185,
+      "view": 216,
+      "resolve_model": 239,
+      "credential": 292,
+      "list_providers": 300,
+      "save_provider": 305,
+      "save_model": 345,
+      "discover_provider_models": 381,
+      "set_default": 400
+    }
+  },
+  "courselens/api/search.py": {
+    "sha256": "87ae5607ad792d013a07651b66023f44f3e3664e8184cc3910e758430c140b0d",
+    "lines": 98,
+    "domains": {
+      "讨论与工具": [
+        4,
+        11
+      ],
+      "授权与查证": [
+        16,
+        10
+      ],
+      "复习与自测": [
+        1,
+        65
+      ],
+      "工作区": [
+        9,
+        7
+      ]
+    },
+    "definitions": {
+      "SearchQuery": 16,
+      "SearchApproval": 21,
+      "configuration": 26,
+      "search_status": 34,
+      "SearchSettings": 43,
+      "save_settings": 49,
+      "prepare": 63,
+      "state": 70,
+      "cancel": 75,
+      "send": 80,
+      "run_search": 90
+    }
+  },
+  "courselens/api/tutor.py": {
+    "sha256": "33287d690e8f7eacb6be2a66662b18c3bc64a5c1b0a007e8682acc8e3eb8212d",
+    "lines": 1145,
+    "domains": {
+      "讨论与工具": [
+        189,
+        12
+      ],
+      "授权与查证": [
+        64,
+        17
+      ],
+      "阅读与课件": [
+        13,
+        29
+      ],
+      "笔记与识别": [
+        3,
+        59
+      ],
+      "复习与自测": [
+        14,
+        32
+      ],
+      "工作区": [
+        38,
+        11
+      ]
+    },
+    "definitions": {
+      "AutomaticReview": 32,
+      "TaskBudgetOverride": 39,
+      "TurnBody": 53,
+      "JointBody": 78,
+      "PageThreadCreateBody": 85,
+      "ThreadUpdateBody": 90,
+      "CompactBody": 96,
+      "ContinueBody": 101,
+      "Approval": 113,
+      "TutorApproval": 118,
+      "ManualFinding": 124,
+      "verify_claim": 133,
+      "transport": 152,
+      "review_config": 160,
+      "search": 168,
+      "thread": 173,
+      "prefetch_page": 178,
+      "turn_steps": 198,
+      "list_page_threads": 203,
+      "create_page_thread": 208,
+      "eligible_turns": 213,
+      "thread_by_id": 218,
+      "prepare_in_thread": 223,
+      "update_thread": 228,
+      "clear_context": 233,
+      "_compute_thread_context": 237,
+      "get_thread_context": 270,
+      "compact_thread": 279,
+      "get_delete_impact": 300,
+      "delete_thread": 305,
+      "list_joint": 313,
+      "create_joint": 318,
+      "joint_details": 328,
+      "joint_history": 333,
+      "prepare_joint": 338,
+      "prepare": 343,
+      "_bound_grant": 347,
+      "_maybe_auto_compact": 356,
+      "prepare_turn": 401,
+      "state": 564,
+      "cancel": 569,
+      "claim_send": 573,
+      "evaluated": 589,
+      "evidence_coverage": 600,
+      "_incomplete_report": 609,
+      "_run_agent_turn": 643,
+      "turn_result": 920,
+      "send": 1052,
+      "event": 1057,
+      "send_stream": 1062,
+      "_claim_continue": 1093,
+      "continue_turn": 1109,
+      "continue_turn_stream": 1115
+    }
+  },
+  "courselens/api/workspace.py": {
+    "sha256": "81823cf34c34b6c986706cfa9a3bd7b7fc3dbaf65bc9d9a48ee2db60af1a352d",
+    "lines": 361,
+    "domains": {
+      "讨论与工具": [
+        4,
+        12
+      ],
+      "阅读与课件": [
+        16,
+        22
+      ],
+      "笔记与识别": [
+        57,
+        23
+      ],
+      "复习与自测": [
+        8,
+        81
+      ],
+      "工作区": [
+        51,
+        16
+      ]
+    },
+    "definitions": {
+      "host_allowed": 30,
+      "require_origin": 36,
+      "owner_id": 47,
+      "CourseBody": 57,
+      "ReadingBody": 61,
+      "CompareBody": 66,
+      "NoteFile": 70,
+      "NoteBody": 75,
+      "NoteReviewBody": 86,
+      "visible": 93,
+      "backup_failure": 99,
+      "download_backup": 107,
+      "import_backup": 124,
+      "compare": 142,
+      "page_notes": 148,
+      "read_note_request": 152,
+      "attachment_from_upload": 161,
+      "save_note_payload": 192,
+      "save_note": 208,
+      "note_attachment": 213,
+      "delete_note": 224,
+      "update_note": 230,
+      "schedule_note": 235,
+      "list_course_notes": 246,
+      "list_courses": 251,
+      "create_course": 256,
+      "course": 261,
+      "rename_course": 266,
+      "delete_course": 271,
+      "save_reading": 279,
+      "stage_upload": 284,
+      "upload": 304,
+      "job": 323,
+      "retry": 328,
+      "version": 333,
+      "thumbnail": 338,
+      "pdf": 346,
+      "page": 360
+    }
+  },
+  "courselens/assessment/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0,
+    "domains": {},
+    "definitions": {}
+  },
+  "courselens/assessment/quiz.py": {
+    "sha256": "deda2acaf3db43de558dc3afbf1d3b0af7373a985f9fc499b82c3b155bfcb362",
+    "lines": 33,
+    "domains": {
+      "笔记与识别": [
+        1,
+        3
+      ],
+      "复习与自测": [
+        6,
+        1
+      ]
+    },
+    "definitions": {
+      "_text": 7,
+      "validate": 13
+    }
+  },
+  "courselens/assessment/requests.py": {
+    "sha256": "295b78e2507a173d5fd372f0fb02401c8fa08ba3dfa07458804e8baa6099ae16",
+    "lines": 69,
+    "domains": {
+      "授权与查证": [
+        3,
+        7
+      ],
+      "笔记与识别": [
+        6,
+        5
+      ],
+      "复习与自测": [
+        7,
+        9
+      ],
+      "工作区": [
+        2,
+        37
+      ]
+    },
+    "definitions": {
+      "make_wire": 45
+    }
+  },
+  "courselens/assessment/semantic_review.py": {
+    "sha256": "bc7e24057955f5c9739a227d9a35ed1c2fde218d7ed15749114fdeae8e2ad294",
+    "lines": 25,
+    "domains": {
+      "授权与查证": [
+        4,
+        1
+      ],
+      "复习与自测": [
+        5,
+        9
+      ]
+    },
+    "definitions": {
+      "assess": 6
+    }
+  },
+  "courselens/formula.py": {
+    "sha256": "7e05cf975b27b41210a6010ffdda11264d3ef36d1d4a4e32ef98d6e44f751ac4",
+    "lines": 101,
+    "domains": {
+      "讨论与工具": [
+        3,
+        8
+      ],
+      "阅读与课件": [
+        1,
+        1
+      ],
+      "笔记与识别": [
+        14,
+        12
+      ]
+    },
+    "definitions": {
+      "FormulaError": 25,
+      "available": 29,
+      "text_available": 33,
+      "recognize": 40,
+      "recognize_text": 46,
+      "_recognize": 52
+    }
+  },
+  "courselens/settings.py": {
+    "sha256": "c117161f6df09961005f1bd88426bdddcda03b2fbe93137e13a02ff6cad43d55",
+    "lines": 17,
+    "domains": {
+      "复习与自测": [
+        2,
+        12
+      ],
+      "工作区": [
+        3,
+        8
+      ]
+    },
+    "definitions": {
+      "database_path": 7,
+      "review_interval_days": 12
+    }
+  },
+  "courselens/storage/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0,
+    "domains": {},
+    "definitions": {}
+  },
+  "courselens/storage/assessments.py": {
+    "sha256": "f6f6c364afc72132a5325f2a5b6bc9339fdd30835588ab6f34a078880bc3647f",
+    "lines": 294,
+    "domains": {
+      "讨论与工具": [
+        18,
+        1
+      ],
+      "授权与查证": [
+        29,
+        1
+      ],
+      "阅读与课件": [
+        1,
+        47
+      ],
+      "笔记与识别": [
+        21,
+        36
+      ],
+      "复习与自测": [
+        38,
+        12
+      ],
+      "工作区": [
+        6,
+        11
+      ]
+    },
+    "definitions": {
+      "expire": 22,
+      "quiz_inputs": 30,
+      "draft_fields": 41,
+      "validated_drafts": 53,
+      "draft_thread": 74,
+      "saved_note_drafts": 85,
+      "fields_from_wire": 102,
+      "public": 107,
+      "owned": 134,
+      "prepare": 138,
+      "state": 193,
+      "current_inputs": 204,
+      "claim": 224,
+      "running": 244,
+      "finish": 250,
+      "latest_review": 290
+    }
+  },
+  "courselens/storage/backup.py": {
+    "sha256": "01373af89ee123d78acf5065b6b707b4cd69c6cbec9e30863b6605087a32d3b6",
+    "lines": 251,
+    "domains": {
+      "讨论与工具": [
+        8,
+        30
+      ],
+      "授权与查证": [
+        6,
+        25
+      ],
+      "阅读与课件": [
+        4,
+        12
+      ],
+      "笔记与识别": [
+        11,
+        40
+      ],
+      "复习与自测": [
+        8,
+        52
+      ],
+      "工作区": [
+        39,
+        11
+      ]
+    },
+    "definitions": {
+      "BackupError": 20,
+      "_check": 59,
+      "_portable": 64,
+      "_files": 93,
+      "_copy": 108,
+      "export_workspace": 116,
+      "_load_records": 148,
+      "_stage": 187,
+      "_merge": 210,
+      "import_workspace": 237
+    }
+  },
+  "courselens/storage/database.py": {
+    "sha256": "c7f89667b2abf7cbcfdd84574f843737b4d329a4baa7fc30b18cf73faa8d09bc",
+    "lines": 91,
+    "domains": {
+      "工作区": [
+        2,
+        6
+      ]
+    },
+    "definitions": {
+      "migration_files": 11,
+      "apply_sql": 19,
+      "require_fts5": 33,
+      "migrate": 37,
+      "ready": 72,
+      "connect": 86
+    }
+  },
+  "courselens/storage/documents.py": {
+    "sha256": "25e8bf03bb242181bbaf9260d57ff561bc09b3e6fdf77ec44f3c92fc1d46abd8",
+    "lines": 87,
+    "domains": {
+      "阅读与课件": [
+        2,
+        12
+      ],
+      "工作区": [
+        11,
+        5
+      ]
+    },
+    "definitions": {
+      "original_path": 8,
+      "pdf_path": 12,
+      "register": 24,
+      "version_detail": 53,
+      "page_detail": 66,
+      "job_detail": 77
+    }
+  },
+  "courselens/storage/formulas.py": {
+    "sha256": "0d6d0aad6781a1d359289a6954bbe53a82074edf437f66a879c1f62166c8e5e2",
+    "lines": 39,
+    "domains": {
+      "笔记与识别": [
+        4,
+        18
+      ],
+      "工作区": [
+        2,
+        5
+      ]
+    },
+    "definitions": {
+      "_result": 9,
+      "for_page": 13,
+      "save": 22,
+      "delete": 35
+    }
+  },
+  "courselens/storage/grants.py": {
+    "sha256": "3077d82244a210bbd30d967ca2d0996bf232c4d7680116b1d05ce2901bc9ba3e",
+    "lines": 183,
+    "domains": {
+      "讨论与工具": [
+        17,
+        1
+      ],
+      "授权与查证": [
+        36,
+        1
+      ],
+      "阅读与课件": [
+        4,
+        34
+      ],
+      "笔记与识别": [
+        3,
+        40
+      ],
+      "工作区": [
+        10,
+        7
+      ]
+    },
+    "definitions": {
+      "_public_grant": 24,
+      "_target": 55,
+      "active_grant": 60,
+      "matching_grant": 69,
+      "claim_grant": 77,
+      "list_grants": 100,
+      "revoke_grant": 110,
+      "record_agent_step": 124,
+      "list_agent_steps": 153
+    }
+  },
+  "courselens/storage/learning.py": {
+    "sha256": "8c2ce3732017d0a90f76b44cbfb7dc5dc146a4f587af147c21ec987f2773f9eb",
+    "lines": 352,
+    "domains": {
+      "授权与查证": [
+        2,
+        10
+      ],
+      "阅读与课件": [
+        5,
+        75
+      ],
+      "笔记与识别": [
+        21,
+        55
+      ],
+      "复习与自测": [
+        66,
+        1
+      ],
+      "工作区": [
+        19,
+        9
+      ]
+    },
+    "definitions": {
+      "LearningConflict": 15,
+      "now": 19,
+      "current_source": 23,
+      "mark_for": 32,
+      "quiz_for": 38,
+      "active_due": 43,
+      "attempt_view": 49,
+      "quiz_material": 54,
+      "quiz_current": 91,
+      "quiz_view": 103,
+      "mark_view": 112,
+      "page_marks": 127,
+      "create_mark": 137,
+      "reopen": 150,
+      "open_quiz": 164,
+      "quiz_detail": 172,
+      "previous_attempt": 178,
+      "record_attempt": 186,
+      "publish_model_quiz": 206,
+      "submit": 224,
+      "course_marks": 246,
+      "all_marks": 260,
+      "update_mark": 312,
+      "delete_mark": 323,
+      "merge_marks": 335
+    }
+  },
+  "courselens/storage/migrate.py": {
+    "sha256": "7282e992a1db3c85cae4498ec3edbe151ad3ee3c3524163c5c64f3988dbff40d",
+    "lines": 14,
+    "domains": {
+      "工作区": [
+        2,
+        3
+      ]
+    },
+    "definitions": {
+      "main": 7
+    }
+  },
+  "courselens/storage/migrations/0001_course_workspace.sql": {
+    "sha256": "40a5f95773bf0b02e6a9d7148fb2c3d386c92b37e46cf76aabe5bd601390cb52",
+    "lines": 5,
+    "domains": {
+      "工作区": [
+        1,
+        1
+      ]
+    }
+  },
+  "courselens/storage/migrations/0002_document_workspace.sql": {
+    "sha256": "c58cfb3311a956c00af8092dc80904a4c0910e88e771381619e01603a58be349",
+    "lines": 54,
+    "domains": {
+      "阅读与课件": [
+        2,
+        14
+      ],
+      "工作区": [
+        6,
+        4
+      ]
+    }
+  },
+  "courselens/storage/migrations/0003_page_tutor.sql": {
+    "sha256": "2065a905e3710c2633ad06ae832df08b30b6ba719ff6d3fff012f9b823f2280f",
+    "lines": 27,
+    "domains": {
+      "讨论与工具": [
+        6,
+        1
+      ]
+    }
+  },
+  "courselens/storage/migrations/0004_evidence_search.sql": {
+    "sha256": "cac9d2016e8a558be7aa2c19f8e17b211170395dfbd9a4e801dcad417b1febe8",
+    "lines": 36,
+    "domains": {
+      "讨论与工具": [
+        2,
+        1
+      ],
+      "授权与查证": [
+        5,
+        6
+      ]
+    }
+  },
+  "courselens/storage/migrations/0005_segmented_fts.sql": {
+    "sha256": "f9c24cf5ea401a2a966a5bd16656eac9e5c7e6b05239ebc86cdedfe92f6d65ba",
+    "lines": 3,
+    "domains": {
+      "工作区": [
+        1,
+        3
+      ]
+    }
+  },
+  "courselens/storage/migrations/0006_learning_feedback.sql": {
+    "sha256": "83030a6004a6545bd9e559343224dec85f77a41ca53a0662e31f3988694bc849",
+    "lines": 49,
+    "domains": {
+      "讨论与工具": [
+        1,
+        15
+      ],
+      "笔记与识别": [
+        1,
+        4
+      ],
+      "复习与自测": [
+        9,
+        11
+      ]
+    }
+  },
+  "courselens/storage/migrations/0007_grading_policy.sql": {
+    "sha256": "b825f204befaf61991384faa3ba0be46b2e42501da85c0af3b9cd309160a3ad7",
+    "lines": 13,
+    "domains": {
+      "复习与自测": [
+        1,
+        8
+      ],
+      "工作区": [
+        2,
+        2
+      ]
+    }
+  },
+  "courselens/storage/migrations/0008_core_completion.sql": {
+    "sha256": "697018164b81179f87ba06c9f0b99fc0c22bd5d03fa98f7d5001a308ca4e43ea",
+    "lines": 32,
+    "domains": {
+      "授权与查证": [
+        1,
+        8
+      ],
+      "笔记与识别": [
+        2,
+        26
+      ],
+      "复习与自测": [
+        1,
+        4
+      ],
+      "工作区": [
+        4,
+        21
+      ]
+    }
+  },
+  "courselens/storage/migrations/0009_import_progress.sql": {
+    "sha256": "60a67f645db5da0d4268f7485e5d4c48182453aca34b20a9ef4f7b84cd84fae6",
+    "lines": 4,
+    "domains": {}
+  },
+  "courselens/storage/migrations/0010_semantic_review.sql": {
+    "sha256": "a1ada359a9d8843b270925cd2265858fa594230ed606fc866cf6f97214001f7c",
+    "lines": 24,
+    "domains": {
+      "授权与查证": [
+        1,
+        12
+      ],
+      "复习与自测": [
+        1,
+        8
+      ]
+    }
+  },
+  "courselens/storage/migrations/0011_joint_page_threads.sql": {
+    "sha256": "2922bfd3b184df1a9c424d4dfdde6ed931acfeb1c0632fe7e06e3dbde003ae0f",
+    "lines": 22,
+    "domains": {
+      "讨论与工具": [
+        11,
+        1
+      ],
+      "授权与查证": [
+        3,
+        6
+      ]
+    }
+  },
+  "courselens/storage/migrations/0012_learning_agent.sql": {
+    "sha256": "3772991ddaa68a7c6b10680fd88f223bc975413036e90a5b24078309376b8327",
+    "lines": 45,
+    "domains": {
+      "讨论与工具": [
+        6,
+        5
+      ],
+      "授权与查证": [
+        5,
+        1
+      ],
+      "阅读与课件": [
+        1,
+        10
+      ],
+      "笔记与识别": [
+        1,
+        14
+      ],
+      "复习与自测": [
+        1,
+        15
+      ],
+      "工作区": [
+        3,
+        4
+      ]
+    }
+  },
+  "courselens/storage/migrations/0013_discussion_lifecycle.sql": {
+    "sha256": "4e32a1ece62d0f26b6b594d0d8607652a802e1943e0eea53343d09e3e5074de4",
+    "lines": 28,
+    "domains": {
+      "讨论与工具": [
+        9,
+        1
+      ],
+      "授权与查证": [
+        5,
+        6
+      ]
+    }
+  },
+  "courselens/storage/migrations/0014_page_formula.sql": {
+    "sha256": "f24239f69ebed6ecded6f412aac30c1186fb63b91a0c28b46ab3087163c07d8f",
+    "lines": 7,
+    "domains": {
+      "笔记与识别": [
+        1,
+        1
+      ]
+    }
+  },
+  "courselens/storage/migrations/0015_note_attachment.sql": {
+    "sha256": "46ae8297820e6247822b57117023bba22fcda158239065ea1b1528eddacc14d1",
+    "lines": 8,
+    "domains": {
+      "笔记与识别": [
+        3,
+        1
+      ],
+      "工作区": [
+        1,
+        3
+      ]
+    }
+  },
+  "courselens/storage/migrations/0016_note_review.sql": {
+    "sha256": "f8e23cb20af404acf14841d3ec4c0f280f45ea524c921ccf9ee6259a96480dbc",
+    "lines": 61,
+    "domains": {
+      "讨论与工具": [
+        1,
+        23
+      ],
+      "授权与查证": [
+        1,
+        48
+      ],
+      "笔记与识别": [
+        15,
+        1
+      ],
+      "复习与自测": [
+        9,
+        2
+      ],
+      "工作区": [
+        13,
+        1
+      ]
+    }
+  },
+  "courselens/storage/migrations/0017_note_review_completion.sql": {
+    "sha256": "1b97da77819bb47ac03a7777c5d759a54fff0b31d4475c0f19531b19cec0ee16",
+    "lines": 1,
+    "domains": {
+      "笔记与识别": [
+        1,
+        1
+      ],
+      "复习与自测": [
+        1,
+        1
+      ],
+      "工作区": [
+        1,
+        1
+      ]
+    }
+  },
+  "courselens/storage/migrations/0018_discussion_permissions.sql": {
+    "sha256": "57b01bc0e4cf02a1e8b2cc31eb1e13b4195c5ab1c21f83e57045830c2bf9bb26",
+    "lines": 4,
+    "domains": {
+      "授权与查证": [
+        4,
+        1
+      ],
+      "阅读与课件": [
+        1,
+        2
+      ],
+      "工作区": [
+        1,
+        4
+      ]
+    }
+  },
+  "courselens/storage/migrations/0019_note_review_count.sql": {
+    "sha256": "05547ef46dc7572dc1bcccf1cc9dadbcb57aa670c6d887c519db6fdc6e46bde1",
+    "lines": 3,
+    "domains": {
+      "笔记与识别": [
+        2,
+        1
+      ],
+      "复习与自测": [
+        2,
+        1
+      ],
+      "工作区": [
+        2,
+        1
+      ]
+    }
+  },
+  "courselens/storage/migrations/0020_note_review_count_sync.sql": {
+    "sha256": "d858bf1d98e873f26613b5006c4eb4b97cb0154fc4b4685b5fbdf8cc4a13fc35",
+    "lines": 13,
+    "domains": {
+      "笔记与识别": [
+        4,
+        1
+      ],
+      "复习与自测": [
+        8,
+        2
+      ],
+      "工作区": [
+        3,
+        1
+      ]
+    }
+  },
+  "courselens/storage/migrations/0021_local_workspace.sql": {
+    "sha256": "fd8a30a377da7c8b3612f409e604fe7bb6dcf5818e40bf6e970b76c92db0a3d1",
+    "lines": 30,
+    "domains": {
+      "讨论与工具": [
+        2,
+        23
+      ],
+      "授权与查证": [
+        2,
+        18
+      ],
+      "笔记与识别": [
+        1,
+        13
+      ],
+      "复习与自测": [
+        1,
+        26
+      ],
+      "工作区": [
+        7,
+        1
+      ]
+    }
+  },
+  "courselens/storage/provider_settings.py": {
+    "sha256": "ca09a26445fcba0c1c4aaf545d610a2351777974fbdfc34fa77e106eca5471f7",
+    "lines": 59,
+    "domains": {
+      "讨论与工具": [
+        1,
+        7
+      ],
+      "授权与查证": [
+        2,
+        29
+      ],
+      "工作区": [
+        3,
+        10
+      ]
+    },
+    "definitions": {
+      "location": 16,
+      "read": 22,
+      "change": 36
+    }
+  },
+  "courselens/storage/queue.py": {
+    "sha256": "745c78b8ed1919dc37ed2a86824c805abdafad522741e04c089ee7fa37b61243",
+    "lines": 95,
+    "domains": {
+      "阅读与课件": [
+        2,
+        12
+      ],
+      "笔记与识别": [
+        1,
+        60
+      ],
+      "工作区": [
+        3,
+        11
+      ]
+    },
+    "definitions": {
+      "claim": 16,
+      "fail": 36,
+      "update_progress": 47,
+      "publish": 57
+    }
+  },
+  "courselens/storage/retrieval.py": {
+    "sha256": "1603e331e63ddeffbf482699d248df7b2578f0a480bac1882ef7b27c12d5fd8c",
+    "lines": 214,
+    "domains": {
+      "讨论与工具": [
+        1,
+        9
+      ],
+      "授权与查证": [
+        1,
+        34
+      ],
+      "阅读与课件": [
+        1,
+        9
+      ],
+      "笔记与识别": [
+        2,
+        9
+      ],
+      "工作区": [
+        21,
+        5
+      ]
+    },
+    "definitions": {
+      "get_page": 28,
+      "selected_pages": 33,
+      "textbook_terms": 48,
+      "visual_intent": 54,
+      "direct_textbooks": 62,
+      "textbook_body": 101,
+      "relevant_passage": 105,
+      "recommend_textbooks": 141,
+      "search": 188
+    }
+  },
+  "courselens/storage/search_grants.py": {
+    "sha256": "dd5fe6c4c46921a5075c0c56aa495568daef9e47bf38e541b91cf46528702e80",
+    "lines": 150,
+    "domains": {
+      "讨论与工具": [
+        4,
+        22
+      ],
+      "授权与查证": [
+        39,
+        7
+      ],
+      "阅读与课件": [
+        2,
+        35
+      ],
+      "复习与自测": [
+        1,
+        51
+      ],
+      "工作区": [
+        7,
+        7
+      ]
+    },
+    "definitions": {
+      "packet": 18,
+      "start_turn_search": 22,
+      "preview": 51,
+      "claim": 70,
+      "view": 88,
+      "finish": 108,
+      "for_page": 121,
+      "finding": 131,
+      "save_finding": 145
+    }
+  },
+  "courselens/storage/segmentation.py": {
+    "sha256": "d12260ce7e58a969289604e8006d2d84a373b10edb569edf96e9519d66e52b3a",
+    "lines": 23,
+    "domains": {},
+    "definitions": {
+      "normalize": 12,
+      "segment": 16,
+      "segmented_terms": 20
+    }
+  },
+  "courselens/storage/semantic_reviews.py": {
+    "sha256": "0a285f9b459993b5241dcf8cfe96e04834472a59501ddd34eec9b822efaf854b",
+    "lines": 35,
+    "domains": {
+      "讨论与工具": [
+        1,
+        6
+      ],
+      "授权与查证": [
+        3,
+        20
+      ],
+      "复习与自测": [
+        1,
+        35
+      ],
+      "工作区": [
+        1,
+        6
+      ]
+    },
+    "definitions": {
+      "packet": 9
+    }
+  },
+  "courselens/storage/study.py": {
+    "sha256": "8faf7dae729a9313195b0bd0bc4cec4fa27fca9085f368c997e40ba36bd190cc",
+    "lines": 227,
+    "domains": {
+      "授权与查证": [
+        2,
+        18
+      ],
+      "阅读与课件": [
+        3,
+        48
+      ],
+      "笔记与识别": [
+        61,
+        12
+      ],
+      "复习与自测": [
+        26,
+        49
+      ],
+      "工作区": [
+        27,
+        8
+      ]
+    },
+    "definitions": {
+      "NoteAttachment": 12,
+      "_with_attachments": 18,
+      "compare": 28,
+      "NoteConflict": 44,
+      "_note_views": 56,
+      "_view": 71,
+      "notes": 75,
+      "_sync_mark": 83,
+      "_review_time": 97,
+      "write_note": 106,
+      "schedule_note": 169,
+      "note_attachment": 194,
+      "delete_note": 204,
+      "course_notes": 223
+    }
+  },
+  "courselens/storage/threads.py": {
+    "sha256": "cce42265941b5cab11f6ac7359f5b32489f9e502a93d12a94d3fa25de7702de7",
+    "lines": 817,
+    "domains": {
+      "讨论与工具": [
+        158,
+        14
+      ],
+      "授权与查证": [
+        27,
+        8
+      ],
+      "阅读与课件": [
+        5,
+        92
+      ],
+      "笔记与识别": [
+        3,
+        760
+      ],
+      "复习与自测": [
+        15,
+        419
+      ],
+      "工作区": [
+        19,
+        8
+      ]
+    },
+    "definitions": {
+      "expire": 34,
+      "provenance": 43,
+      "source_proofs": 83,
+      "_steps_for_turns": 103,
+      "_thread_counts": 129,
+      "_thread_summary": 141,
+      "joint_record": 160,
+      "joint_details": 188,
+      "joint_list": 194,
+      "create_joint": 206,
+      "list_page_threads": 236,
+      "create_page_thread": 249,
+      "thread_meta": 263,
+      "ensure_page_thread": 274,
+      "snapshot": 287,
+      "save_preview": 419,
+      "public": 434,
+      "history": 453,
+      "state": 521,
+      "claim": 539,
+      "reopen_for_continue": 582,
+      "is_sending": 605,
+      "extend_lease": 612,
+      "finish": 622,
+      "update_thread": 663,
+      "clear_thread_context": 683,
+      "thread_context_inputs": 698,
+      "save_compaction": 731,
+      "delete_impact": 745,
+      "delete_thread": 780,
+      "page_eligible_turns": 805
+    }
+  },
+  "courselens/storage/windows_provider_settings.py": {
+    "sha256": "95441e60f597c35d4ee0096185e13c882c1ddc64a1b68ba7a91c529cc54d059b",
+    "lines": 147,
+    "domains": {
+      "授权与查证": [
+        3,
+        70
+      ],
+      "工作区": [
+        2,
+        19
+      ]
+    },
+    "definitions": {
+      "_storage_errors": 26,
+      "_current_user": 33,
+      "_attributes": 38,
+      "_is_private": 48,
+      "_check_private": 58,
+      "_open_existing": 74,
+      "_require_local": 94,
+      "read": 99,
+      "write": 119
+    }
+  },
+  "courselens/storage/workspaces.py": {
+    "sha256": "1a2de8d9b8a601525dd37121b01dbde4083a4adbba7e47f7b021a520c56b4d6f",
+    "lines": 196,
+    "domains": {
+      "讨论与工具": [
+        8,
+        74
+      ],
+      "授权与查证": [
+        8,
+        78
+      ],
+      "阅读与课件": [
+        7,
+        7
+      ],
+      "笔记与识别": [
+        4,
+        43
+      ],
+      "复习与自测": [
+        11,
+        40
+      ],
+      "工作区": [
+        59,
+        6
+      ]
+    },
+    "definitions": {
+      "CourseBusy": 10,
+      "workspace_id": 14,
+      "courses": 19,
+      "save_course": 53,
+      "delete_course": 70,
+      "select_course": 155,
+      "save_reading": 175,
+      "course_detail": 180
+    }
+  },
+  "courselens/tutor/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0,
+    "domains": {},
+    "definitions": {}
+  },
+  "courselens/tutor/agent.py": {
+    "sha256": "3937cdd54b466b4ba5b7e51f735ae75cf4a34f8484c80d7246d25d7d409f6fd3",
+    "lines": 806,
+    "domains": {
+      "讨论与工具": [
+        25,
+        9
+      ],
+      "授权与查证": [
+        41,
+        11
+      ],
+      "阅读与课件": [
+        6,
+        62
+      ],
+      "笔记与识别": [
+        3,
+        109
+      ],
+      "工作区": [
+        8,
+        9
+      ]
+    },
+    "definitions": {
+      "RouteDecision": 24,
+      "AgentRunResult": 32,
+      "LearningRouter": 49,
+      "_status_label": 92,
+      "_step_label": 115,
+      "_merge_usage": 161,
+      "_strip_images_for_checkpoint": 180,
+      "_restore_images_from_checkpoint": 201,
+      "LearningExecutor": 221
+    }
+  },
+  "courselens/tutor/capacity.py": {
+    "sha256": "61ae23613e0abfc2368482aa5efe5b56bf0b443f322e920d6ac271a0578a7dcf",
+    "lines": 57,
+    "domains": {},
+    "definitions": {
+      "parse_token_capacity": 21,
+      "format_token_capacity": 50
+    }
+  },
+  "courselens/tutor/compaction.py": {
+    "sha256": "b70e1d72303b3042685694b646e24ab2d4682128f14c7c3670649ad8ec3e6ab1",
+    "lines": 219,
+    "domains": {
+      "讨论与工具": [
+        4,
+        10
+      ],
+      "授权与查证": [
+        3,
+        64
+      ],
+      "阅读与课件": [
+        5,
+        70
+      ],
+      "笔记与识别": [
+        3,
+        10
+      ],
+      "工作区": [
+        3,
+        3
+      ]
+    },
+    "definitions": {
+      "estimate_text_tokens": 16,
+      "estimate_messages_tokens": 26,
+      "_compact_snippet": 47,
+      "build_local_compaction": 54,
+      "estimate_thread_context": 163
+    }
+  },
+  "courselens/tutor/context.py": {
+    "sha256": "bed18f5380234b66cfe19b80fdd3ed7ba1d553bd10ad7c7277aa0f1d2c80debe",
+    "lines": 336,
+    "domains": {
+      "讨论与工具": [
+        18,
+        16
+      ],
+      "授权与查证": [
+        31,
+        9
+      ],
+      "阅读与课件": [
+        6,
+        26
+      ],
+      "笔记与识别": [
+        6,
+        43
+      ],
+      "工作区": [
+        5,
+        140
+      ]
+    },
+    "definitions": {
+      "digest": 34,
+      "repair_request": 38,
+      "resolve": 50,
+      "extract_substantive_answer": 158,
+      "filter_clean_history": 184,
+      "build_agent_initial_messages": 231
+    }
+  },
+  "courselens/tutor/evidence.py": {
+    "sha256": "c96ad85e9b02596f5dd460598977f75c05f6c731a7125045a7641668b0a6be37",
+    "lines": 239,
+    "domains": {
+      "讨论与工具": [
+        2,
+        5
+      ],
+      "授权与查证": [
+        30,
+        1
+      ],
+      "阅读与课件": [
+        1,
+        113
+      ],
+      "复习与自测": [
+        1,
+        223
+      ],
+      "工作区": [
+        1,
+        5
+      ]
+    },
+    "definitions": {
+      "normal": 12,
+      "whole_span": 16,
+      "full_quote_start": 30,
+      "contradicts": 35,
+      "SentenceSupport": 41,
+      "candidates": 65,
+      "EvidenceValidator": 77,
+      "ResultGate": 164,
+      "publish_tutoring": 192
+    }
+  },
+  "courselens/tutor/model.py": {
+    "sha256": "e5934f04d3e4d6be7befe56c14ea133753d1b132b254e038adfa1665154760bf",
+    "lines": 454,
+    "domains": {
+      "讨论与工具": [
+        6,
+        13
+      ],
+      "授权与查证": [
+        2,
+        346
+      ],
+      "笔记与识别": [
+        6,
+        330
+      ],
+      "复习与自测": [
+        5,
+        50
+      ],
+      "工作区": [
+        9,
+        13
+      ]
+    },
+    "definitions": {
+      "provider_mode": 16,
+      "ModelError": 20,
+      "ModelConfig": 25,
+      "ChatCompletionResult": 103,
+      "TruncatedModelError": 113,
+      "ModelPort": 119,
+      "counts": 124,
+      "json_object": 144,
+      "answer_prefix": 154,
+      "sse_lines": 182,
+      "_merge_tool_call_deltas": 209,
+      "_ordered_tool_calls": 229,
+      "read_stream_chat": 238,
+      "rejection": 319,
+      "local_fixture": 324,
+      "ChatModel": 354
+    }
+  },
+  "courselens/tutor/provider_policy.py": {
+    "sha256": "3207670dcccf34aa7f1935c6365b047c5f38d9a530f8f19c1722dc65029c2f90",
+    "lines": 292,
+    "domains": {
+      "讨论与工具": [
+        4,
+        6
+      ],
+      "笔记与识别": [
+        1,
+        179
+      ],
+      "工作区": [
+        1,
+        6
+      ]
+    },
+    "definitions": {
+      "_validate_https_url": 53,
+      "endpoint": 66,
+      "models_endpoint": 71,
+      "effective_output_budget": 78,
+      "thinking": 89,
+      "wire_options": 105,
+      "default_efforts": 118,
+      "reasoning_parameters": 123,
+      "advanced_parameters": 145,
+      "check_context": 154,
+      "_positive_int": 172,
+      "parse_discovered_model": 178,
+      "discover_models": 255
+    }
+  },
+  "courselens/tutor/scope.py": {
+    "sha256": "e09eede98a7039e4bd566b716bb8846e3727977e3ae757306704c94a90813ce1",
+    "lines": 263,
+    "domains": {
+      "讨论与工具": [
+        13,
+        1
+      ],
+      "授权与查证": [
+        11,
+        1
+      ],
+      "阅读与课件": [
+        7,
+        25
+      ],
+      "笔记与识别": [
+        3,
+        31
+      ],
+      "工作区": [
+        7,
+        14
+      ]
+    },
+    "definitions": {
+      "_digest": 7,
+      "FocusScope": 12,
+      "EvidenceLedger": 81
+    }
+  },
+  "courselens/tutor/search.py": {
+    "sha256": "5ddf97a8df8f431a7cb21608fdd2c7bec64d58f90a5cb58eeaf9b8be29ce30d5",
+    "lines": 99,
+    "domains": {
+      "工作区": [
+        2,
+        46
+      ]
+    },
+    "definitions": {
+      "SearchError": 13,
+      "valid_keywords": 17,
+      "valid_url": 23,
+      "SearchConfig": 37,
+      "SearchPort": 59,
+      "DeepSeekSearch": 63
+    }
+  },
+  "courselens/tutor/tools.py": {
+    "sha256": "1291ffcf87f6ff201620ddd663086c054db04b3fa193848afef92df5f924ae28",
+    "lines": 172,
+    "domains": {
+      "讨论与工具": [
+        3,
+        1
+      ],
+      "授权与查证": [
+        3,
+        111
+      ],
+      "阅读与课件": [
+        3,
+        8
+      ],
+      "笔记与识别": [
+        2,
+        34
+      ],
+      "工作区": [
+        4,
+        8
+      ]
+    },
+    "definitions": {
+      "openai_tools": 137,
+      "parse_structured_tool_requests": 146
+    }
+  },
+  "courselens/worker/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0,
+    "domains": {},
+    "definitions": {}
+  },
+  "courselens/worker/__main__.py": {
+    "sha256": "cbba9d7e3a51abe8bcac6028f90d93fd92f0305ceb9aead11e773faaf67da94b",
+    "lines": 85,
+    "domains": {
+      "讨论与工具": [
+        1,
+        8
+      ],
+      "阅读与课件": [
+        1,
+        58
+      ],
+      "工作区": [
+        6,
+        11
+      ]
+    },
+    "definitions": {
+      "run_one": 18,
+      "main": 52
+    }
+  },
+  "courselens/worker/convert.py": {
+    "sha256": "a9830230b224add0483e7984794d663e994c769e87e745885c615df50245e21b",
+    "lines": 198,
+    "domains": {
+      "阅读与课件": [
+        51,
+        13
+      ],
+      "笔记与识别": [
+        7,
+        27
+      ],
+      "工作区": [
+        1,
+        61
+      ]
+    },
+    "definitions": {
+      "ConversionError": 33,
+      "read_pptx_count": 37,
+      "find_soffice": 60,
+      "convert_slides": 77,
+      "pdf_pages": 103,
+      "extract_large_pdf": 112,
+      "extract_layout_text": 119,
+      "limited_pages": 131,
+      "prepare_stream": 162,
+      "prepare": 195
+    }
+  },
+  "docs/decisions/changes.md": {
+    "sha256": "de37b2fea1f34f9d6847ab1f508375538129612d03c166058f706257c48d4d1a",
+    "lines": 36,
+    "domains": {
+      "讨论与工具": [
+        5,
+        10
+      ],
+      "授权与查证": [
+        5,
+        6
+      ],
+      "阅读与课件": [
+        7,
+        7
+      ],
+      "笔记与识别": [
+        8,
+        6
+      ],
+      "复习与自测": [
+        4,
+        7
+      ],
+      "工作区": [
+        2,
+        20
+      ]
+    },
+    "sections": {
+      "设计变更日志": 1
+    }
+  },
+  "docs/decisions/note-review.md": {
+    "sha256": "4c7b5464c96d73d9ebdd8827aa27b9b49bc8b1a714a05b7626622fc199ce47d7",
+    "lines": 9,
+    "domains": {
+      "讨论与工具": [
+        2,
+        7
+      ],
+      "阅读与课件": [
+        1,
+        9
+      ],
+      "笔记与识别": [
+        4,
+        1
+      ],
+      "复习与自测": [
+        3,
+        1
+      ]
+    },
+    "sections": {
+      "笔记与复习统一": 1
+    }
+  },
+  "docs/decisions/phase-1.md": {
+    "sha256": "25c2a5b047a36c0df0dcb9018028ac47d868ac53cd2b72e7b15095baba58d7a5",
+    "lines": 39,
+    "domains": {
+      "讨论与工具": [
+        1,
+        37
+      ],
+      "授权与查证": [
+        2,
+        11
+      ],
+      "阅读与课件": [
+        6,
+        19
+      ],
+      "复习与自测": [
+        1,
+        33
+      ]
+    },
+    "sections": {
+      "Phase 1 决策与实验": 1,
+      "PDR-01 本机会话和课程归属": 5,
+      "PDR-02 持久任务和中断恢复": 13,
+      "PDR-03 原件、提取与转换": 21,
+      "继续开放": 31,
+      "Phase 2 收尾补记": 35
+    }
+  },
+  "docs/decisions/phase-2.md": {
+    "sha256": "9ad982d3aa804a07ee2abfc101e1262faddfc2993836e5578667c0c0363b26d9",
+    "lines": 13,
+    "domains": {
+      "讨论与工具": [
+        1,
+        3
+      ],
+      "授权与查证": [
+        1,
+        6
+      ]
+    },
+    "sections": {
+      "Phase 2 设计决策": 1,
+      "复核证据及后续": 9
+    }
+  },
+  "docs/decisions/phase-3.md": {
+    "sha256": "0335c20a2383ae294fbec85c31da89ebedaa327f822ae893a5adc7c2c6a9c798",
+    "lines": 14,
+    "domains": {
+      "授权与查证": [
+        1,
+        5
+      ],
+      "阅读与课件": [
+        2,
+        10
+      ]
+    },
+    "sections": {
+      "Phase 3 设计决策": 1,
+      "选型结果": 8
+    }
+  },
+  "docs/decisions/phase-4.md": {
+    "sha256": "6d9678791de82b6f3550ad1832e973b9600439e3959f44b1a504b65db934e876",
+    "lines": 13,
+    "domains": {
+      "授权与查证": [
+        2,
+        7
+      ],
+      "复习与自测": [
+        1,
+        10
+      ]
+    },
+    "sections": {
+      "Phase 4 实施决策": 1
+    }
+  },
+  "docs/decisions/phase-5.md": {
+    "sha256": "81376ddacc03e7675f2d04883355abc7fd77e9bb4df5734ed14e96d2e24a64a8",
+    "lines": 7,
+    "domains": {
+      "授权与查证": [
+        1,
+        3
+      ],
+      "复习与自测": [
+        1,
+        3
+      ]
+    },
+    "sections": {
+      "Phase 5 验收决策": 1
+    }
+  },
+  "docs/decisions/phase-5b.md": {
+    "sha256": "b9faff121696af920b1807a1bc285fd171965ca419c956a7a1446ad64a7abda7",
+    "lines": 9,
+    "domains": {
+      "授权与查证": [
+        3,
+        3
+      ],
+      "阅读与课件": [
+        1,
+        3
+      ],
+      "笔记与识别": [
+        1,
+        8
+      ]
+    },
+    "sections": {
+      "Phase 5B 核心功能细化": 1
+    }
+  },
+  "docs/decisions/phase-6-learning-agent.md": {
+    "sha256": "aa578efc785d41ecb6f10b6c5ec2abe605e8b5ea345d1053b49e54f90a530063",
+    "lines": 54,
+    "domains": {
+      "讨论与工具": [
+        16,
+        1
+      ],
+      "授权与查证": [
+        8,
+        33
+      ],
+      "阅读与课件": [
+        5,
+        9
+      ],
+      "复习与自测": [
+        1,
+        49
+      ],
+      "工作区": [
+        7,
+        9
+      ]
+    },
+    "sections": {
+      "Phase 6 ADR: Model Runtime 修复与 Learning Agent 架构演进": 1,
+      "1. 静态上下文架构与 Model Runtime 暴露的实际问题": 7,
+      "2. DeepSeek Super-agent 研究结论与适用性分析": 17,
+      "3. 候选方案与取舍": 30,
+      "4. 对 Assignment 2 SDD ADR 的修订影响": 39,
+      "5. 权限、质量、费用与延迟权衡": 51
+    }
+  },
+  "docs/decisions/phase-6b-lifecycle.md": {
+    "sha256": "3fabd494f0de667d8c67ff8bf25f4a6c0716b948069436d1d3ffc6d828d349e0",
+    "lines": 27,
+    "domains": {
+      "讨论与工具": [
+        11,
+        1
+      ],
+      "授权与查证": [
+        4,
+        18
+      ],
+      "阅读与课件": [
+        1,
+        19
+      ],
+      "笔记与识别": [
+        1,
+        27
+      ],
+      "复习与自测": [
+        3,
+        20
+      ],
+      "工作区": [
+        2,
+        26
+      ]
+    },
+    "sections": {
+      "Phase 6B ADR — Agent 运行生命周期、讨论管理与上下文压缩": 1,
+      "1. 真实联调触发的问题与根因": 5,
+      "2. 架构决策（Phase 6B）": 14,
+      "3. 兼容与守卫不变式": 24
+    }
+  },
+  "docs/decisions/README.md": {
+    "sha256": "40fe2d6b952deeb065c9fe47f42d91faa2235965b7b2741ccfef6fd57f5a31a1",
+    "lines": 90,
+    "domains": {
+      "讨论与工具": [
+        11,
+        11
+      ],
+      "授权与查证": [
+        11,
+        3
+      ],
+      "阅读与课件": [
+        3,
+        13
+      ],
+      "笔记与识别": [
+        9,
+        38
+      ],
+      "复习与自测": [
+        11,
+        3
+      ],
+      "工作区": [
+        7,
+        29
+      ]
+    },
+    "sections": {
+      "架构决策记录": 1
+    }
+  },
+  "docs/design-models/arch_v3.dot": {
+    "sha256": "de3381cad7dbf4c58120fdc3ac6adf64f9c5bef2f6a483291a1b8631a5973ec7",
+    "lines": 34,
+    "domains": {
+      "讨论与工具": [
+        1,
+        13
+      ],
+      "授权与查证": [
+        6,
+        8
+      ],
+      "阅读与课件": [
+        3,
+        6
+      ],
+      "复习与自测": [
+        1,
+        15
+      ],
+      "工作区": [
+        1,
+        1
+      ]
+    }
+  },
+  "docs/design-models/domain_v3.dot": {
+    "sha256": "ad26728722ebe3d3e57e683b475f4a5cb6a460b6012f2b21fee52767d5323167",
+    "lines": 29,
+    "domains": {
+      "讨论与工具": [
+        10,
+        10
+      ],
+      "授权与查证": [
+        11,
+        10
+      ],
+      "阅读与课件": [
+        1,
+        8
+      ],
+      "工作区": [
+        5,
+        1
+      ]
+    }
+  },
+  "docs/design-models/flow_v3.dot": {
+    "sha256": "4e3183574fdb6b321abfceaa48a7d1600ea14f85f1b672229fa3c17d3ff2e439",
+    "lines": 43,
+    "domains": {
+      "讨论与工具": [
+        3,
+        8
+      ],
+      "授权与查证": [
+        9,
+        7
+      ],
+      "工作区": [
+        1,
+        1
+      ]
+    }
+  },
+  "docs/design-models/README.md": {
+    "sha256": "f6a22d42bd27c79ea704459c1c817843f2e62281156d2fe23ff909a0d2bb28b9",
+    "lines": 52,
+    "domains": {
+      "讨论与工具": [
+        10,
+        1
+      ],
+      "授权与查证": [
+        9,
+        10
+      ],
+      "阅读与课件": [
+        2,
+        9
+      ],
+      "复习与自测": [
+        1,
+        30
+      ],
+      "工作区": [
+        2,
+        3
+      ]
+    },
+    "sections": {
+      "Assignment 3 修订设计模型（v3 · Learning Agent 架构）": 1,
+      "1. 逻辑与技术架构（对应 `arch_v3.dot`）": 5,
+      "2. 核心领域关系增量（对应 `domain_v3.dot`）": 22,
+      "4. Phase 6B 生命周期与上下文演进（v3.1 增量）": 28,
+      "3. Learning Agent 行为流程（对应 `flow_v3.dot`）": 34
+    }
+  },
+  "docs/development/HANDOFF.md": {
+    "sha256": "6d6fe073a7d71fcd1ea67a868505dee750e8f3f1017458c8f6189cb767ef1e5f",
+    "lines": 181,
+    "domains": {
+      "讨论与工具": [
+        23,
+        13
+      ],
+      "授权与查证": [
+        10,
+        10
+      ],
+      "阅读与课件": [
+        22,
+        3
+      ],
+      "笔记与识别": [
+        6,
+        10
+      ],
+      "复习与自测": [
+        21,
+        3
+      ],
+      "工作区": [
+        34,
+        1
+      ]
+    },
+    "sections": {
+      "CourseLens 开发与团队交接总入口（Phase 7 基线）": 1,
+      "一、项目背景与基线资料定位": 7,
+      "二、当前系统架构与核心源码导航": 37,
+      "三、全新环境搭建、运行、备份与脱敏演示指南": 79,
+      "方式一：SQLite CLI 一致性热备份": 107,
+      "方式二：Python sqlite3.backup()（推荐在脚本或自动化中使用）": 111,
+      "四、功能实现与验证状态分级清单": 133,
+      "五、已知问题与待验收清单（接手必看）": 152,
+      "六、实验、决策与交付目录索引": 165,
+      "七、下一阶段收尾建议（收敛执行，不推倒重来）": 175
+    }
+  },
+  "docs/development/iterations.md": {
+    "sha256": "22ee464bbc6ab9bd694c554db6989670d59a7dd90048097bd42444ba1a99f309",
+    "lines": 86,
+    "domains": {
+      "讨论与工具": [
+        18,
+        33
+      ],
+      "授权与查证": [
+        7,
+        7
+      ],
+      "阅读与课件": [
+        10,
+        5
+      ],
+      "笔记与识别": [
+        9,
+        63
+      ],
+      "复习与自测": [
+        10,
+        63
+      ],
+      "工作区": [
+        6,
+        65
+      ]
+    },
+    "sections": {
+      "AI 开发迭代与人工审查": 1,
+      "Phase 1": 11,
+      "Phase 2": 21,
+      "Phase 3": 31,
+      "Phase 4": 39,
+      "Phase 5": 47,
+      "Phase 6（Model Runtime 修复与 Learning Agent 演进）": 56
+    }
+  },
+  "docs/development/phase-1-assignment3.md": {
+    "sha256": "fabf7b41fab9a63f06a13fb1d7e6eeab28c6bb69a7d382b231a132441e1fea1f",
+    "lines": 15,
+    "domains": {
+      "讨论与工具": [
+        1,
+        10
+      ],
+      "阅读与课件": [
+        2,
+        8
+      ]
+    },
+    "sections": {
+      "Assignment 3 九项交付的 Phase 1 增量": 1
+    }
+  },
+  "docs/development/phase-2-assignment3.md": {
+    "sha256": "8ff82d4f48493c508a8a6681fbde27bb70f273f5e91ca2fb0e10de078373875d",
+    "lines": 13,
+    "domains": {
+      "讨论与工具": [
+        1,
+        10
+      ]
+    },
+    "sections": {
+      "Assignment 3 九项交付的 Phase 2 增量": 1
+    }
+  },
+  "docs/development/phase-3-assignment3.md": {
+    "sha256": "d7d67e3ec61db65fb68e8b5129a0abc57f5e041e4ac7b1653c89e4de00732986",
+    "lines": 13,
+    "domains": {
+      "讨论与工具": [
+        2,
+        10
+      ],
+      "授权与查证": [
+        1,
+        7
+      ]
+    },
+    "sections": {
+      "Assignment 3 九项交付的 Phase 3 增量": 1
+    }
+  },
+  "docs/development/phase-4-assignment3.md": {
+    "sha256": "16aed864e6c78ed70757affe38d8279e462e8ee935eed9d42f66aff0b858d5eb",
+    "lines": 13,
+    "domains": {
+      "讨论与工具": [
+        2,
+        10
+      ],
+      "复习与自测": [
+        2,
+        6
+      ]
+    },
+    "sections": {
+      "Assignment 3 九项交付的 Phase 4 增量": 1
+    }
+  },
+  "docs/development/phase-5-assignment3.md": {
+    "sha256": "0e9b147f199a46276dc2cbde26d5fac298ccaa39a3f0895c95d1decd83ca9aae",
+    "lines": 15,
+    "domains": {
+      "讨论与工具": [
+        3,
+        6
+      ],
+      "阅读与课件": [
+        2,
+        3
+      ]
+    },
+    "sections": {
+      "Assignment 3 九项成果成熟度": 1
+    }
+  },
+  "docs/development/phase-5-contributions.md": {
+    "sha256": "91ed52c793919473533058a929b09159f9511af63df604e5af40356c44c78f12",
+    "lines": 9,
+    "domains": {
+      "工作区": [
+        1,
+        1
+      ]
+    },
+    "sections": {
+      "CourseLens 成员贡献登记": 1
+    }
+  },
+  "docs/development/phase-5-team-checklist.md": {
+    "sha256": "b1cba769c941373dc143f7b4bd10748a5d6668ea9e6b21f5e36c21a87bdfae64",
+    "lines": 27,
+    "domains": {
+      "授权与查证": [
+        2,
+        13
+      ],
+      "阅读与课件": [
+        4,
+        13
+      ]
+    },
+    "sections": {
+      "团队最终验收与协作": 1,
+      "代码审查清单": 15,
+      "贡献登记与私有协作": 25
+    }
+  },
+  "docs/development/real-acceptance.md": {
+    "sha256": "9f8739fdc3b65e521e7fe088de4ddd1ad5c7c4b2a4bff11c06362a9e58734cd3",
+    "lines": 24,
+    "domains": {
+      "授权与查证": [
+        4,
+        7
+      ],
+      "阅读与课件": [
+        5,
+        3
+      ],
+      "工作区": [
+        5,
+        7
+      ]
+    },
+    "sections": {
+      "真实模型与搜索验收操作": 1,
+      "配置与执行": 5,
+      "Phase 5 执行清单": 14
+    }
+  },
+  "docs/development/verification.md": {
+    "sha256": "536125d949335f527b91684f5f47fa65e5b09a376611b5bb3a61e31d87a20a80",
+    "lines": 43,
+    "domains": {
+      "授权与查证": [
+        2,
+        25
+      ],
+      "阅读与课件": [
+        4,
+        7
+      ],
+      "复习与自测": [
+        2,
+        9
+      ]
+    },
+    "sections": {
+      "Phase 0 验证记录": 1,
+      "Phase 0 收尾回归": 19,
+      "Phase 1 回归与验收": 23,
+      "Phase 2": 29,
+      "Phase 3": 33,
+      "Phase 4": 37,
+      "Phase 5": 41
+    }
+  },
+  "docs/implementation/BASELINE.md": {
+    "sha256": "5faf64f8d935e5668bd6e564f4a16a3cd104c999347ce563892ba2c552445292",
+    "lines": 31,
+    "domains": {
+      "讨论与工具": [
+        2,
+        6
+      ],
+      "授权与查证": [
+        6,
+        6
+      ],
+      "阅读与课件": [
+        6,
+        3
+      ],
+      "复习与自测": [
+        4,
+        8
+      ],
+      "工作区": [
+        5,
+        5
+      ]
+    },
+    "sections": {
+      "Phase 0 基线审查": 1,
+      "Phase 0 收尾分类": 26
+    }
+  },
+  "docs/implementation/final-coverage.md": {
+    "sha256": "910e3925190dc8d9795c36fe5682cb1acb0ebb90106a3e303f659f31433dcaf5",
+    "lines": 155,
+    "domains": {
+      "讨论与工具": [
+        7,
+        11
+      ],
+      "授权与查证": [
+        18,
+        12
+      ],
+      "阅读与课件": [
+        10,
+        3
+      ],
+      "笔记与识别": [
+        8,
+        3
+      ],
+      "复习与自测": [
+        6,
+        3
+      ],
+      "工作区": [
+        7,
+        1
+      ]
+    },
+    "sections": {
+      "CourseLens 需求覆盖与实现差距（更新至 Phase 7）": 1,
+      "Phase 7 增量覆盖（产品信息架构整合 · 本机/合成截图验证通过，团队验收 PENDING）": 8,
+      "Phase 6B 增量覆盖（Agent 生命周期、预算与讨论管理 · 本机隔离通过，团队复测 PENDING）": 14,
+      "Phase 6 增量覆盖（Model Runtime 修复与 Learning Agent）": 20,
+      "原始要求一致性修订": 25,
+      "Phase 5B 实施增量": 37,
+      "Phase 5A 详细覆盖": 51,
+      "非功能与生产边界": 83,
+      "目标与用例": 103,
+      "验收条目": 121
+    }
+  },
+  "docs/implementation/IR-01.md": {
+    "sha256": "85210540edd7eb7a8637ae78f7386bbd860a801361a7e61cc2fee72bb05ed2ce",
+    "lines": 164,
+    "domains": {
+      "讨论与工具": [
+        10,
+        124
+      ],
+      "授权与查证": [
+        12,
+        18
+      ],
+      "阅读与课件": [
+        5,
+        9
+      ],
+      "笔记与识别": [
+        8,
+        21
+      ],
+      "复习与自测": [
+        8,
+        122
+      ],
+      "工作区": [
+        1,
+        162
+      ]
+    },
+    "sections": {
+      "IR-01 需求、设计、实现与验收追踪": 1,
+      "Phase 1 实测追踪": 76,
+      "Phase 2 证据更新": 91,
+      "Phase 3 实测更新": 104,
+      "Phase 4 实现及验收": 116,
+      "Phase 5 最终覆盖": 130,
+      "Phase 6 运行时修复与 Learning Agent 追踪": 134
+    }
+  },
+  "docs/implementation/IR-02.md": {
+    "sha256": "c2eb2ff87264fb098bc3a9015bda0b2f16fdd4d9e38e196a9c3b3e7194d05d57",
+    "lines": 150,
+    "domains": {
+      "讨论与工具": [
+        20,
+        12
+      ],
+      "授权与查证": [
+        25,
+        7
+      ],
+      "阅读与课件": [
+        15,
+        7
+      ],
+      "笔记与识别": [
+        24,
+        9
+      ],
+      "复习与自测": [
+        24,
+        8
+      ],
+      "工作区": [
+        29,
+        8
+      ]
+    },
+    "sections": {
+      "IR-02 模块实现规格和接口契约": 1,
+      "数据模型": 18,
+      "Phase 0 HTTP": 31,
+      "业务 HTTP 草案": 38,
+      "内部事务与端口": 51,
+      "Phase 1 已实现契约": 59,
+      "Phase 2 已实现契约": 75,
+      "Phase 3 已实现契约": 87,
+      "笔记单选自测（2026-12-16）": 97,
+      "Phase 6 运行时与 Learning Agent 契约": 110,
+      "Phase 6B 生命周期、上下文与续跑契约": 122,
+      "本地公式识别": 128,
+      "笔记、复习计划与助教草稿": 135
+    }
+  },
+  "docs/implementation/IR-03.md": {
+    "sha256": "a4a5d91ce404e81f48904173123827e6c55d586edd82308cd320a0ca47c696bf",
+    "lines": 43,
+    "domains": {
+      "讨论与工具": [
+        2,
+        26
+      ],
+      "授权与查证": [
+        6,
+        8
+      ],
+      "阅读与课件": [
+        4,
+        8
+      ],
+      "笔记与识别": [
+        1,
+        13
+      ],
+      "复习与自测": [
+        2,
+        13
+      ],
+      "工作区": [
+        1,
+        15
+      ]
+    },
+    "sections": {
+      "IR-03 PoC 实验计划": 1,
+      "Phase 1 已执行的 PoC-02 与权限子实验": 17,
+      "Phase 2 执行与复现": 24,
+      "Phase 3 实验": 28,
+      "Phase 4 执行记录与阈值": 32,
+      "Phase 5 综合检查": 41
+    }
+  },
+  "docs/implementation/IR-04.md": {
+    "sha256": "b71a04e9b63342fd7590f5fcfabd4f5840060d92c6c81ec2f301fa63d3422a33",
+    "lines": 114,
+    "domains": {
+      "讨论与工具": [
+        10,
+        82
+      ],
+      "授权与查证": [
+        6,
+        12
+      ],
+      "阅读与课件": [
+        7,
+        9
+      ],
+      "笔记与识别": [
+        9,
+        13
+      ],
+      "复习与自测": [
+        11,
+        3
+      ],
+      "工作区": [
+        1,
+        70
+      ]
+    },
+    "sections": {
+      "IR-04 Product Backlog": 1,
+      "Phase 1 状态更新": 37,
+      "Phase 2 状态更新": 49,
+      "Phase 3 状态": 57,
+      "Phase 4 工单状态": 65,
+      "Phase 5 收尾": 73,
+      "Phase 6 演进状态": 79
+    }
+  },
+  "docs/implementation/IR-05.md": {
+    "sha256": "1e478da6cdb192718c56e305da18400beaa2382c36b627c23bd53fdc0513955c",
+    "lines": 32,
+    "domains": {
+      "讨论与工具": [
+        5,
+        1
+      ],
+      "授权与查证": [
+        3,
+        3
+      ],
+      "阅读与课件": [
+        2,
+        3
+      ]
+    },
+    "sections": {
+      "IR-05 Agentic Development 开发规范": 1,
+      "Phase 1 实行记录": 14,
+      "Phase 2 验证要求": 18,
+      "Phase 3 审查边界": 22,
+      "Phase 4 审查边界": 26,
+      "Phase 5 审查": 30
+    }
+  },
+  "docs/implementation/IR-06.md": {
+    "sha256": "078bb2c277d137b1aa0c59750a313306ecbde29736a54f897afbb7f2f55938a0",
+    "lines": 37,
+    "domains": {
+      "讨论与工具": [
+        1,
+        15
+      ],
+      "授权与查证": [
+        3,
+        9
+      ],
+      "阅读与课件": [
+        4,
+        7
+      ],
+      "复习与自测": [
+        3,
+        10
+      ]
+    },
+    "sections": {
+      "IR-06 分阶段实施计划与验收": 1,
+      "Phase 1 出口核对": 17,
+      "Phase 2 出口与 Phase 3 建议": 21,
+      "Phase 3 出口与下一阶段": 25,
+      "Phase 4 与 Phase 5 下阶段": 29,
+      "Phase 5 未决综合验收": 35
+    }
+  },
+  "docs/README.md": {
+    "sha256": "f9dbe4e0781cce95a1920135a2bd1e555f88cb86e4cc978fae6ade1058459174",
+    "lines": 55,
+    "domains": {
+      "讨论与工具": [
+        1,
+        29
+      ],
+      "阅读与课件": [
+        12,
+        1
+      ],
+      "复习与自测": [
+        1,
+        41
+      ],
+      "工作区": [
+        15,
+        1
+      ]
+    },
+    "sections": {
+      "CourseLens 团队设计资料与文档协作指南": 1,
+      "一、五类项目资产边界与存放位置": 7,
+      "二、团队协同与隐私红线": 52
+    }
+  },
+  "frontend/package.json": {
+    "sha256": "96938791f403fe822c5617ebbfe9457d8ac02451ff7f6e2db3633d9d6dd475f1",
+    "lines": 35,
+    "domains": {
+      "阅读与课件": [
+        1,
+        18
+      ],
+      "笔记与识别": [
+        1,
+        12
+      ],
+      "复习与自测": [
+        1,
+        13
+      ],
+      "工作区": [
+        1,
+        2
+      ]
+    }
+  },
+  "frontend/src/api-key-field.tsx": {
+    "sha256": "0cdf9281e893de4c4fa3b7c38f111696e0b594adfd8d4b417cd37379c780c271",
+    "lines": 54,
+    "domains": {
+      "阅读与课件": [
+        1,
+        30
+      ]
+    },
+    "definitions": {
+      "KeyDraft": 5,
+      "keyForSave": 7,
+      "ApiKeyField": 11
+    }
+  },
+  "frontend/src/capacity.ts": {
+    "sha256": "d1dd1a6903141fd5008e78ca6e199caa7896a5d39ea7f99d78a9384a7c8a93cc",
+    "lines": 59,
+    "domains": {},
+    "definitions": {
+      "UNIT_MULTIPLIERS": 7,
+      "CAPACITY_PATTERN": 15,
+      "parseTokenCapacity": 17,
+      "formatTokenCapacity": 34,
+      "describeCapacity": 47
+    }
+  },
+  "frontend/src/client.ts": {
+    "sha256": "33b401c329395cd78b858f61d5ef3da29debc7aff0d0798ec7601dfcb49d98d6",
+    "lines": 474,
+    "domains": {
+      "讨论与工具": [
+        53,
+        21
+      ],
+      "授权与查证": [
+        31,
+        49
+      ],
+      "阅读与课件": [
+        30,
+        6
+      ],
+      "笔记与识别": [
+        47,
+        48
+      ],
+      "复习与自测": [
+        39,
+        48
+      ],
+      "工作区": [
+        50,
+        1
+      ]
+    },
+    "definitions": {
+      "Course": 1,
+      "ImportStatus": 2,
+      "DocumentRow": 3,
+      "PageRef": 16,
+      "Page": 17,
+      "Version": 18,
+      "CourseDetail": 19,
+      "JointThread": 21,
+      "ThreadSummary": 27,
+      "ThreadContext": 34,
+      "DeleteImpact": 46,
+      "TaskBudgetOverride": 51,
+      "ContinueBudgetBody": 52,
+      "PageImage": 53,
+      "GrantCapabilities": 54,
+      "CapabilityGrant": 58,
+      "AgentStep": 66,
+      "PrefetchInfo": 72,
+      "TurnDraft": 77,
+      "ReviewPreference": 86,
+      "SearchResult": 88,
+      "Citation": 89,
+      "TeachingBlock": 94,
+      "ClaimItem": 95,
+      "SearchEvidence": 96,
+      "SearchStatus": 97,
+      "SearchPreview": 98,
+      "SearchState": 99,
+      "Finding": 100,
+      "Manifest": 101,
+      "Turn": 114,
+      "Preview": 129,
+      "Thread": 135,
+      "Choice": 144,
+      "QuizOptions": 145,
+      "Attempt": 148,
+      "Quiz": 152,
+      "Mark": 158,
+      "Review": 163,
+      "Reading": 164,
+      "Dashboard": 165,
+      "Effort": 171,
+      "EffortSetting": 172,
+      "Dialect": 173,
+      "CapabilitySource": 174,
+      "ProviderModel": 175,
+      "SelectableModel": 176,
+      "ProviderInput": 181,
+      "Provider": 186,
+      "ModelProfile": 190,
+      "DiscoveredModel": 199,
+      "ProviderSettings": 204,
+      "Telemetry": 205,
+      "PartialReply": 225,
+      "ModelRequest": 227,
+      "SemanticOpinion": 235,
+      "NoteAttachment": 238,
+      "NoteSource": 239,
+      "NoteDraft": 240,
+      "NoteBatch": 241,
+      "Note": 242,
+      "NoteWrite": 247,
+      "FormulaRegion": 250,
+      "FormulaResult": 251,
+      "TextExtraction": 252,
+      "localRequest": 254,
+      "json": 264,
+      "write": 268,
+      "_readTurnEventStream": 272,
+      "streamTurn": 307,
+      "streamContinueTurn": 318,
+      "client": 324
+    }
+  },
+  "frontend/src/evidence.tsx": {
+    "sha256": "ea7c8ec19e962be62fb1e5a8b0287d3caf642a480933ce1319f4e5f9c7c508d2",
+    "lines": 271,
+    "domains": {
+      "讨论与工具": [
+        3,
+        31
+      ],
+      "授权与查证": [
+        30,
+        4
+      ],
+      "阅读与课件": [
+        1,
+        56
+      ],
+      "笔记与识别": [
+        17,
+        59
+      ],
+      "复习与自测": [
+        25,
+        4
+      ],
+      "工作区": [
+        6,
+        4
+      ]
+    },
+    "definitions": {
+      "claimLabels": 8,
+      "evidenceLabels": 12,
+      "gateLabels": 17,
+      "Preferences": 21,
+      "ReviewOptions": 27,
+      "tabs": 53,
+      "EvidenceDialog": 59
+    }
+  },
+  "frontend/src/formula-latex.ts": {
+    "sha256": "e5097d9a7290a9bccbd283d713e670e8ccea4ecc8a1dc2f4c4f5451775a25784",
+    "lines": 63,
+    "domains": {
+      "笔记与识别": [
+        3,
+        16
+      ]
+    },
+    "definitions": {
+      "mathOptions": 3,
+      "protectedText": 6,
+      "inlineMath": 7,
+      "displayMath": 8,
+      "mathTokens": 9,
+      "normalizeMathDelimiters": 11,
+      "render": 32,
+      "renderRecognizedFormula": 41
+    }
+  },
+  "frontend/src/icons.tsx": {
+    "sha256": "d141d2060cca040520f84c3b721d497db595ce12636e8cd8ac92570ffd1463be",
+    "lines": 55,
+    "domains": {
+      "阅读与课件": [
+        2,
+        12
+      ],
+      "笔记与识别": [
+        1,
+        16
+      ],
+      "复习与自测": [
+        1,
+        23
+      ],
+      "工作区": [
+        1,
+        6
+      ]
+    },
+    "definitions": {
+      "paths": 1,
+      "IconName": 48,
+      "Icon": 50
+    }
+  },
+  "frontend/src/joint-discussion.tsx": {
+    "sha256": "bb1c7e44b3fed9b2f94f8e8ff102247d320d0a52ecf7388979d36c295a56e43b",
+    "lines": 97,
+    "domains": {
+      "讨论与工具": [
+        8,
+        4
+      ],
+      "阅读与课件": [
+        1,
+        69
+      ]
+    },
+    "definitions": {
+      "Thumbnails": 6,
+      "MAX_PAGES": 7,
+      "ThumbnailStudy": 9,
+      "JointList": 76
+    }
+  },
+  "frontend/src/learning.tsx": {
+    "sha256": "7afe2ac93d790e703df8687407d001d750be3abaad3bea2cb02daa12a05e168e",
+    "lines": 137,
+    "domains": {
+      "授权与查证": [
+        5,
+        75
+      ],
+      "阅读与课件": [
+        1,
+        33
+      ],
+      "笔记与识别": [
+        40,
+        5
+      ],
+      "复习与自测": [
+        45,
+        1
+      ],
+      "工作区": [
+        4,
+        6
+      ]
+    },
+    "definitions": {
+      "ReviewCard": 12,
+      "Learning": 69
+    }
+  },
+  "frontend/src/main.tsx": {
+    "sha256": "a3e3afc8cb1f39dfeac6a448a17eae7bf46a2a2e4214b14e6334a5a506900e22",
+    "lines": 797,
+    "domains": {
+      "讨论与工具": [
+        45,
+        10
+      ],
+      "授权与查证": [
+        3,
+        48
+      ],
+      "阅读与课件": [
+        42,
+        28
+      ],
+      "笔记与识别": [
+        37,
+        16
+      ],
+      "复习与自测": [
+        54,
+        8
+      ],
+      "工作区": [
+        149,
+        13
+      ]
+    },
+    "definitions": {
+      "DiscussionLocation": 26,
+      "ReaderPane": 28,
+      "savedTheme": 29,
+      "initialTheme": 30,
+      "emptyDashboard": 32,
+      "AppView": 33,
+      "StudyTab": 34,
+      "errors": 36,
+      "setLocator": 66,
+      "App": 76
+    }
+  },
+  "frontend/src/markdown-code.tsx": {
+    "sha256": "bf1aea622b127f4e6e3576974b23eb5ea01ccb001fd6c96163e2da748ba282e4",
+    "lines": 37,
+    "domains": {},
+    "definitions": {}
+  },
+  "frontend/src/markdown.tsx": {
+    "sha256": "232ac2a0118bbabbb1f44178895cba6d2dc5bbb9b0ccfe29e88b45e6e2da6676",
+    "lines": 68,
+    "domains": {
+      "笔记与识别": [
+        1,
+        8
+      ]
+    },
+    "definitions": {
+      "CodeBlock": 10,
+      "remark": 12,
+      "rehype": 13,
+      "cleanProseSegment": 17,
+      "normalizeMarkdown": 34,
+      "AnswerMarkdown": 50
+    }
+  },
+  "frontend/src/message-renderer.tsx": {
+    "sha256": "9857981464e3edb79e4a0364a0c2c5492758d427514521829cf4fb9cef010b48",
+    "lines": 428,
+    "domains": {
+      "讨论与工具": [
+        17,
+        6
+      ],
+      "授权与查证": [
+        38,
+        6
+      ],
+      "阅读与课件": [
+        3,
+        78
+      ],
+      "笔记与识别": [
+        5,
+        6
+      ],
+      "复习与自测": [
+        18,
+        9
+      ]
+    },
+    "definitions": {
+      "Locate": 13,
+      "MarkdownView": 15,
+      "AnswerMarkdown": 17,
+      "scopeBlock": 21,
+      "citationTitle": 31,
+      "citationKey": 36,
+      "CitationLink": 40,
+      "TeachingDocument": 49,
+      "TraceSource": 77,
+      "toolLabels": 81,
+      "stepSummaryLine": 93,
+      "formatArgsBrief": 112,
+      "AgentTraceBlock": 121,
+      "ReasoningBlock": 182,
+      "BudgetContinueCard": 193,
+      "ReviewStatus": 232,
+      "Opinion": 233,
+      "matchNames": 235,
+      "MessageDetails": 240,
+      "MessageRenderer": 343
+    }
+  },
+  "frontend/src/model-profile.tsx": {
+    "sha256": "5ea01fb631b3e26d70e1075ce5e2d2732ee6c9152a96449d97efe27284df535b",
+    "lines": 180,
+    "domains": {
+      "讨论与工具": [
+        8,
+        11
+      ],
+      "工作区": [
+        4,
+        7
+      ]
+    },
+    "definitions": {
+      "emptyProfile": 9,
+      "sourceLabels": 18,
+      "SourceBadge": 24,
+      "ProfileEditor": 29
+    }
+  },
+  "frontend/src/model-settings.tsx": {
+    "sha256": "6d975e0bca2d4dd64b40fd27f6f92dd32b162531b626c5ac36f3d587f52d522a",
+    "lines": 468,
+    "domains": {
+      "讨论与工具": [
+        3,
+        51
+      ],
+      "授权与查证": [
+        11,
+        12
+      ],
+      "阅读与课件": [
+        2,
+        14
+      ],
+      "笔记与识别": [
+        6,
+        12
+      ],
+      "复习与自测": [
+        29,
+        12
+      ],
+      "工作区": [
+        10,
+        10
+      ]
+    },
+    "definitions": {
+      "labels": 12,
+      "scopes": 13,
+      "errors": 19,
+      "modelError": 60,
+      "ModelApproval": 65,
+      "blank": 95,
+      "metrics": 100,
+      "providerInput": 108,
+      "timeoutFields": 119,
+      "ProviderDraft": 126,
+      "hasChanges": 128,
+      "quizModelKey": 134,
+      "quizModelPreference": 136,
+      "ModelSettings": 140
+    }
+  },
+  "frontend/src/notes.tsx": {
+    "sha256": "d73f1b741ba0d63230a331d625bf58544e540209583260cae325cb57c3a14517",
+    "lines": 480,
+    "domains": {
+      "讨论与工具": [
+        1,
+        412
+      ],
+      "授权与查证": [
+        7,
+        388
+      ],
+      "阅读与课件": [
+        23,
+        12
+      ],
+      "笔记与识别": [
+        114,
+        5
+      ],
+      "复习与自测": [
+        53,
+        21
+      ],
+      "工作区": [
+        4,
+        388
+      ]
+    },
+    "definitions": {
+      "Markdown": 11,
+      "allowedFile": 12,
+      "fileLimit": 13,
+      "textLimit": 14,
+      "localDateTime": 16,
+      "pastReviewMessage": 21,
+      "reviewError": 23,
+      "earliestReviewTime": 27,
+      "ReviewTimeInput": 31,
+      "reviewTime": 80,
+      "hasPendingReview": 84,
+      "reviewCountText": 88,
+      "noteReviewStatus": 92,
+      "NoteContent": 96,
+      "NoteAttachmentLink": 102,
+      "NoteFiles": 114,
+      "readAttachment": 120,
+      "label": 129,
+      "NoteSources": 133,
+      "NoteCard": 143,
+      "SourcePicker": 154,
+      "NoteEditor": 201,
+      "JoinReviewDialog": 310,
+      "DeleteNoteDialog": 348,
+      "NotesPanel": 384
+    }
+  },
+  "frontend/src/page-extraction.tsx": {
+    "sha256": "e8a268a9e636ae9404c115b3caf8e31b8c49e915dc83fef473d67090fb5ebfc6",
+    "lines": 221,
+    "domains": {
+      "阅读与课件": [
+        1,
+        94
+      ],
+      "笔记与识别": [
+        40,
+        5
+      ],
+      "复习与自测": [
+        1,
+        94
+      ]
+    },
+    "definitions": {
+      "SelectionResult": 9,
+      "Mode": 10,
+      "Availability": 11,
+      "minimum": 12,
+      "extractionErrors": 13,
+      "clamp": 24,
+      "Selection": 28,
+      "PageExtraction": 117
+    }
+  },
+  "frontend/src/page-ranges.ts": {
+    "sha256": "b5ba552ac0607b202d778e7c7f76df0c56c80d9505a49c916ea0ab0b971a5a60",
+    "lines": 23,
+    "domains": {},
+    "definitions": {
+      "summarizePages": 1,
+      "parsePages": 12
+    }
+  },
+  "frontend/src/practice-view.tsx": {
+    "sha256": "8b91692843599b053bb292d48ec7ae1e99d53cb07aedf3e09853f3491b4416b3",
+    "lines": 90,
+    "domains": {
+      "阅读与课件": [
+        3,
+        14
+      ],
+      "笔记与识别": [
+        9,
+        5
+      ],
+      "复习与自测": [
+        27,
+        3
+      ],
+      "工作区": [
+        1,
+        4
+      ]
+    },
+    "definitions": {
+      "letters": 8,
+      "PracticeView": 10
+    }
+  },
+  "frontend/src/quiz-setup.tsx": {
+    "sha256": "288cd8c3b9a92a5fd1c3e4562d85d341ceb155576de68b6a5e68d95b3d3d76ca",
+    "lines": 132,
+    "domains": {
+      "讨论与工具": [
+        1,
+        57
+      ],
+      "授权与查证": [
+        1,
+        5
+      ],
+      "阅读与课件": [
+        5,
+        30
+      ],
+      "笔记与识别": [
+        22,
+        3
+      ],
+      "复习与自测": [
+        31,
+        3
+      ],
+      "工作区": [
+        5,
+        4
+      ]
+    },
+    "definitions": {
+      "difficultyLabels": 8,
+      "hints": 9,
+      "QuizSetup": 11
+    }
+  },
+  "frontend/src/readiness.ts": {
+    "sha256": "b7cc17cbabb510465a66acd82ce203c243c9f9081a1186d28d602235735dc387",
+    "lines": 6,
+    "domains": {
+      "工作区": [
+        1,
+        5
+      ]
+    },
+    "definitions": {
+      "checkReadiness": 1
+    }
+  },
+  "frontend/src/review-center.tsx": {
+    "sha256": "6b304bbb1fe2389f61a0a4658b429abb35d67855f5e9212e4c8a288197412a7d",
+    "lines": 258,
+    "domains": {
+      "阅读与课件": [
+        3,
+        62
+      ],
+      "笔记与识别": [
+        58,
+        3
+      ],
+      "复习与自测": [
+        84,
+        3
+      ],
+      "工作区": [
+        29,
+        3
+      ]
+    },
+    "definitions": {
+      "weekdays": 16,
+      "dayOf": 17,
+      "ScheduledNote": 18,
+      "Plan": 19,
+      "Dialog": 20,
+      "PlanDialog": 22,
+      "ReviewCalendar": 59,
+      "ReviewCenter": 150
+    }
+  },
+  "frontend/src/review-library.tsx": {
+    "sha256": "7982b98cfb681ef5778f6d8b2d8c1b2106e90b51d56133863d199f3816b340d8",
+    "lines": 77,
+    "domains": {
+      "笔记与识别": [
+        31,
+        2
+      ],
+      "复习与自测": [
+        31,
+        4
+      ],
+      "工作区": [
+        10,
+        2
+      ]
+    },
+    "definitions": {
+      "CourseNotes": 7,
+      "ReviewItem": 8,
+      "ReviewLibrary": 10
+    }
+  },
+  "frontend/src/search.tsx": {
+    "sha256": "3c408e32a3fbbf8c50441b140423a71e7cb56b3b27409e3215cdda71da00bb7f",
+    "lines": 67,
+    "domains": {
+      "讨论与工具": [
+        1,
+        63
+      ],
+      "授权与查证": [
+        1,
+        41
+      ],
+      "工作区": [
+        1,
+        31
+      ]
+    },
+    "definitions": {
+      "Search": 6
+    }
+  },
+  "frontend/src/selection-result.tsx": {
+    "sha256": "3fef7f47cc3a9453fc8b61e979dce96ff476bb72eed7e9ef90c0aa46bbb444d9",
+    "lines": 58,
+    "domains": {
+      "笔记与识别": [
+        18,
+        4
+      ]
+    },
+    "definitions": {}
+  },
+  "frontend/src/semantic-review.tsx": {
+    "sha256": "312fe330560a7fff32e28a269f74adcf084fbeb0c7906c7e1b0b0c28d20659c7",
+    "lines": 46,
+    "domains": {
+      "授权与查证": [
+        1,
+        41
+      ],
+      "复习与自测": [
+        3,
+        11
+      ],
+      "工作区": [
+        1,
+        5
+      ]
+    },
+    "definitions": {
+      "relationNames": 7,
+      "SemanticReview": 11
+    }
+  },
+  "frontend/src/settings.tsx": {
+    "sha256": "a810a7c73e19456fb809a258086616895f940375ca07bc2044b6dedbab60e17f",
+    "lines": 121,
+    "domains": {
+      "讨论与工具": [
+        1,
+        22
+      ],
+      "复习与自测": [
+        1,
+        53
+      ],
+      "工作区": [
+        36,
+        7
+      ]
+    },
+    "definitions": {
+      "Theme": 11,
+      "Startup": 12,
+      "themeOptions": 14,
+      "categories": 20,
+      "Category": 26,
+      "Settings": 28,
+      "SearchSettings": 83
+    }
+  },
+  "frontend/src/study-tools.tsx": {
+    "sha256": "e468e03d58dbdd413bbaeaa46392d51219bf5b48f75e1cb5be76cc379048d652",
+    "lines": 19,
+    "domains": {
+      "阅读与课件": [
+        1,
+        12
+      ],
+      "笔记与识别": [
+        2,
+        3
+      ]
+    },
+    "definitions": {
+      "Viewer": 5,
+      "ComparisonTarget": 6,
+      "TextbookPane": 8
+    }
+  },
+  "frontend/src/styles.css": {
+    "sha256": "f8d8ff04bfd2717eaff6c7ddfa9fc78705e80a8366a2893db1af7f8f2f96c092",
+    "lines": 1365,
+    "domains": {
+      "讨论与工具": [
+        18,
+        421
+      ],
+      "授权与查证": [
+        49,
+        466
+      ],
+      "阅读与课件": [
+        19,
+        21
+      ],
+      "笔记与识别": [
+        133,
+        132
+      ],
+      "复习与自测": [
+        186,
+        187
+      ],
+      "工作区": [
+        88,
+        34
+      ]
+    }
+  },
+  "frontend/src/turn-pages.tsx": {
+    "sha256": "ef30fbc9d45b2a346828b3c3695e4e625d5c751bf82ef725cf76b71243c5bc87",
+    "lines": 205,
+    "domains": {
+      "阅读与课件": [
+        3,
+        126
+      ],
+      "笔记与识别": [
+        1,
+        199
+      ],
+      "复习与自测": [
+        1,
+        164
+      ]
+    },
+    "definitions": {
+      "AttachedPage": 8,
+      "LIMIT": 9,
+      "GROUP_SIZE": 10,
+      "Props": 12,
+      "pageGroup": 18,
+      "TurnPages": 22
+    }
+  },
+  "frontend/src/turn-scope.tsx": {
+    "sha256": "6f1eeea2c37f78d57858b4f9ba7f064c63a0d8379f83433cd3451ab5510d58c4",
+    "lines": 92,
+    "domains": {
+      "讨论与工具": [
+        5,
+        17
+      ],
+      "授权与查证": [
+        5,
+        8
+      ],
+      "阅读与课件": [
+        7,
+        7
+      ],
+      "笔记与识别": [
+        1,
+        84
+      ],
+      "复习与自测": [
+        9,
+        3
+      ]
+    },
+    "definitions": {
+      "pageOnly": 7,
+      "TurnScope": 8,
+      "accessOptions": 10,
+      "AccessOptions": 17,
+      "SearchApproval": 47
+    }
+  },
+  "frontend/src/tutor.tsx": {
+    "sha256": "32fff01908ffba9145f7712f259d5b744dea6277e17d6ce8d0600d55807bf42b",
+    "lines": 1227,
+    "domains": {
+      "讨论与工具": [
+        182,
+        11
+      ],
+      "授权与查证": [
+        83,
+        5
+      ],
+      "阅读与课件": [
+        13,
+        161
+      ],
+      "笔记与识别": [
+        109,
+        13
+      ],
+      "复习与自测": [
+        73,
+        13
+      ],
+      "工作区": [
+        17,
+        12
+      ]
+    },
+    "definitions": {
+      "issues": 22,
+      "message": 56,
+      "requestsNoteDrafts": 60,
+      "isLocalTextPreview": 67,
+      "ModelChoice": 76,
+      "Amendment": 78,
+      "Regeneration": 79,
+      "PreparedTurn": 83,
+      "attachmentLabel": 85,
+      "TutorProps": 89,
+      "useDiscussionPreferences": 100,
+      "Tutor": 111,
+      "Discussion": 120
+    }
+  },
+  "frontend/src/ui/Primitives.tsx": {
+    "sha256": "a313d1d7ca674a0f7dd9ba8e1a262210c2f0774a252a7f1fc593682a8b548d89",
+    "lines": 170,
+    "domains": {},
+    "definitions": {
+      "ButtonVariant": 4,
+      "Button": 6,
+      "BadgeTone": 46,
+      "Badge": 48,
+      "Tabs": 52,
+      "EmptyState": 83,
+      "formatCompactTokens": 104,
+      "ContextRing": 112
+    }
+  },
+  "frontend/src/ui/Tooltip.tsx": {
+    "sha256": "d40b450569347da7fbb57df907648b9223acc8b7bb046df4304bb8e79bc89539",
+    "lines": 115,
+    "domains": {},
+    "definitions": {
+      "TooltipPlacement": 4,
+      "Tooltip": 6
+    }
+  },
+  "frontend/src/ui/useTransientFeedback.ts": {
+    "sha256": "0d8be291fda2f70dd5bc8c215fec8d75c97e414dcbfd91eaccf16acf7af0919e",
+    "lines": 19,
+    "domains": {},
+    "definitions": {
+      "useTransientFeedback": 3
+    }
+  },
+  "frontend/src/viewer.tsx": {
+    "sha256": "005c1f35d064b894c8d86eec4150a24bddf0f4207b792010595cf07b65d9dbd2",
+    "lines": 338,
+    "domains": {
+      "阅读与课件": [
+        32,
+        3
+      ],
+      "复习与自测": [
+        4,
+        15
+      ]
+    },
+    "definitions": {
+      "Pdf": 12,
+      "openDocuments": 17,
+      "usePdf": 19,
+      "save": 49,
+      "draw": 58,
+      "Fit": 81,
+      "zoomLevels": 82,
+      "Navigate": 83,
+      "SWIPE_GAP_MS": 84,
+      "SWIPE_DISTANCE_PX": 85,
+      "PageSwipe": 86,
+      "SLOT": 270,
+      "Thumbnail": 271,
+      "Thumbnails": 302
+    }
+  },
+  "frontend/src/vite-env.d.ts": {
+    "sha256": "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92",
+    "lines": 1,
+    "domains": {},
+    "definitions": {}
+  },
+  "frontend/src/workspace-backup.tsx": {
+    "sha256": "e84edbf9c68a0e0b4e59a3d420c9028d3eb69f5cab14a9740df807fa7dd767db",
+    "lines": 94,
+    "domains": {
+      "授权与查证": [
+        1,
+        16
+      ],
+      "笔记与识别": [
+        2,
+        35
+      ],
+      "复习与自测": [
+        1,
+        66
+      ],
+      "工作区": [
+        26,
+        8
+      ]
+    },
+    "definitions": {
+      "messages": 7,
+      "WorkspaceBackup": 19
+    }
+  },
+  "frontend/src/workspace-ui.tsx": {
+    "sha256": "cbfbe579acf6d5cd2f6dddfc86812a77763bf449bc1ebd19c14c82287f5831a2",
+    "lines": 214,
+    "domains": {
+      "阅读与课件": [
+        8,
+        11
+      ],
+      "笔记与识别": [
+        1,
+        161
+      ],
+      "复习与自测": [
+        13,
+        109
+      ],
+      "工作区": [
+        34,
+        4
+      ]
+    },
+    "definitions": {
+      "roleNames": 11,
+      "jobLabels": 12,
+      "IconButton": 14,
+      "Modal": 24,
+      "ResizeHandle": 42,
+      "ReadingThumbnail": 65,
+      "CourseCardsProps": 73,
+      "CourseCards": 78,
+      "CoursePicker": 97,
+      "Home": 109,
+      "Library": 168
+    }
+  },
+  "Makefile": {
+    "sha256": "d223a72f2ee283903c058ffa358793432fcb52b00f7d7834a4e4a5e50078bebf",
+    "lines": 50,
+    "domains": {
+      "复习与自测": [
+        3,
+        10
+      ],
+      "工作区": [
+        5,
+        19
+      ]
+    }
+  },
+  "pyproject.toml": {
+    "sha256": "de784116ffae3cde7ce4c4584cd605c031101243bebb90964474f38b2aa18aea",
+    "lines": 20,
+    "domains": {
+      "阅读与课件": [
+        3,
+        8
+      ],
+      "工作区": [
+        1,
+        2
+      ]
+    }
+  },
+  "README.md": {
+    "sha256": "f37b76119d8a669a47574b30c0072b006f51470295908d185cfb7ccc4a042ed0",
+    "lines": 76,
+    "domains": {
+      "讨论与工具": [
+        12,
+        3
+      ],
+      "授权与查证": [
+        7,
+        3
+      ],
+      "阅读与课件": [
+        12,
+        3
+      ],
+      "笔记与识别": [
+        10,
+        5
+      ],
+      "复习与自测": [
+        10,
+        3
+      ],
+      "工作区": [
+        14,
+        1
+      ]
+    },
+    "sections": {
+      "CourseLens": 1,
+      "快速开始与环境要求": 11,
+      "核心能力导航（Phase 7）": 31,
+      "模型配置、测试模式与数据隐私": 50,
+      "换电脑与数据管理": 56,
+      "关键文档索引": 66
+    }
+  },
+  "scripts/browser_study.cjs": {
+    "sha256": "eda5fab3ef2609e50eee2a35b2b7d1728da9f5f56a57cbd3c4f450b0e587abdc",
+    "lines": 691,
+    "domains": {
+      "讨论与工具": [
+        76,
+        65
+      ],
+      "授权与查证": [
+        10,
+        111
+      ],
+      "阅读与课件": [
+        49,
+        27
+      ],
+      "笔记与识别": [
+        12,
+        100
+      ],
+      "复习与自测": [
+        59,
+        100
+      ],
+      "工作区": [
+        19,
+        12
+      ]
+    },
+    "definitions": {
+      "assert": 2,
+      "root": 10,
+      "output": 11,
+      "temp": 12,
+      "host": 13,
+      "launch": 15,
+      "delay": 24,
+      "makePdf": 27,
+      "probe": 63,
+      "waitForService": 77,
+      "stopService": 86,
+      "run": 97
+    }
+  },
+  "scripts/check_architecture.py": {
+    "sha256": "6259530b89306f1063e8d7b3fa6af241448ee1bede50e9f1f2d4e815ea000e6d",
+    "lines": 70,
+    "domains": {
+      "讨论与工具": [
+        6,
+        10
+      ],
+      "阅读与课件": [
+        2,
+        14
+      ],
+      "笔记与识别": [
+        2,
+        10
+      ],
+      "工作区": [
+        15,
+        1
+      ]
+    },
+    "definitions": {
+      "imports": 25,
+      "main": 38
+    }
+  },
+  "scripts/evaluate_architectures.py": {
+    "sha256": "6fae6659dd9805611accbe14e9d832c76003208eea10197c9552893e33a5d3bb",
+    "lines": 492,
+    "domains": {
+      "讨论与工具": [
+        30,
+        6
+      ],
+      "授权与查证": [
+        10,
+        6
+      ],
+      "阅读与课件": [
+        15,
+        96
+      ],
+      "笔记与识别": [
+        9,
+        153
+      ],
+      "工作区": [
+        33,
+        1
+      ]
+    },
+    "definitions": {
+      "_copy_isolated_workspace": 39,
+      "_find_pages": 90,
+      "_sse_response": 141,
+      "_mock_model_transport": 147,
+      "_extract_verbatim_sentence": 153,
+      "main": 161
+    }
+  },
+  "scripts/live_protocol_verify.py": {
+    "sha256": "4fac5e1f547df5f6c8ecfbe7fa7dc89bfdd7205721ddd89d4bafdf3dd5eefe67",
+    "lines": 76,
+    "domains": {
+      "讨论与工具": [
+        4,
+        19
+      ],
+      "阅读与课件": [
+        1,
+        26
+      ],
+      "工作区": [
+        8,
+        15
+      ]
+    },
+    "definitions": {
+      "run_smoke": 31,
+      "main": 53
+    }
+  },
+  "scripts/setup_formula_ocr.py": {
+    "sha256": "9c75e01ea0243052c0d73550a57dbef45f42f752a66139e97c3e242620be2e78",
+    "lines": 86,
+    "domains": {
+      "讨论与工具": [
+        2,
+        4
+      ],
+      "笔记与识别": [
+        3,
+        14
+      ],
+      "工作区": [
+        3,
+        14
+      ]
+    },
+    "definitions": {
+      "verified": 37,
+      "download": 44,
+      "main": 62
+    }
+  },
+  "scripts/smoke.py": {
+    "sha256": "bbd14c4a82537149229832e0e4f397eb6d8c9b40bf32118a6c2cdbd96cd32c27",
+    "lines": 170,
+    "domains": {
+      "讨论与工具": [
+        2,
+        150
+      ],
+      "授权与查证": [
+        2,
+        156
+      ],
+      "阅读与课件": [
+        16,
+        15
+      ],
+      "复习与自测": [
+        2,
+        83
+      ],
+      "工作区": [
+        20,
+        21
+      ]
+    },
+    "definitions": {
+      "request": 27,
+      "wait_for_server": 36,
+      "stop": 47,
+      "check": 57,
+      "main": 63,
+      "exercise_workspace": 122
+    }
+  },
+  "scripts/start.py": {
+    "sha256": "876a3b97665cde7e6b11bef0e3e9c4a5f9dc12209a7045b4ed0ae6e063db2fa7",
+    "lines": 99,
+    "domains": {
+      "讨论与工具": [
+        1,
+        9
+      ],
+      "工作区": [
+        9,
+        1
+      ]
+    },
+    "definitions": {
+      "main": 18,
+      "wait_for_api": 80,
+      "stop": 91
+    }
+  },
+  "scripts/workspace_client.py": {
+    "sha256": "429fc3ddefb31bbe28a12a9673fa8c911301d5f6e1ea51b5bf9655f911e37a01",
+    "lines": 35,
+    "domains": {
+      "工作区": [
+        2,
+        33
+      ]
+    },
+    "definitions": {
+      "WorkspaceClient": 8
+    }
+  },
+  "tests/test_backup.py": {
+    "sha256": "10e46ff839b68be60ac281ffdfa8158c6584cd3681840688342377d517e65703",
+    "lines": 155,
+    "domains": {
+      "讨论与工具": [
+        1,
+        80
+      ],
+      "授权与查证": [
+        1,
+        83
+      ],
+      "阅读与课件": [
+        14,
+        13
+      ],
+      "笔记与识别": [
+        9,
+        49
+      ],
+      "复习与自测": [
+        4,
+        55
+      ],
+      "工作区": [
+        23,
+        16
+      ]
+    },
+    "definitions": {
+      "WorkspaceBackupTests": 22
+    }
+  },
+  "tests/test_bootstrap.py": {
+    "sha256": "5296e4df30e40504048abaf98220d4bc08bf45d08d00f79dbd1811d02b4b3e80",
+    "lines": 63,
+    "domains": {
+      "讨论与工具": [
+        2,
+        2
+      ],
+      "工作区": [
+        5,
+        10
+      ]
+    },
+    "definitions": {
+      "BootstrapTests": 14
+    }
+  },
+  "tests/test_capacity_and_providers.py": {
+    "sha256": "662d50c070b5294271143962f4ddbdd91afaf2f1816f34965a014add9173bf31",
+    "lines": 198,
+    "domains": {
+      "讨论与工具": [
+        8,
+        12
+      ],
+      "工作区": [
+        20,
+        10
+      ]
+    },
+    "definitions": {
+      "CapacityAndProvidersTests": 17
+    }
+  },
+  "tests/test_converter.py": {
+    "sha256": "d5f5071871a36ca489398325351da6ce3a5a15e5dd1c14581c9d85fc581e8aff",
+    "lines": 16,
+    "domains": {
+      "工作区": [
+        3,
+        4
+      ]
+    },
+    "definitions": {
+      "ConverterDiscoveryTests": 7
+    }
+  },
+  "tests/test_core_completion.py": {
+    "sha256": "86ef67c8d47a7a961c29868f86d9720bfdcfb7f8f8645f43ee77ed7b58fcc503",
+    "lines": 460,
+    "domains": {
+      "讨论与工具": [
+        29,
+        3
+      ],
+      "授权与查证": [
+        1,
+        260
+      ],
+      "阅读与课件": [
+        20,
+        15
+      ],
+      "笔记与识别": [
+        66,
+        41
+      ],
+      "复习与自测": [
+        83,
+        39
+      ],
+      "工作区": [
+        48,
+        18
+      ]
+    },
+    "definitions": {
+      "CoreCompletionTests": 24
+    }
+  },
+  "tests/test_formulas.py": {
+    "sha256": "f7aa6ef6d840444026b08e58e712687f0c8dbc33d8c9f903320e291165e45f78",
+    "lines": 80,
+    "domains": {
+      "阅读与课件": [
+        7,
+        9
+      ],
+      "笔记与识别": [
+        20,
+        16
+      ],
+      "复习与自测": [
+        1,
+        50
+      ],
+      "工作区": [
+        12,
+        11
+      ]
+    },
+    "definitions": {
+      "FormulaTests": 16
+    }
+  },
+  "tests/test_grading_policy.py": {
+    "sha256": "878740628398900e0df5fab538b6dd9a8a16e81cc09e593f2b454b1ab1bc7a69",
+    "lines": 18,
+    "domains": {
+      "复习与自测": [
+        2,
+        3
+      ],
+      "工作区": [
+        1,
+        3
+      ]
+    },
+    "definitions": {
+      "ChoiceQuizTests": 6
+    }
+  },
+  "tests/test_learning.py": {
+    "sha256": "4778e47ec6561d4d2654f5673e1a3e29f681377858723c11986184edc7028545",
+    "lines": 167,
+    "domains": {
+      "讨论与工具": [
+        3,
+        1
+      ],
+      "授权与查证": [
+        4,
+        135
+      ],
+      "阅读与课件": [
+        2,
+        33
+      ],
+      "笔记与识别": [
+        19,
+        48
+      ],
+      "复习与自测": [
+        42,
+        22
+      ],
+      "工作区": [
+        19,
+        10
+      ]
+    },
+    "definitions": {
+      "LearningTests": 15
+    }
+  },
+  "tests/test_learning_agent.py": {
+    "sha256": "f46ddd8b85975e0227755c69ef511bff0068019cf6dcc799bae6b447d822cdaf",
+    "lines": 641,
+    "domains": {
+      "讨论与工具": [
+        58,
+        14
+      ],
+      "授权与查证": [
+        76,
+        15
+      ],
+      "阅读与课件": [
+        22,
+        10
+      ],
+      "笔记与识别": [
+        3,
+        283
+      ],
+      "复习与自测": [
+        4,
+        234
+      ],
+      "工作区": [
+        42,
+        13
+      ]
+    },
+    "definitions": {
+      "LearningAgentTests": 22
+    }
+  },
+  "tests/test_phase6b_lifecycle.py": {
+    "sha256": "be88726368dfe9c630b29aac03075b8ed2b100b36f8fe52f20c32c1215194934",
+    "lines": 398,
+    "domains": {
+      "讨论与工具": [
+        51,
+        10
+      ],
+      "授权与查证": [
+        31,
+        13
+      ],
+      "阅读与课件": [
+        17,
+        7
+      ],
+      "笔记与识别": [
+        7,
+        12
+      ],
+      "复习与自测": [
+        18,
+        247
+      ],
+      "工作区": [
+        20,
+        10
+      ]
+    },
+    "definitions": {
+      "Phase6BLifecycleTests": 17
+    }
+  },
+  "tests/test_phase7_consolidation.py": {
+    "sha256": "6458c0ee9050a70d125496915220a2bff3b0ef2d633588f9690e5fa966eaa672",
+    "lines": 248,
+    "domains": {
+      "讨论与工具": [
+        27,
+        10
+      ],
+      "授权与查证": [
+        8,
+        12
+      ],
+      "阅读与课件": [
+        16,
+        7
+      ],
+      "笔记与识别": [
+        18,
+        108
+      ],
+      "复习与自测": [
+        7,
+        107
+      ],
+      "工作区": [
+        12,
+        10
+      ]
+    },
+    "definitions": {
+      "Phase7ConsolidationTests": 15
+    }
+  },
+  "tests/test_provider_integration.py": {
+    "sha256": "c461787af01f639fa2197c7da31d1683e1283195f8711d1b0cf8e6d006daa9b9",
+    "lines": 528,
+    "domains": {
+      "讨论与工具": [
+        18,
+        1
+      ],
+      "授权与查证": [
+        31,
+        104
+      ],
+      "阅读与课件": [
+        11,
+        14
+      ],
+      "笔记与识别": [
+        4,
+        204
+      ],
+      "复习与自测": [
+        35,
+        140
+      ],
+      "工作区": [
+        12,
+        17
+      ]
+    },
+    "definitions": {
+      "ProviderIntegrationTests": 22
+    }
+  },
+  "tests/test_runtime_protocol.py": {
+    "sha256": "28278436c0b802c05826bfa0877a82cab056fc5384ce95f8c483959ba2803995",
+    "lines": 200,
+    "domains": {
+      "讨论与工具": [
+        13,
+        15
+      ],
+      "授权与查证": [
+        1,
+        117
+      ],
+      "阅读与课件": [
+        7,
+        10
+      ],
+      "工作区": [
+        12,
+        13
+      ]
+    },
+    "definitions": {
+      "RuntimeProtocolAsyncTests": 19,
+      "RuntimeProtocolIntegrationTests": 102
+    }
+  },
+  "tests/test_tutor.py": {
+    "sha256": "0e456879698cec5ae2475fb787017ef974a3abe853a1c3b1fd260b2520eaa0f2",
+    "lines": 73,
+    "domains": {
+      "讨论与工具": [
+        7,
+        6
+      ],
+      "授权与查证": [
+        11,
+        7
+      ],
+      "阅读与课件": [
+        1,
+        15
+      ],
+      "工作区": [
+        10,
+        6
+      ]
+    },
+    "definitions": {
+      "TutorContextTests": 11,
+      "TutorModelTests": 69
+    }
+  },
+  "tests/test_workspace.py": {
+    "sha256": "2c5f2f965e762b4b4315c53d09684c64e7ae164f68bd250cf7569aa39c0466a9",
+    "lines": 241,
+    "domains": {
+      "讨论与工具": [
+        2,
+        1
+      ],
+      "授权与查证": [
+        8,
+        50
+      ],
+      "阅读与课件": [
+        17,
+        8
+      ],
+      "笔记与识别": [
+        13,
+        121
+      ],
+      "复习与自测": [
+        13,
+        53
+      ],
+      "工作区": [
+        42,
+        10
+      ]
+    },
+    "definitions": {
+      "WorkspaceStorageTests": 19
+    }
+  }
+}

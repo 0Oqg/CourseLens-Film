@@ -1,0 +1,16 @@
+[
+  {
+    "shot": "ask",
+    "kind": "keys",
+    "frame": 220,
+    "offset": 1.69,
+    "correlation": 0.9998
+  },
+  {
+    "shot": "ask",
+    "kind": "click",
+    "frame": 283,
+    "offset": 1.63,
+    "correlation": 0.9971
+  }
+]

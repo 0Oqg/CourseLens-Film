@@ -1,0 +1,1 @@
+let all={...require('../layout-t.json'),...require('../layout-h.json'),...require('../layout-l.json')};for(let arg of process.argv.slice(2)){let [k,re]=arg.split(':');let d=all[k];console.log(k,Object.entries(d||{}).filter(([a])=>a.length<48&&!a.includes('@')&&!a.includes('[')&&new RegExp(re).test(a)).map(([a,c])=>a+' '+c.map(Math.round).join(',')).join(' | '))}

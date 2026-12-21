@@ -1,869 +1,1207 @@
 import React from "react";
-import { AbsoluteFill as Fill, Easing, useCurrentFrame } from "remotion";
+import { AbsoluteFill as Fill, useCurrentFrame } from "remotion";
 import {
   Fonts,
   Mark,
+  ViewportStage,
+  StageHeader,
+  BottomBar,
+  Pic,
   day,
   night,
   deep,
   sans,
   serif,
-  sky,
-  blue,
   ink,
-  out,
+  inkMuted,
+  blue,
+  sky,
+  amber,
+  coral,
   ease,
+  out,
   seg,
   clamp,
   mix,
-  Pic,
-  Frame,
-  Pointer,
-  shadowDark,
   shadow,
+  shadowDark,
 } from "./optics";
-import { films } from "./direction";
-export const hero: any = {
-  open: {
-    text: "每一页，\n都有自己的\n上下文。",
-    size: 106,
-    x: 119,
-    y: 313,
-    color: "#f7fbff",
-    accent: sky,
-  },
-  switch: {
-    text: "同一个问题，换一页再问。\n回到上一页，讨论还在。",
-    size: 75,
-    x: 0,
-    y: 74,
-    color: "#f7fbff",
-    accent: sky,
-  },
-  memory: {
-    text: "每一段讨论，都跟着它的那一页。",
-    size: 76,
-    x: 0,
-    y: 87,
-    color: "#f7fbff",
-    accent: sky,
-  },
-  review: {
-    text: "从学习者角度而不仅仅是\n“学习”角度的设计可以\n尝试再增强下。",
-    size: 70,
-    x: 845,
-    y: 377,
-    color: ink,
-    accent: blue,
-  },
-  think: {
-    text: "当 AI 讲清了这一页，\n我就学会了吗？",
-    size: 103,
-    x: 378,
-    y: 365,
-    color: ink,
-    accent: blue,
-  },
-  think2: {
-    text: "怎么留下自己的理解？\n又怎么知道，自己掌握了多少？",
-    size: 88,
-    x: 277,
-    y: 362,
-    color: ink,
-    accent: blue,
-  },
-  loop: {
-    text: "学习 笔记 复习 自测",
-    size: 110,
-    x: 0,
-    y: 449,
-    color: ink,
-    accent: blue,
-  },
-  gather: {
-    text: "CourseLens",
-    size: 72,
-    x: 0,
-    y: 0,
-    color: "#fff",
-    accent: sky,
-  },
-  brand: {
-    text: "从读懂这一页，到掌握整门课。",
-    size: 65,
-    x: 0,
-    y: 638,
-    color: "#f7faff",
-    accent: "#c6e1fa",
-  },
-};
-const shadowPaper =
-  "0 58px 95px -25px #020c19a8,0 10px 0 #6e849a,0 4px 0 #c3d1de";
-function Intro({ f, text, x, y, color, accent, size }: any) {
-  const t = ease(f, 0, 110);
-  const depart = ease(f, 147, 180);
+
+// ---------------------------------------------------------------------------
+// Act 1.1: Friction (0..240) — Real student pain point before showing UI
+// ---------------------------------------------------------------------------
+function Friction({ f, duration }: any) {
+  const titleIn = out(f, 8, 38);
+  const align = ease(f, 152, 206);
+  const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+
+  const cards = [
+    {
+      title: "课件第 28 页.pdf",
+      tag: "单独窗口 · 放大看图",
+      body: "Sign In API 与 Security Component 的调用箭头淹没在全局图中",
+      x0: 155,
+      y0: 270,
+      rot: -5.5,
+      tone: "#386898",
+    },
+    {
+      title: "教材第 73 页 · OOAD",
+      tag: "手动翻页检索",
+      body: "“The interfaces describe what a class must do...” 原句藏在八十页之外",
+      x0: 1090,
+      y0: 250,
+      rot: 4.5,
+      tone: "#386898",
+    },
+    {
+      title: "通用 AI 聊天窗口",
+      tag: "上下文混杂 · 无页码锚点",
+      body: "切换章节后讨论串在一起；遇到未给出处的断言，不敢直接写进笔记",
+      x0: 245,
+      y0: 625,
+      rot: 3.5,
+      tone: coral,
+    },
+    {
+      title: "本地截图与散落笔记",
+      tag: "缺少错题回溯通道",
+      body: "自测做错一道题，却找不到当时是在哪一页、哪场讨论里学的",
+      x0: 1020,
+      y0: 645,
+      rot: -4,
+      tone: amber,
+    },
+  ];
+
+  const txTargets = [190, 990, 190, 990];
+  const tyTargets = [310, 310, 620, 620];
+
   return (
-    <Fill style={{ background: night, perspective: 2300 }}>
+    <Fill style={{ background: night, fontFamily: sans, opacity: fadeOut }}>
       <div
         style={{
           position: "absolute",
           inset: 0,
           background:
-            "radial-gradient(ellipse 40% 65% at 79% 63%,#92c6f945,transparent)",
-          opacity: t,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: x,
-          top: y,
-          fontSize: size,
-          color,
-          letterSpacing: "-.055em",
-          lineHeight: 1.32,
-          opacity: 1 - depart,
-          transform: "translateX(" + -120 * depart + "px)",
-        }}
-      >
-        {text.split("\n").map((line: string, i: number) => {
-          const p = out(f, 3 + i * 9, 44 + i * 9);
-          return (
-            <div
-              key={i}
-              style={{
-                color: i === 2 ? accent : color,
-                opacity: i === 0 ? 0.3 + 0.7 * p : p,
-                transform: "translateY(" + (1 - p) * 50 + "px)",
-              }}
-            >
-              {line}
-            </div>
-          );
-        })}
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: mix(883, 672, depart),
-          top: mix(194, 215, depart),
-          width: 925,
-          height: 654,
-          transformStyle: "preserve-3d",
-          transform:
-            "translate3d(" +
-            mix(278, 0, t) +
-            "px," +
-            mix(70, 0, t) +
-            "px," +
-            mix(-280, 0, t) +
-            "px) rotateY(" +
-            mix(-37, -13, t) * (1 - depart) +
-            "deg) rotateX(" +
-            mix(15, 5, t) * (1 - depart) +
-            "deg) rotateZ(" +
-            mix(7, 3, t) * (1 - depart) +
-            "deg)",
-          opacity: 1 - depart * 0.3,
-        }}
-      >
-        {[3, 2, 1, 0].map((i) => (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              inset: 0,
-              background: "#e3ecf6",
-              borderRadius: 10,
-              overflow: "hidden",
-              boxShadow: i === 3 ? shadowPaper : "0 1px 2px #12293f66",
-              transform:
-                "translateZ(" + -i * (10 + 14 * Math.sin(t * Math.PI)) + "px)",
-            }}
-          >
-            {i === 0 && (
-              <Pic
-                name="t-p27-paper"
-                style={{ width: "100%", height: "100%" }}
-              />
-            )}
-          </div>
-        ))}
-      </div>
-    </Fill>
-  );
-}
-function Change({ f, text, y, size, color, accent }: any) {
-  const first = ease(f, 54, 79),
-    again = ease(f, 178, 203);
-  const p = first - again;
-  const shake = Math.sin(p * Math.PI);
-  const split = ease(f, 6, 39);
-  const items = text.split("\n");
-  return (
-    <Fill style={{ background: night }}>
-      <div
-        style={{
-          position: "absolute",
-          top: y,
-          left: 0,
-          width: 1920,
-          textAlign: "center",
-          fontSize: size,
-          color,
-          opacity: out(f, 0, 29) * (1 - ease(f, 278, 299)),
-          letterSpacing: "-.042em",
-        }}
-      >
-        {items.map((line: string, i: number) => (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              width: "100%",
-              opacity: i ? ease(f, 183, 203) : 1 - ease(f, 166, 180),
-              transform: "translateY(" + (i ? 1 - again : 0) * 24 + "px)",
-            }}
-          >
-            {line}
-          </div>
-        ))}
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 89,
-          top: 230,
-          width: 1742,
-          height: 765,
-          overflow: "hidden",
-          borderRadius: 21,
-          boxShadow: shadowDark,
-          background: "#fff",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            top: 0,
-            width: 1920,
-            height: 1080,
-            transformOrigin: "0 0",
-            transform:
-              "translate(-" +
-              275 * split +
-              "px,-" +
-              125 * split +
-              "px) scale(" +
-              (0.908 + 0.16 * split) +
-              ")",
-            opacity: 1 - split,
-          }}
-        >
-          <Pic name="t-p27" style={{ width: 1920 }} />
-        </div>
-        <div
-          style={{
-            opacity: split,
-            position: "absolute",
-            inset: 0,
-            background: "#e8ebef",
-          }}
-        >
-          <div
-            style={{
-              position: "absolute",
-              left: 0,
-              top: 0,
-              width: 846,
-              height: "100%",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                left: 0,
-                top: 0,
-                width: 846,
-                height: 126,
-                overflow: "hidden",
-                background: "#fff",
-              }}
-            >
-              <Pic
-                name={p > 0.5 ? "t-p28" : "t-p27"}
-                style={{ width: 3840, left: 423 - 2 * 842, top: -152 }}
-              />
-              <div
-                style={{
-                  position: "absolute",
-                  left: 423 - 2 * 842,
-                  top: -152,
-                  transform: "scale(2)",
-                  transformOrigin: "0 0",
-                }}
-              >
-                <Pointer f={f - 54} x={845} y={115} />
-                <Pointer f={f - 178} x={756} y={115} />
-              </div>
-            </div>
-            {[27, 28].map((n, i) => (
-              <Pic
-                key={n}
-                name={"t-p" + n + "-paper"}
-                style={{
-                  left: 24 + (i - p) * 866,
-                  top: 163 + shake * 13,
-                  width: 798,
-                  boxShadow: shadow,
-                  borderRadius: 4,
-                }}
-              />
-            ))}
-          </div>
-          <div
-            style={{
-              position: "absolute",
-              left: 846,
-              top: 0,
-              height: "100%",
-              width: 896,
-              background: "white",
-              overflow: "hidden",
-            }}
-          >
-            {[27, 28].map((n, i) => (
-              <div
-                key={n}
-                style={{
-                  opacity: i ? p : 1 - p,
-                  transform: "translateY(" + (i - p) * 73 + "px)",
-                  position: "absolute",
-                  inset: 0,
-                }}
-              >
-                <Pic
-                  name={"t-p" + n}
-                  style={{
-                    width: 1920 * 1.72,
-                    left: -1400 * 1.72,
-                    top: -47 * 1.72,
-                  }}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </Fill>
-  );
-}
-function Memory({ f, text, y, size, color }: any) {
-  const d =
-      Easing.bezier(0.45, 0, 0.18, 1)(seg(f, 6, 136)) * 1440 +
-      4 * ease(f, 136, 165),
-    u = out(f, 122, 144),
-    r = out(f, 128, 144);
-  return (
-    <Fill style={{ background: deep }}>
-      <Pic
-        name="t-p27dark"
-        style={{ left: -10 - d * 0.35, top: -12, width: 2550, opacity: 0.064 }}
-      />
-      <Fill
-        style={{
-          background:
-            "linear-gradient(180deg,#081728eb,#1029407d 64%,#2d5a802b)",
+            "radial-gradient(ellipse 58% 60% at 50% 52%, rgba(92,158,222,0.16), transparent)",
+          opacity: 0.4 + 0.6 * align,
         }}
       />
       <div
         style={{
           position: "absolute",
           left: 0,
-          top: y,
-          width: 1920,
+          right: 0,
+          top: 76,
           textAlign: "center",
-          fontSize: size,
-          color,
-          letterSpacing: "-.038em",
-          opacity: out(f, 4, 31),
-          transform: "translateY(" + (1 - out(f, 4, 31)) * 25 + "px)",
+          opacity: titleIn,
+          transform: `translateY(${(1 - titleIn) * 24}px)`,
         }}
       >
-        {text}
+        <div
+          style={{
+            display: "inline-block",
+            padding: "6px 16px",
+            borderRadius: 999,
+            background: "#183351",
+            border: "1px solid #4880b855",
+            color: sky,
+            fontSize: 20,
+            fontWeight: 600,
+            marginBottom: 18,
+          }}
+        >
+          为什么“用过 AI 辅导”，依然难以掌握整门课？
+        </div>
+        <div
+          style={{
+            fontFamily: serif,
+            fontSize: 64,
+            fontWeight: 600,
+            color: "#f4f8ff",
+            letterSpacing: "-0.03em",
+          }}
+        >
+          {align < 0.55 ? (
+            <>
+              资料、对话与笔记<span style={{ color: "#f6ad55" }}>散在四处</span>，换一页就断了上下文。
+            </>
+          ) : (
+            <>
+              把讨论、证据、笔记与自测，<span style={{ color: sky }}>重新锚定回每一页</span>。
+            </>
+          )}
+        </div>
       </div>
-      {[27, 28].map((n, i) => {
-        const lift = i ? u : 0;
+
+      {cards.map((c, idx) => {
+        const s = out(f, 16 + idx * 14, 46 + idx * 14);
+        const cx = mix(c.x0, txTargets[idx], align);
+        const cy = mix(c.y0, tyTargets[idx], align);
+        const rot = c.rot * (1 - align);
         return (
           <div
-            key={n}
+            key={c.title}
             style={{
               position: "absolute",
-              left: 960 + i * 1008 - 0.7 * d - 436,
-              top: 258 - 14 * lift,
-              width: 872,
-              height: 690,
-              transform: "scale(" + (1 + 0.035 * lift) + ")",
+              left: cx,
+              top: cy,
+              width: 730,
+              padding: "26px 30px",
+              borderRadius: 18,
+              background: "rgba(13, 30, 50, 0.92)",
+              border: `1.5px solid ${align > 0.6 ? "#5899d888" : "rgba(162, 209, 255, 0.22)"}`,
+              boxShadow: shadowDark,
+              opacity: s,
+              transform: `translateY(${(1 - s) * 32}px) rotate(${rot}deg)`,
             }}
           >
-            <div
-              style={{
-                position: "absolute",
-                left: 165,
-                top: 0,
-                width: 542,
-                height: 384,
-                overflow: "hidden",
-                borderRadius: 9,
-                boxShadow: shadowDark,
-              }}
-            >
-              <Pic name={"t-p" + n + "-paper"} style={{ width: 542 }} />
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+              <span style={{ fontSize: 26, fontWeight: 650, color: "#eef6ff" }}>{c.title}</span>
+              <span
+                style={{
+                  fontSize: 17,
+                  fontWeight: 600,
+                  padding: "4px 12px",
+                  borderRadius: 999,
+                  background: "rgba(255,255,255,0.08)",
+                  color: align > 0.6 ? sky : c.tone === coral ? "#fca5a5" : c.tone === amber ? "#fcd34d" : sky,
+                }}
+              >
+                {align > 0.6 ? "准备接入 CourseLens 工作台" : c.tag}
+              </span>
             </div>
-            <svg
-              width={872}
-              height={90}
-              style={{ position: "absolute", top: 377 }}
-            >
-              <path
-                d="M436 5V86"
-                stroke={sky}
-                strokeWidth={6}
-                strokeDasharray={85}
-                strokeDashoffset={85 * (1 - out(f, i ? 87 : 0, i ? 119 : 24))}
-              />
-              <circle cx="436" cy="7" r="9" fill={sky} />
-            </svg>
-            <div
-              style={{
-                position: "absolute",
-                top: 445,
-                left: 0,
-                width: 872,
-                height: 211,
-                background: "white",
-                borderRadius: 17,
-                boxShadow: shadowDark,
-                outline: i ? r * 4 + "px solid #9cc4ee" : "none",
-                overflow: "hidden",
-              }}
-            >
-              <Pic
-                name={"t-p" + n + "-reply"}
-                style={{ left: 24, top: 33, width: 824 }}
-              />
-            </div>
+            <div style={{ fontSize: 22, lineHeight: 1.5, color: "#b6cee6" }}>{c.body}</div>
           </div>
         );
       })}
-      {[27, 28].map((n, i) => (
-        <div
-          key={n}
-          style={{
-            position: "absolute",
-            left: 1240 + i * 1030 - d * 1.4,
-            top: i ? 894 : 863,
-            fontFamily: sans,
-            fontWeight: 700,
-            fontSize: 215,
-            letterSpacing: "-.08em",
-            color: "#bae0ff44",
-            filter: "blur(7px)",
-          }}
-        >
-          {n}
-        </div>
-      ))}
     </Fill>
   );
 }
-function Line({ f, w = 236 }: any) {
-  const t = 1 - (1 - seg(f, 32, 42)) ** 2.2;
+
+// ---------------------------------------------------------------------------
+// Act 1.2: Home -> Full 3-Pane Workbench (240..570)
+// ---------------------------------------------------------------------------
+function HomeEnter({ f, duration }: any) {
+  const barStep = f < 165 ? 0 : 1;
   return (
-    <svg
-      viewBox="0 0 252 42"
-      width={w}
-      height={36}
-      preserveAspectRatio="none"
-      style={{
-        position: "absolute",
-        left: -4,
-        bottom: -15,
-        overflow: "visible",
-        mixBlendMode: "multiply",
-      }}
-    >
-      <defs>
-        <clipPath id="clipPen">
-          <rect x="-2" y="-10" width={258 * t} height="66" />
-        </clipPath>
-        <filter id="pen" x="-5%" y="-40%" width="110%" height="180%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency=".09 .5"
-            numOctaves={2}
-            seed={7}
-            result="n"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="n"
-            scale={1.8}
-            xChannelSelector="R"
-            yChannelSelector="G"
-            result="edge"
-          />
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency=".035 .9"
-            numOctaves={2}
-            seed={19}
-            result="grain"
-          />
-          <feColorMatrix
-            in="grain"
-            type="matrix"
-            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 11.4"
-            result="holes"
-          />
-          <feComposite in="edge" in2="holes" operator="in" />
-        </filter>
-      </defs>
-      <g clipPath="url(#clipPen)">
-        <path
-          d="M0 14 Q51 6 114 7 T250 5 L252 14 Q211 11 153 20 T0 24Z"
-          fill="#5c9ede"
-          filter="url(#pen)"
-        />
-      </g>
-    </svg>
+    <Fill style={{ background: day, fontFamily: sans }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        badge="01 · 本地优先工作台"
+        title="全部课程留在本地工作区，点开课程即恢复上次所在页面"
+        subtitle="SQLite + FTS5 · 零云端强制依赖"
+      />
+      <ViewportStage
+        f={f}
+        duration={duration}
+        box={[166, 114, 1588, 893]}
+        states={[
+          { at: 0, tex: "h-home" },
+          { at: 155, tex: "t-empty", blend: 12 },
+        ]}
+        cam={[
+          [0, 960, 540, 1],
+          [330, 960, 540, 1],
+        ]}
+        clicks={[[150, 530, 215]]}
+        spotlights={[
+          [60, 148, 434, 172, 224, 96],
+          [190, 315, 295, 68, 1080, 990],
+        ]}
+      />
+      <BottomBar
+        f={f}
+        duration={duration}
+        items={[
+          { label: "课程首页 · 6 门课程统一管理", active: barStep === 0, done: barStep > 0 },
+          { label: "左栏：课件与教材目录", active: barStep === 1 },
+          { label: "中栏：页面与双栏阅读区", active: barStep === 1 },
+          { label: "右栏：AI 助教 · 笔记 · 复习", active: barStep === 1 },
+        ]}
+      />
+    </Fill>
   );
 }
-function Review({ f, text, x, y, size, color, accent }: any) {
-  let u = ease(f, 80, 127);
-  let part = text.split("\n");
-  const tap = f - 117;
+
+// ---------------------------------------------------------------------------
+// Act 2.1: PageThread & Side-by-Side Reading (570..960)
+// ---------------------------------------------------------------------------
+function PageThread({ f, duration }: any) {
+  const step = f < 130 ? 0 : f < 250 ? 1 : 2;
   return (
-    <Fill style={{ background: day, color }}>
-      <div
-        style={{
-          position: "absolute",
-          top: mix(195, 239, u),
-          left: mix(0, 130, u),
-          width: mix(1920, 630, u),
-          textAlign: u < 0.3 ? "center" : "left",
-          color: accent,
-          fontSize: 64,
-          letterSpacing: "-.04em",
-          opacity: out(f, 4, 37) * (1 - ease(f, 59, 80) + ease(f, 124, 150)),
-        }}
-      >
-        {u < 0.3 ? "一次改变方向的 Review" : "老师的评语"}
-      </div>
-      <Pic
-        name="review"
-        style={{
-          left: mix(575, 126, u),
-          width: mix(770, 607, u),
-          top: mix(393, 402, u),
-          opacity: out(f, 15, 44),
-          borderRadius: 12,
-          boxShadow: "0 20px 65px -20px #193b622f",
-          transform: "translateY(" + (1 - out(f, 15, 44)) * 48 + "px)",
-        }}
+    <Fill style={{ background: night, fontFamily: sans }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        dark
+        badge="02 · PageThread & 双栏阅读"
+        title="每一页自带独立讨论串，随时一键并排展开课程教材"
+        subtitle="第 27 页组件图 → 第 28 页动态图 + 教材第 33 页"
       />
+      <ViewportStage
+        f={f}
+        duration={duration}
+        dark
+        box={[166, 114, 1588, 893]}
+        states={[
+          { at: 0, tex: "t-ask" },
+          { at: 48, tex: "t-p27", blend: 10 },
+          { at: 132, tex: "t-p28", blend: 10 },
+          { at: 248, tex: "t-pair", blend: 12 },
+        ]}
+        cam={[
+          [0, 960, 540, 1],
+          [390, 960, 540, 1],
+        ]}
+        clicks={[
+          [44, 1872, 1048],
+          [128, 845, 108],
+          [244, 1300, 72],
+        ]}
+        spotlights={[
+          [62, 124, 1405, 92, 505, 220],
+          [270, 375, 722, 118, 668, 795, "emerald"],
+        ]}
+      />
+      <BottomBar
+        f={f}
+        duration={duration}
+        dark
+        items={[
+          { label: "第 27 页提问 · 组件图职责", active: step === 0, done: step > 0 },
+          { label: "切到第 28 页 · 自动切换页内线程", active: step === 1, done: step > 1 },
+          { label: "双栏并排 · 课件第 28 页 ↔ 教材第 33 页", active: step === 2 },
+        ]}
+      />
+    </Fill>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Act 2.2: Architectural Mechanism — PageThread DB Binding (960..1290)
+// ---------------------------------------------------------------------------
+function MultiPlane({ f, duration }: any) {
+  const slideIn = out(f, 8, 45);
+  const diagramIn = out(f, 52, 96);
+  const branchIn = out(f, 165, 215);
+  const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+
+  return (
+    <Fill style={{ background: deep, fontFamily: sans, opacity: fadeOut }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        dark
+        badge="机制图解 · 上下文边界"
+        title="讨论与页码、版本强绑定，同页还可以按需开启多条分支"
+        subtitle="page_thread (doc_version_id, page_no, thread_id)"
+      />
+
       <div
         style={{
           position: "absolute",
-          left: x,
-          top: y,
-          lineHeight: 1.54,
-          letterSpacing: "-.04em",
-          fontSize: size,
-          transform: "scale(" + (1 + 0.015 * ease(tap, 0, 74)) + ")",
-          transformOrigin: "0 50%",
+          left: 88,
+          top: 150,
+          width: 820,
+          opacity: slideIn,
+          transform: `translateY(${(1 - slideIn) * 30}px)`,
         }}
       >
-        {part.map((l: string, i: number) => {
-          let p = out(tap, i * 2, i * 2 + 22);
-          return (
+        <div style={{ fontSize: 22, fontWeight: 650, color: sky, marginBottom: 14 }}>
+          锚点 A · 第 27 页 Component Diagram
+        </div>
+        <div style={{ display: "flex", gap: 18, alignItems: "flex-start" }}>
+          <div style={{ width: 340, height: 242, borderRadius: 12, overflow: "hidden", boxShadow: shadowDark, position: "relative" }}>
+            <Pic name="t-p27-paper" style={{ width: 340 }} />
+          </div>
+          <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14 }}>
+            <div style={{ borderRadius: 14, overflow: "hidden", background: "#fff", padding: 14, boxShadow: shadowDark, position: "relative", height: 148 }}>
+              <Pic name="t-p27-reply" style={{ width: 430, left: 16, top: 18 }} />
+            </div>
             <div
-              key={i}
               style={{
-                whiteSpace: "nowrap",
-                transform: "translateY(" + (1 - p) * 36 + "px)",
-                opacity: p,
-                filter: p < 0.999 ? "blur(" + (1 - p) * 8 + "px)" : undefined,
+                padding: "14px 18px",
+                borderRadius: 12,
+                background: "#102843",
+                border: "1px solid #4880b855",
+                color: "#cfe6ff",
+                fontSize: 19,
               }}
             >
-              {i === 0 && l.includes("学习者") ? (
-                <>
-                  {l.split("学习者")[0]}
-                  <span style={{ position: "relative", color: accent }}>
-                    学习者
-                    <Line f={tap} w={size * 3} />
-                  </span>
-                  {l.split("学习者")[1]}
-                </>
-              ) : (
-                l
-              )}
+              thread_id = p27_roles · 独立上下文，翻页不被改写
             </div>
-          );
-        })}
+          </div>
+        </div>
       </div>
-    </Fill>
-  );
-}
-function Think({ f, text, x, y, size, color, accent, id, duration }: any) {
-  const b = id === "think2";
-  return (
-    <Fill style={{ background: day, fontFamily: serif, color }}>
+
       <div
         style={{
           position: "absolute",
-          left: x,
-          top: y,
-          fontSize: size,
-          lineHeight: 1.57,
-          letterSpacing: "-.018em",
-          transform: "scale(" + (1 + 0.03 * ease(f, 0, duration - 20)) + ")",
-          transformOrigin: "0 50%",
-          opacity: 1 - ease(f, duration - 26, duration - 1),
+          left: 1012,
+          top: 150,
+          width: 820,
+          opacity: out(f, 22, 58),
+          transform: `translateY(${(1 - out(f, 22, 58)) * 30}px)`,
         }}
       >
-        {text.split("\n").map((l: string, i: number) => {
-          let words = l.match(/.{1,4}/gu) || [l];
-          if (!b)
-            words = i
-              ? ["我就", "学会", "了吗？"]
-              : ["当 AI", " 讲清了", "这一页，"];
-          if (b)
-            words = i
-              ? ["又怎么知道，", "自己", "掌握了多少？"]
-              : ["怎么", "留下", "自己的理解？"];
-          if (words.join("") !== l) words = [l];
-          return (
-            <div key={i} style={{ display: "flex", whiteSpace: "pre" }}>
-              {words.map((a: string, j: number) => {
-                const start = (i ? (b ? 71 : 40) : 10) + j * 4;
-                const k = out(f, start, start + (j === 2 ? 30 : 22));
-                return (
-                  <span
-                    key={j}
-                    style={{
-                      display: "inline-block",
-                      opacity: k,
-                      transform: "translateY(" + (1 - k) * size * 0.38 + "px)",
-                      filter:
-                        k >= 0.999
-                          ? undefined
-                          : "blur(" +
-                            (1 - k) * Math.min(18, size * 0.12) +
-                            "px)",
-                      color: i && j === (b ? 2 : 1) ? accent : color,
-                    }}
-                  >
-                    {a}
-                  </span>
-                );
-              })}
+        <div style={{ fontSize: 22, fontWeight: 650, color: "#9be7c4", marginBottom: 14 }}>
+          锚点 B · 第 28 页 Dynamic View
+        </div>
+        <div style={{ display: "flex", gap: 18, alignItems: "flex-start" }}>
+          <div style={{ width: 340, height: 242, borderRadius: 12, overflow: "hidden", boxShadow: shadowDark, position: "relative" }}>
+            <Pic name="t-p28-paper" style={{ width: 340 }} />
+          </div>
+          <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14 }}>
+            <div style={{ borderRadius: 14, overflow: "hidden", background: "#fff", padding: 14, boxShadow: shadowDark, position: "relative", height: 148 }}>
+              <Pic name="t-p28-reply" style={{ width: 430, left: 16, top: 18 }} />
             </div>
-          );
-        })}
+            <div
+              style={{
+                padding: "14px 18px",
+                borderRadius: 12,
+                background: "#11323b",
+                border: "1px solid #3fb98466",
+                color: "#c6f6df",
+                fontSize: 19,
+              }}
+            >
+              thread_id = p28_steps · 与第 27 页完全隔离
+            </div>
+          </div>
+        </div>
       </div>
-    </Fill>
-  );
-}
-function Loop({ f, text, size, y, color, accent }: any) {
-  const a = text.split(" ");
-  return (
-    <Fill style={{ background: day }}>
+
       <div
         style={{
           position: "absolute",
-          inset: 0,
-          transform: "scale(" + (1 + 0.07 * ease(f, 0, 137)) + ")",
-          opacity: 1 - ease(f, 157, 179),
+          left: 88,
+          right: 88,
+          bottom: 58,
+          height: 360,
+          borderRadius: 20,
+          background: "rgba(11, 27, 46, 0.92)",
+          border: "1.5px solid #4880b855",
+          boxShadow: shadowDark,
+          padding: "28px 36px",
+          display: "flex",
+          gap: 36,
+          alignItems: "center",
+          opacity: diagramIn,
+          transform: `translateY(${(1 - diagramIn) * 24}px)`,
         }}
       >
-        {a.map((w: string, i: number) => {
-          const x = 342 + 412 * i;
-          let k = out(f, 7 + i * 27, 45 + i * 27);
-          return (
-            <React.Fragment key={i}>
-              <div
-                style={{
-                  position: "absolute",
-                  left: x - 143,
-                  width: 286,
-                  textAlign: "center",
-                  top: y,
-                  fontSize: size,
-                  color: i === 3 ? accent : color,
-                  letterSpacing: "-.046em",
-                  opacity: k,
-                  transform: "translateY(" + (1 - k) * 34 + "px)",
-                }}
-              >
-                {w}
-              </div>
-              {i < 3 && (
-                <svg
-                  width="148"
-                  height="60"
-                  style={{ position: "absolute", left: x + 138, top: y + 48 }}
-                >
-                  <path
-                    d="M0 30 H127 L109 12 M127 30 L109 48"
-                    stroke="#6e97be"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    fill="none"
-                    pathLength="1"
-                    strokeDasharray="1"
-                    strokeDashoffset={1 - ease(f, 23 + i * 27, 49 + i * 27)}
-                  />
-                </svg>
-              )}
-            </React.Fragment>
-          );
-        })}
-        <svg
-          width="1920"
-          height="1080"
-          style={{ position: "absolute", inset: 0 }}
+        <div style={{ flex: 1.2 }}>
+          <div style={{ fontSize: 28, fontWeight: 650, color: "#f3f8ff", marginBottom: 14 }}>
+            为什么不用“一门课一个大聊天框”？
+          </div>
+          <div style={{ fontSize: 21, lineHeight: 1.65, color: "#b6cee6" }}>
+            <div style={{ marginBottom: 8 }}>
+              • <b style={{ color: sky }}>页内隔离</b>：第 27 页与第 28 页各自保存 PageThread，回到旧页时现场零丢失。
+            </div>
+            <div style={{ marginBottom: 8 }}>
+              • <b style={{ color: sky }}>同页多分支</b>：同一页还能新建独立对话分支，对比“看组件”与“追调用”互不干扰。
+            </div>
+            <div>
+              • <b style={{ color: sky }}>按页召回</b>：长对话自动摘要归档（clear_revision 隔离），不会把 100 页前文本塞进下一轮。
+            </div>
+          </div>
+        </div>
+        <div
+          style={{
+            width: 540,
+            height: 295,
+            borderRadius: 14,
+            overflow: "hidden",
+            border: "1px solid #76b4f055",
+            position: "relative",
+            opacity: branchIn,
+            transform: `translateX(${(1 - branchIn) * 24}px)`,
+          }}
         >
-          <path
-            d="M1578 627 V669 Q1578 737 1509 737 H413 Q342 737 342 669 V627 L323 650 M342 627 L361 650"
-            stroke="#82acd4"
-            strokeWidth="6"
-            fill="none"
-            strokeLinecap="round"
-            pathLength="1"
-            strokeDasharray="1"
-            strokeDashoffset={1 - ease(f, 96, 137)}
-          />
-        </svg>
+          <Pic name="t-threads" style={{ width: 1440, left: -900, top: -66 }} />
+          <div
+            style={{
+              position: "absolute",
+              left: 14,
+              bottom: 14,
+              padding: "6px 12px",
+              borderRadius: 8,
+              background: "rgba(9,24,41,0.88)",
+              color: sky,
+              fontSize: 17,
+              fontWeight: 600,
+            }}
+          >
+            真实界面：同一页自由切换多条 PageThread
+          </div>
+        </div>
       </div>
     </Fill>
   );
 }
-function Gather({ f }: any) {
-  let k = ease(f, 0, 56),
-    v = ease(f, 102, 150),
-    leave = ease(f, 156, 180);
+
+// ---------------------------------------------------------------------------
+// Act 3.1: Joint Pages & FocusScope Single-Turn Boundary (1290..1770)
+// ---------------------------------------------------------------------------
+function JointScope({ f, duration }: any) {
+  const scopeOpen = f >= 200;
+  const textbookOn = f >= 325;
+  const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+
+  const policyRows = [
+    { name: "联合选定 · 第 27–28 页", state: "本轮主范围", ok: true },
+    { name: "本课件其他未选页", state: "默认关闭 (拒绝读取)", ok: false },
+    {
+      name: "课程教材 (OOAD, UP and UML)",
+      state: textbookOn ? "本轮显式授权 (1 轮有效)" : "默认关闭 → 点击授权",
+      ok: textbookOn,
+    },
+    { name: "其他课程 / 联网搜索", state: "关闭 (0 外发请求)", ok: false },
+  ];
+
   return (
-    <Fill style={{ background: deep, perspective: 2100 }}>
-      <Pic
-        name="t-p27dark"
+    <Fill style={{ background: night, fontFamily: sans, opacity: fadeOut }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        dark
+        badge="03 · FocusScope 单轮权限"
+        title="多页联合提问时，AI 能看哪些资料由单轮权限显式限定"
+        subtitle="每次任务单独签发 CapabilityGrant"
+      />
+      <ViewportStage
+        f={f}
+        duration={duration}
+        dark
+        box={[72, 128, 1236, 695]}
+        states={[
+          { at: 0, tex: "t-thumb" },
+          { at: 65, tex: "t-select", blend: 8 },
+          { at: 135, tex: "t-joint", blend: 8 },
+          { at: 205, tex: "t-scope", blend: 10 },
+          { at: 325, tex: "t-allow", blend: 8 },
+        ]}
+        cam={[
+          [0, 960, 540, 1],
+          [70, 520, 560, 1.15],
+          [140, 960, 540, 1],
+          [215, 960, 520, 1.22],
+          [420, 960, 520, 1.22],
+        ]}
+        clicks={[
+          [60, 144, 108],
+          [130, 165, 760],
+          [200, 1860, 910],
+          [320, 930, 545],
+        ]}
+      />
+
+      <div
         style={{
-          left: 0,
-          top: 0,
-          width: 1920,
-          transform:
-            "translateZ(" +
-            mix(0, -640, k * (1 - v)) +
-            "px) rotateX(" +
-            -5 * k * (1 - v) +
-            "deg) scale(" +
-            (1 - 0.17 * k - 0.3 * leave) +
-            ")",
-          opacity: 1 - 0.36 * k * (1 - v) - leave,
+          position: "absolute",
+          left: 1338,
+          top: 128,
+          width: 510,
+          height: 695,
           borderRadius: 18,
+          background: "rgba(11, 27, 46, 0.94)",
+          border: "1.5px solid #4880b855",
           boxShadow: shadowDark,
-        }}
-      />
-      {[
-        ["t-p27-paper", 75, 111, 598, -7],
-        ["l-saved-card", 1236, 118, 603, 6],
-        ["l-calendar-card", 255, 519, 341, -4],
-        ["l-score-answer", 1123, 569, 585, 5],
-      ].map(([name, x, y, w, rot]: any, i) => {
-        let s = out(f, [14, 24, 32, 38][i], [65, 72, 76, 79][i]),
-          b = ease(f, 96 + i * 4, 135 + i * 4),
-          alpha = s * (1 - b);
-        return (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: x,
-              top: y,
-              width: w,
-              transform:
-                "translate3d(" +
-                ((1 - s) * (x < 960 ? -780 : 780) + b * (960 - x - w / 2)) +
-                "px," +
-                ((1 - s) * (y < 450 ? -550 : 550) + b * (450 - y)) +
-                "px," +
-                (60 - 540 * b) +
-                "px) rotateZ(" +
-                rot * alpha +
-                "deg) rotateY(" +
-                rot * 2 * alpha +
-                "deg) scale(" +
-                (1 - 0.44 * b) +
-                ")",
-              opacity: alpha,
-            }}
-          >
-            <Pic
-              name={name}
-              style={{
-                width: "100%",
-                borderRadius: 16,
-                boxShadow: shadowDark,
-                background: "white",
-              }}
-            />
-          </div>
-        );
-      })}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "radial-gradient(circle at 50% 45%,#153355 2%,transparent 47%)",
-          opacity: Math.sin(Math.PI * ease(f, 9, 152)),
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: 846,
-          top: 426,
-          opacity: ease(f, 38, 71) * (1 - ease(f, 96, 127)),
+          padding: "28px 28px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
         }}
       >
-        <Mark size={228} color="#e9f5ff" />
+        <div>
+          <div style={{ fontSize: 18, fontWeight: 600, color: sky, marginBottom: 8 }}>
+            实时边界状态 · FOCUS SCOPE
+          </div>
+          <div style={{ fontSize: 30, fontWeight: 650, color: "#f5f9ff", marginBottom: 22 }}>
+            {scopeOpen ? (textbookOn ? "单轮能力已收口放行" : "显式打开教材权限") : "跨页选区构建上下文"}
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            {policyRows.map((row) => (
+              <div
+                key={row.name}
+                style={{
+                  padding: "14px 16px",
+                  borderRadius: 12,
+                  background: row.ok ? "rgba(27, 138, 90, 0.16)" : "rgba(255,255,255,0.04)",
+                  border: row.ok ? "1.5px solid #34d39977" : "1px solid rgba(162,209,255,0.16)",
+                }}
+              >
+                <div style={{ fontSize: 20, fontWeight: 650, color: "#eef6ff", marginBottom: 4 }}>
+                  {row.name}
+                </div>
+                <div style={{ fontSize: 17, color: row.ok ? "#6ee7b7" : "#93b0cf", fontWeight: 600 }}>
+                  {row.state}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          style={{
+            padding: "16px 18px",
+            borderRadius: 12,
+            background: "#091829",
+            border: "1px solid #3b74ad55",
+            fontSize: 17,
+            lineHeight: 1.55,
+            color: "#b7d3ee",
+          }}
+        >
+          <b style={{ color: "#ffffff" }}>Phase 8 对抗验证</b>：当上述开关关闭时，服务端拦截 <b style={{ color: sky }}>8/8</b> 次越权读取（0% 泄漏）；任务完成后重放同一请求返回 <b style={{ color: sky }}>HTTP 409</b>。
+        </div>
+      </div>
+
+      <BottomBar
+        f={f}
+        duration={duration}
+        dark
+        items={[
+          { label: "选中第 27 + 28 页", active: f < 200, done: f >= 200 },
+          { label: "查看默认最小权限", active: f >= 200 && f < 325, done: f >= 325 },
+          { label: "仅本轮放行课程教材", active: f >= 325 },
+        ]}
+      />
+    </Fill>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Act 3.2: Learning Agent Autonomous Reasoning & Tool Loop (1770..2340)
+// ---------------------------------------------------------------------------
+function AgentLoop({ f, duration }: any) {
+  const stepIdx = f < 110 ? 0 : f < 220 ? 1 : f < 330 ? 2 : f < 440 ? 3 : 4;
+  const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+
+  const traceSteps = [
+    { tool: "Router · Slow Path", desc: "检测到多页/图表细节需求，启用原生工具与思维链回传" },
+    { tool: "01 · view_page", desc: "读取第 28 页全图，建立 Dynamic View 全局布局" },
+    { tool: "02 · view_region", desc: "按像素裁剪放大「第 2 步」：Sign In API → Security Component" },
+    { tool: "03 · search_textbook", desc: "FTS5 检索「Messages」→ 命中《OOAD》第 33 页" },
+    { tool: "04 · read_textbook & ResultGate", desc: "精读第 73 页对照接口语义，生成附带可点击引文的回答" },
+  ];
+
+  return (
+    <Fill style={{ background: night, fontFamily: sans, opacity: fadeOut }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        dark
+        badge="04 · Learning Agent 工具闭环"
+        title="面对细节密集图表，Agent 先看全图、再放大局部、再查教材验证"
+        subtitle="不再靠“盲猜文本”硬答"
+      />
+      <ViewportStage
+        f={f}
+        duration={duration}
+        dark
+        box={[72, 128, 1236, 695]}
+        states={[
+          { at: 0, tex: "t-agent-ask" },
+          { at: 85, tex: "t-trace-view", blend: 8 },
+          { at: 215, tex: "t-trace-search", blend: 8 },
+          { at: 335, tex: "t-trace", blend: 8 },
+          { at: 435, tex: "t-answer", blend: 10 },
+        ]}
+        cam={[
+          [0, 960, 540, 1],
+          [570, 960, 540, 1],
+        ]}
+        clicks={[[75, 1872, 1048]]}
+        spotlights={[
+          [125, 290, 700, 455, 185, 185, "amber"],
+          [460, 555, 1405, 345, 505, 165, "emerald"],
+        ]}
+      />
+
+      <div
+        style={{
+          position: "absolute",
+          left: 1338,
+          top: 128,
+          width: 510,
+          height: 695,
+          borderRadius: 18,
+          background: "rgba(11, 27, 46, 0.94)",
+          border: "1.5px solid #4880b855",
+          boxShadow: shadowDark,
+          padding: "26px 26px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+        }}
+      >
+        <div>
+          <div style={{ fontSize: 18, fontWeight: 600, color: sky, marginBottom: 8 }}>
+            AGENT TOOL TRACE · 思维与证据轨迹
+          </div>
+          <div style={{ fontSize: 28, fontWeight: 650, color: "#f5f9ff", marginBottom: 18 }}>
+            为什么需要看图 + 查书闭环？
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {traceSteps.map((st, idx) => {
+              const active = idx === stepIdx;
+              const done = idx < stepIdx;
+              return (
+                <div
+                  key={st.tool}
+                  style={{
+                    padding: "13px 16px",
+                    borderRadius: 12,
+                    background: active
+                      ? "rgba(59, 130, 246, 0.22)"
+                      : done
+                        ? "rgba(27, 138, 90, 0.14)"
+                        : "rgba(255,255,255,0.03)",
+                    border: active
+                      ? "1.5px solid #60a5fa"
+                      : done
+                        ? "1px solid #34d39955"
+                        : "1px solid rgba(162,209,255,0.12)",
+                  }}
+                >
+                  <div style={{ fontSize: 19, fontWeight: 650, color: active ? "#fff" : done ? "#6ee7b7" : "#9db6d2", marginBottom: 4 }}>
+                    {done ? "✓ " : active ? "▸ " : "· "}
+                    {st.tool}
+                  </div>
+                  <div style={{ fontSize: 16, lineHeight: 1.45, color: active ? "#dbeafe" : "#8faac7" }}>
+                    {st.desc}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div style={{ fontSize: 16, color: "#94b4d4", borderTop: "1px solid #2b4e7466", paddingTop: 14 }}>
+          Cal-03 实测：仅喂纯文本静态上下文在图表页被迫拒答（30字）；引入页图+工具后精准定位 5 处组件与教材出处。
+        </div>
+      </div>
+
+      <BottomBar
+        f={f}
+        duration={duration}
+        dark
+        items={[
+          { label: "1. 看第 28 页全图", active: stepIdx <= 1, done: stepIdx > 1 },
+          { label: "2. 局部裁剪第 2 步", active: stepIdx === 2, done: stepIdx > 2 },
+          { label: "3. FTS5 检教材并精读", active: stepIdx === 3, done: stepIdx > 3 },
+          { label: "4. 带引文发布回答", active: stepIdx === 4 },
+        ]}
+      />
+    </Fill>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Act 4: Evidence Grounding & ResultGate (2340..2940)
+// ---------------------------------------------------------------------------
+function EvidenceGate({ f, duration }: any) {
+  const stage = f < 170 ? 0 : f < 360 ? 1 : 2;
+  const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+
+  return (
+    <Fill style={{ background: day, fontFamily: sans, opacity: fadeOut }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        badge="05 · ResultGate 证据核验"
+        title="每一条关键论断都能点回原页验证，拒绝无依据的流畅编造"
+        subtitle="确定性规则边界 + 按需语义审查"
+      />
+      <ViewportStage
+        f={f}
+        duration={duration}
+        box={[72, 128, 1236, 695]}
+        states={[
+          { at: 0, tex: "t-pair73" },
+          { at: 140, tex: "t-book73", blend: 10 },
+          { at: 265, tex: "t-quote", blend: 8 },
+          { at: 410, tex: "t-verified", blend: 10 },
+        ]}
+        cam={[
+          [0, 960, 540, 1],
+          [400, 960, 540, 1],
+          [430, 960, 520, 1.08],
+          [580, 960, 520, 1.08],
+        ]}
+        clicks={[
+          [135, 1685, 255],
+          [260, 1495, 285],
+          [405, 1220, 742],
+        ]}
+        spotlights={[[430, 575, 635, 275, 650, 480, "emerald"]]}
+      />
+
+      <div
+        style={{
+          position: "absolute",
+          left: 1338,
+          top: 128,
+          width: 510,
+          height: 695,
+          borderRadius: 18,
+          background: "#ffffff",
+          border: "1.5px solid #cbd9e8",
+          boxShadow: shadow,
+          padding: "28px 28px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+        }}
+      >
+        <div>
+          <div style={{ fontSize: 18, fontWeight: 650, color: blue, marginBottom: 8 }}>
+            RESULT GATE · 三道防线
+          </div>
+          <div style={{ fontSize: 30, fontWeight: 700, color: ink, marginBottom: 20 }}>
+            AI 说话前先过“核验关”
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <div
+              style={{
+                padding: "16px 18px",
+                borderRadius: 12,
+                background: stage === 0 ? "#eaf2fb" : "#f5f8fc",
+                border: stage === 0 ? "1.5px solid #275b91" : "1px solid #dce6f1",
+              }}
+            >
+              <div style={{ fontSize: 20, fontWeight: 650, color: ink, marginBottom: 4 }}>
+                1. 论断与出处一一对应
+              </div>
+              <div style={{ fontSize: 16, lineHeight: 1.5, color: inkMuted }}>
+                点击右上角引文序号 [1]，直接跳转教材第 73 页定位原句。
+              </div>
+            </div>
+            <div
+              style={{
+                padding: "16px 18px",
+                borderRadius: 12,
+                background: stage === 1 ? "#eaf2fb" : "#f5f8fc",
+                border: stage === 1 ? "1.5px solid #275b91" : "1px solid #dce6f1",
+              }}
+            >
+              <div style={{ fontSize: 20, fontWeight: 650, color: ink, marginBottom: 4 }}>
+                2. 确定性门控（0 误放行）
+              </div>
+              <div style={{ fontSize: 16, lineHeight: 1.5, color: inkMuted }}>
+                校验引用必须落在当轮已授权且未截断页面内；无证据论断自动裁剪或降级为“保留陈述”。
+              </div>
+            </div>
+            <div
+              style={{
+                padding: "16px 18px",
+                borderRadius: 12,
+                background: stage === 2 ? "#e8f5ee" : "#f5f8fc",
+                border: stage === 2 ? "1.5px solid #1b8a5a" : "1px solid #dce6f1",
+              }}
+            >
+              <div style={{ fontSize: 20, fontWeight: 650, color: ink, marginBottom: 4 }}>
+                3. 按需语义审查（semantic-review）
+              </div>
+              <div style={{ fontSize: 16, lineHeight: 1.5, color: inkMuted }}>
+                识别跨语言否定矛盾（例如中文否定对抗英文原文 “is isolated”），耗费仅约 400 tokens。
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          style={{
+            padding: "16px 18px",
+            borderRadius: 12,
+            background: "#f0f5fa",
+            border: "1px solid #c9d8e8",
+            fontSize: 17,
+            lineHeight: 1.5,
+            color: ink,
+          }}
+        >
+          <b>Cal-04 消融对比</b>：无门控误放行率 <b>100%</b> → <b>ResultGate 降至 0%</b>（准确率 <b>89.74%</b>，规则耗时 <b>0.06 ms</b>）。
+        </div>
+      </div>
+
+      <BottomBar
+        f={f}
+        duration={duration}
+        items={[
+          { label: "点击引文 [1] 跳至教材第 73 页", active: stage === 0, done: stage > 0 },
+          { label: "比对原文句子与认知标签", active: stage === 1, done: stage > 1 },
+          { label: "ResultGate：有证据支持 · 按证据发布", active: stage === 2 },
+        ]}
+      />
+    </Fill>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Act 5.1: Formula OCR + Markdown/KaTeX Note (2940..3330)
+// ---------------------------------------------------------------------------
+function FormulaNote({ f, duration }: any) {
+  const inNote = f >= 195;
+  const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+  return (
+    <Fill style={{ background: day, fontFamily: sans, opacity: fadeOut }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        badge="06 · 公式识别与结构化笔记"
+        title="公式直接框选转 LaTeX，把 AI 草稿与自己的理解一起锚回课件"
+        subtitle="支持 OCR · Markdown · KaTeX · 关联原页"
+      />
+      <ViewportStage
+        f={f}
+        duration={duration}
+        box={[166, 114, 1588, 893]}
+        states={[
+          { at: 0, tex: "l-formula0" },
+          { at: 65, tex: "l-formula", blend: 6 },
+          { at: 105, tex: "l-formula-result", blend: 10 },
+          { at: 195, tex: "t-draft", blend: 10 },
+          { at: 265, tex: "l-preview", blend: 10 },
+        ]}
+        cam={[
+          [0, 960, 540, 1],
+          [390, 960, 540, 1],
+        ]}
+        drags={[[18, 62, 682, 204, 398, 92]]}
+        clicks={[
+          [100, 1210, 495],
+          [260, 1850, 460],
+        ]}
+        spotlights={[
+          [125, 188, 665, 535, 595, 290, "emerald"],
+          [290, 382, 1395, 455, 515, 280],
+        ]}
+      />
+      <BottomBar
+        f={f}
+        duration={duration}
+        items={[
+          { label: "框选页图公式 → LaTeX 渲染", active: !inNote, done: inNote },
+          { label: "一键采纳 AI 讨论为 Markdown 笔记草稿", active: inNote && f < 265, done: f >= 265 },
+          { label: "补写 KaTeX 公式并绑定第 27–28 页", active: f >= 265 },
+        ]}
+      />
+    </Fill>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Act 5.2: Review Center & Cross-Course Calendar (3330..3600)
+// ---------------------------------------------------------------------------
+function ReviewPlan({ f, duration }: any) {
+  const step = f < 130 ? 0 : 1;
+  const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+  return (
+    <Fill style={{ background: day, fontFamily: sans, opacity: fadeOut }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        badge="07 · 复习中心与跨课统筹"
+        title="为重点笔记排定复习日期，所有课程的待复习与自测入口汇集同一日历"
+        subtitle="系统分析与设计 · 数据结构 · 计算机网络"
+      />
+      <ViewportStage
+        f={f}
+        duration={duration}
+        box={[166, 114, 1588, 893]}
+        states={[
+          { at: 0, tex: "l-plan" },
+          { at: 120, tex: "l-calendar", blend: 12 },
+        ]}
+        cam={[
+          [0, 960, 540, 1],
+          [110, 960, 540, 1.08],
+          [120, 960, 540, 1],
+          [270, 960, 540, 1],
+        ]}
+        clicks={[[115, 1100, 618]]}
+        spotlights={[[150, 255, 1280, 130, 365, 570]]}
+      />
+      <BottomBar
+        f={f}
+        duration={duration}
+        items={[
+          { label: "设定下次复习时间", active: step === 0, done: step > 0 },
+          { label: "复习中心日历实时同步待办与已复习记录", active: step === 1 },
+        ]}
+      />
+    </Fill>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Act 6.1: Independent 4-Option MCQ & Local Deterministic Grading (3600..4050)
+// ---------------------------------------------------------------------------
+function McqTest({ f, duration }: any) {
+  const step = f < 115 ? 0 : f < 290 ? 1 : 2;
+  const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+  return (
+    <Fill style={{ background: day, fontFamily: sans, opacity: fadeOut }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        badge="08 · 独立单选自测"
+        title="合上笔记自测：AI 按笔记生成四选一题目，由本机用标准钥匙确定性判分"
+        subtitle="交卷前答案不外发 · 本地判分 4–8 ms"
+      />
+      <ViewportStage
+        f={f}
+        duration={duration}
+        box={[166, 114, 1588, 893]}
+        states={[
+          { at: 0, tex: "l-config" },
+          { at: 110, tex: "l-test", blend: 10 },
+          { at: 175, tex: "l-pick1", blend: 6 },
+          { at: 235, tex: "l-pick2", blend: 6 },
+          { at: 295, tex: "l-score", blend: 10 },
+        ]}
+        cam={[
+          [0, 960, 540, 1],
+          [450, 960, 540, 1],
+        ]}
+        clicks={[
+          [106, 1122, 806],
+          [170, 670, 365],
+          [230, 670, 810],
+          [290, 1280, 958],
+        ]}
+        spotlights={[
+          [18, 102, 760, 290, 415, 425],
+          [320, 435, 620, 325, 740, 418, "amber"],
+        ]}
+      />
+      <BottomBar
+        f={f}
+        duration={duration}
+        items={[
+          { label: "自定题量与难度（不漏答案）", active: step === 0, done: step > 0 },
+          { label: "独立作答（第 1 题误选 A）", active: step === 1, done: step > 1 },
+          { label: "本地即时批改 · 1/2 题 · 暴露薄弱点", active: step === 2 },
+        ]}
+      />
+    </Fill>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Act 6.2 (Climax): Wrong Answer -> Direct Jump Back to Slide 28 Step 5 (4050..4410)
+// ---------------------------------------------------------------------------
+function ErrorReturn({ f, duration }: any) {
+  const onSlide = f >= 135;
+  const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+  return (
+    <Fill style={{ background: deep, fontFamily: sans, opacity: fadeOut }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        dark
+        badge="09 · 闭环高潮 · 错题回溯原页"
+        title="点击错题出题来源，一键返回课件第 28 页第 5 步看懂“为什么是安全组件”"
+        subtitle="学习 → 笔记 → 复习 → 自测 → 回到原页"
+      />
+      <ViewportStage
+        f={f}
+        duration={duration}
+        dark
+        box={[166, 114, 1588, 893]}
+        states={[
+          { at: 0, tex: "l-sources" },
+          { at: 65, tex: "l-back", blend: 8 },
+          { at: 135, tex: "l-return", blend: 12 },
+        ]}
+        cam={[
+          [0, 960, 540, 1],
+          [360, 960, 540, 1],
+        ]}
+        clicks={[[128, 729, 369]]}
+        spotlights={[
+          [40, 125, 625, 315, 295, 78, "amber"],
+          [165, 345, 710, 465, 160, 175, "emerald"],
+        ]}
+      />
+      <BottomBar
+        f={f}
+        duration={duration}
+        dark
+        items={[
+          { label: "定位错题出处笔记", active: !onSlide, done: onSlide },
+          { label: "直达第 28 页第 5 步：安全组件签发令牌", active: onSlide },
+          { label: "完整学习闭环达成", done: onSlide },
+        ]}
+      />
+    </Fill>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Act 7.1: Phase 8 Architecture & Calibration Proof (4410..4710)
+// ---------------------------------------------------------------------------
+function ArchitectureProof({ f, duration }: any) {
+  const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+  const cards = [
+    {
+      tag: "CAL-01 · 混合词法检索",
+      metric: "0.8792 Recall@5",
+      detail: "p95 仅 0.77 ms · 同语言 93.75% Hit@5，免打包百 MB 向量库；跨语言由 Agent 第 2 轮改写直查",
+      color: sky,
+    },
+    {
+      tag: "CAL-02 · 单轮边界防线",
+      metric: "0% 越权泄漏",
+      detail: "8/8 越权读取全部拦截，单轮任务完毕重放返回 HTTP 409，页范围支持至 10,000 页",
+      color: "#6ee7b7",
+    },
+    {
+      tag: "CAL-03/04 · Agent + ResultGate",
+      metric: "误放行 100% → 0%",
+      detail: "多页工具与推理链真实模型跑通，按需语义审查以 ~400 tokens 修补中文否定盲区",
+      color: "#93c5fd",
+    },
+    {
+      tag: "CAL-05/06 · 自测与迁移可靠性",
+      metric: "1,800 页导出 40 ms",
+      detail: "本地单选判分 4–8 ms · 21 步数据库幂等迁移 · ZIP 迁移严格剥离 API 密钥",
+      color: "#fcd34d",
+    },
+  ];
+
+  const previews = [
+    { name: "h-model", label: "自配模型 · DeepSeek V4.1 Flash" },
+    { name: "h-backup", label: "无密钥 ZIP 备份迁移" },
+    { name: "h-dark", label: "日夜自适应原生深色模式" },
+  ];
+
+  return (
+    <Fill style={{ background: deep, fontFamily: sans, opacity: fadeOut }}>
+      <StageHeader
+        f={f}
+        duration={duration}
+        dark
+        badge="10 · 设计校准与本地优先实证"
+        title="每一项工程取舍，都经受六大类量化实验与隔离实测检验"
+        subtitle="Phase 8 校准数据集 · 离线 + 真实模型实测"
+      />
+
+      <div
+        style={{
+          position: "absolute",
+          left: 88,
+          right: 88,
+          top: 138,
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 24,
+        }}
+      >
+        {cards.map((c, idx) => {
+          const p = out(f, 10 + idx * 14, 42 + idx * 14);
+          return (
+            <div
+              key={c.tag}
+              style={{
+                padding: "26px 30px",
+                borderRadius: 18,
+                background: "rgba(13, 30, 50, 0.92)",
+                border: "1.5px solid #3c6fa355",
+                boxShadow: shadowDark,
+                opacity: p,
+                transform: `translateY(${(1 - p) * 24}px)`,
+              }}
+            >
+              <div style={{ fontSize: 18, fontWeight: 650, color: c.color, marginBottom: 8 }}>
+                {c.tag}
+              </div>
+              <div style={{ fontSize: 42, fontWeight: 700, color: "#ffffff", letterSpacing: "-0.03em", marginBottom: 10 }}>
+                {c.metric}
+              </div>
+              <div style={{ fontSize: 20, lineHeight: 1.5, color: "#b6cee6" }}>{c.detail}</div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div
+        style={{
+          position: "absolute",
+          left: 88,
+          right: 88,
+          bottom: 42,
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr 1fr",
+          gap: 24,
+        }}
+      >
+        {previews.map((pr, idx) => {
+          const p = out(f, 70 + idx * 16, 108 + idx * 16);
+          return (
+            <div
+              key={pr.name}
+              style={{
+                height: 290,
+                borderRadius: 16,
+                overflow: "hidden",
+                position: "relative",
+                border: "1px solid #4880b855",
+                boxShadow: shadowDark,
+                opacity: p,
+                transform: `translateY(${(1 - p) * 22}px)`,
+              }}
+            >
+              <Pic name={pr.name} style={{ width: 570, left: -8, top: 0 }} />
+              <div
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  padding: "12px 18px",
+                  background: "linear-gradient(180deg, transparent, rgba(6,15,26,0.94) 45%)",
+                  color: "#eef6ff",
+                  fontSize: 19,
+                  fontWeight: 650,
+                }}
+              >
+                {pr.label}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </Fill>
   );
 }
-function Logo({ f, text, size, color, accent, y }: any) {
-  const t = clamp(f / 131),
-    io = (p: number) =>
-      p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
-    step = (a: number, b: number) => io(seg(t, a, b)),
-    s = 5.4 - 4.4 * step(0.02, 0.28),
-    scale = s * (1 + 0.06 * Math.sin(Math.PI * seg(t, 0.26, 0.37))),
-    shift = -458 * step(0.34, 0.47),
-    heal = ease(t, 0.1, 0.28),
-    mark = ease(t, 0.24, 0.32),
-    wave = 1 - (1 - seg(t, 0.28, 0.46)) ** 3,
-    spin = -150 * (1 - (1 - seg(t, 0, 0.3)) ** 3),
-    word = "CourseLens";
+
+// ---------------------------------------------------------------------------
+// Act 7.2: Brand Finale (4710..4950)
+// ---------------------------------------------------------------------------
+function Brand({ f, duration }: any) {
+  const t = clamp(f / Math.max(1, duration * 0.68));
+  const io = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const step = (a: number, b: number) => io(seg(t, a, b));
+  const s = 4.6 - 3.6 * step(0.02, 0.28);
+  const scale = s * (1 + 0.06 * Math.sin(Math.PI * seg(t, 0.26, 0.37)));
+  const shift = -458 * step(0.34, 0.47);
+  const heal = ease(t, 0.1, 0.28);
+  const mark = ease(t, 0.24, 0.32);
+  const wave = 1 - (1 - seg(t, 0.28, 0.46)) ** 3;
+  const spin = -150 * (1 - (1 - seg(t, 0, 0.3)) ** 3);
+  const word = "CourseLens";
+
   return (
-    <Fill style={{ background: deep }}>
+    <Fill style={{ background: deep, fontFamily: sans }}>
       <div
         style={{
           position: "absolute",
           left: 960 + shift - 100,
-          top: 387,
+          top: 375,
           width: 200,
           height: 200,
           transform: "scale(" + scale + ")",
@@ -899,17 +1237,14 @@ function Logo({ f, text, size, color, accent, y }: any) {
             strokeDasharray={186 + 40.2 * heal + " " + 40.2 * (1 - heal)}
           />
         </svg>
-        <Mark
-          style={{ position: "absolute", left: 0, top: 0, opacity: mark }}
-          size={200}
-          color={sky}
-        />
+        <Mark style={{ position: "absolute", left: 0, top: 0, opacity: mark }} size={200} color={sky} />
       </div>
+
       {wave > 0 && wave < 1 && (
         <div
           style={{
             position: "absolute",
-            top: 487,
+            top: 475,
             left: 960,
             width: 183 + wave * 570,
             height: 183 + wave * 570,
@@ -920,23 +1255,24 @@ function Logo({ f, text, size, color, accent, y }: any) {
           }}
         />
       )}
+
       <div
         style={{
           position: "absolute",
           left: 599,
-          top: 390,
+          top: 378,
           height: 194,
           display: "flex",
           alignItems: "center",
-          fontSize: 169,
-          color,
+          fontSize: 168,
+          color: "#ffffff",
           fontWeight: 650,
-          letterSpacing: "-.065em",
+          letterSpacing: "-0.06em",
         }}
       >
         {Array.from(word).map((l, i) => {
-          let a = 0.46 + (i * 0.24) / word.length,
-            p = 1 - (1 - seg(t, a, a + 0.1)) ** 3;
+          const a = 0.46 + (i * 0.24) / word.length;
+          const p = 1 - (1 - seg(t, a, a + 0.1)) ** 3;
           return (
             <span
               key={i}
@@ -952,83 +1288,65 @@ function Logo({ f, text, size, color, accent, y }: any) {
           );
         })}
       </div>
+
       <div
         style={{
           position: "absolute",
           width: 1920,
-          top: y + (1 - out(t, 0.72, 0.86)) * 17,
+          top: 626 + (1 - out(t, 0.7, 0.86)) * 18,
           textAlign: "center",
-          fontSize: size,
+          fontSize: 64,
           letterSpacing: 3,
-          fontWeight: 500,
-          opacity: out(t, 0.72, 0.84),
-          color: accent,
+          fontWeight: 550,
+          opacity: out(t, 0.7, 0.84),
+          color: "#cde6ff",
         }}
       >
-        {text}
+        从读懂这一页，到掌握整门课。
+      </div>
+
+      <div
+        style={{
+          position: "absolute",
+          width: 1920,
+          top: 742,
+          textAlign: "center",
+          fontSize: 24,
+          letterSpacing: 2,
+          fontWeight: 500,
+          opacity: out(t, 0.82, 0.96) * 0.78,
+          color: "#90b4d8",
+        }}
+      >
+        本地优先 AI 学习工作台 · 同济大学《系统分析与设计》
       </div>
     </Fill>
   );
 }
-const custom: any = {
-  open: Intro,
-  switch: Change,
-  memory: Memory,
-  review: Review,
-  think: Think,
-  think2: Think,
-  loop: Loop,
-  gather: Gather,
-  brand: Logo,
+
+const REGISTRY: Record<string, React.ComponentType<any>> = {
+  friction: Friction,
+  home_enter: HomeEnter,
+  page_thread: PageThread,
+  multi_plane: MultiPlane,
+  joint_scope: JointScope,
+  agent_loop: AgentLoop,
+  evidence_gate: EvidenceGate,
+  formula_note: FormulaNote,
+  review_plan: ReviewPlan,
+  mcq_test: McqTest,
+  error_return: ErrorReturn,
+  architecture_proof: ArchitectureProof,
+  brand: Brand,
 };
+
 export function Shot(props: any) {
-  const f = useCurrentFrame(),
-    id = props.id,
-    C = custom[id],
-    s = films[id];
+  const f = useCurrentFrame();
+  const C = REGISTRY[props.id] || Brand;
   return (
-    <Fill
-      style={{
-        fontFamily: sans,
-        fontWeight: 620,
-        overflow: "hidden",
-        background: s?.dark ? night : day,
-      }}
-    >
+    <Fill style={{ fontFamily: sans, overflow: "hidden", background: "#060f1a" }}>
       <Fonts />
-      {C ? (
-        <C {...hero[id]} {...props} f={f} />
-      ) : (
-        <>
-          <Frame f={f} s={s} />
-          {id === "agent" && (
-            <div
-              style={{
-                position: "absolute",
-                left: 98,
-                top: 207,
-                width: 535,
-                height: 661,
-                overflow: "hidden",
-                opacity: ease(f, 58, 73) * (1 - ease(f, 139, 156)),
-                transform:
-                  "perspective(1800px) rotateY(" +
-                  (1 - ease(f, 58, 88)) * 22 +
-                  "deg) translateX(" +
-                  -68 * (1 - ease(f, 58, 87)) +
-                  "px)",
-                borderRadius: 17,
-                boxShadow: shadowDark,
-              }}
-            >
-              <Pic
-                name="t-p28-paper"
-                style={{ width: 2172, left: -703, top: -367 }}
-              />
-            </div>
-          )}
-        </>
-      )}
+      <C {...props} f={f} />
     </Fill>
   );
 }

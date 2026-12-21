@@ -2,8 +2,9 @@
 import json, hashlib, re, sys, subprocess, shutil, os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-import imageio_ffmpeg
-ff=imageio_ffmpeg.get_ffmpeg_exe()
+ff=shutil.which('ffmpeg')
+if not ff:
+ import imageio_ffmpeg;ff=imageio_ffmpeg.get_ffmpeg_exe()
 probe=shutil.which('ffprobe') or str(next(Path('node_modules/@remotion').glob('compositor-*/ffprobe*')))
 q=Path('out/qa');q.mkdir(parents=True,exist_ok=True)
 name=sys.argv[1] if len(sys.argv)>1 else 'CourseLens'
@@ -14,15 +15,16 @@ print(name,[(s['codec_name'],s.get('duration'),s.get('nb_frames')) for s in info
 info['picture']=run([ff,'-v','error','-i',mp,'-map','0:v:0','-c','copy','-f','hash','-hash','sha256','-']).strip()
 with mp.open('rb') as f:
  info['sha256']=hashlib.file_digest(f,'sha256').hexdigest();f.seek(0);info['faststart']=b'moov' in f.read(1024)
-assert int(info['streams'][0]['nb_frames'])==7410
+scenes=json.load(open('src/timeline.json',encoding='utf8'))
+expected_frames=scenes[-1]['from']+scenes[-1]['duration']
+assert int(info['streams'][0]['nb_frames'])==expected_frames, (info['streams'][0]['nb_frames'], expected_frames)
 (q/('metadata'+suffix+'.json')).write_text(json.dumps(info,indent=2))
 subprocess.run([sys.executable,'scripts/calibrate.py',mp,q/('sync'+suffix+'.json')],check=True)
 met=subprocess.run([ff,'-hide_banner','-nostats','-i',mp,'-vn','-af','ebur128=peak=true','-f','null','-'],stderr=subprocess.PIPE,check=True).stderr.decode(errors='replace').split('Summary:')[-1].strip()
 print(met,flush=True);(q/('loudness'+suffix+'.txt')).write_text(met)
 if suffix:sys.exit(0)
-scenes=json.load(open('src/timeline.json',encoding='utf8'))
-key={'switch':[44,139,246],'review':[60,164,284],'extract':[70,121,248],'save':[62,130,250],'grade':[27,121,209],'brand':[22,86,166],'joint':[52,136,232],'quiz':[66,144,266],'calendar':[77,168,273],'memory':[29,80,149],'return':[33,91,182],'think2':[33,99,182],'gather':[33,84,155]}
-frames=[s['from']+at for s in scenes for at in key.get(s['id'],[32,round(s['duration']*.43),s['duration']-25])]
+key={}
+frames=[s['from']+at for s in scenes for at in key.get(s['id'],[36,round(s['duration']*.5),max(40,s['duration']-28)])]
 fdir=q/'final';fdir.mkdir(exist_ok=True)
 exp='+'.join('eq(n,'+str(k)+')' for k in frames)
 run([ff,'-nostdin','-v','error','-y','-threads','4','-i',mp,'-an','-vf',"select='"+exp+"'",'-fps_mode','passthrough','-q:v','2',fdir/'seq%03d.jpg'])

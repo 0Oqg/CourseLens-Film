@@ -10,30 +10,39 @@ import {
   Easing,
 } from "remotion";
 import { PageCam } from "./PageCam";
+
 export const night =
-  "radial-gradient(ellipse 78% 120% at 87% 91%,#315f87 0%,#142f4c 42%,#0b1c30 75%,#081320 100%)";
+  "radial-gradient(ellipse 78% 120% at 87% 91%,#274d70 0%,#10263e 42%,#091829 75%,#060f1a 100%)";
 export const day =
   "radial-gradient(ellipse 88% 128% at 16% 9%,#ffffff 2%,#f6f7f9 57%,#e0ebf6 100%)";
 export const deep =
-  "radial-gradient(ellipse 72% 102% at 50% 125%,#315e8e,#112d48 45%,#081321 82%)";
-export const ink = "#172839",
+  "radial-gradient(ellipse 72% 102% at 50% 125%,#28517d,#0e243b 45%,#060f1a 82%)";
+export const ink = "#162637",
+  inkMuted = "#49627a",
   blue = "#275b91",
-  sky = "#a2d1ff";
-export const sans = 'LensLatin,LensSans,"Microsoft YaHei",sans-serif',
-  serif = 'LensSerif,"Noto Serif SC",serif';
+  sky = "#9bd0ff",
+  emerald = "#1b8a5a",
+  amber = "#c97a16",
+  coral = "#c94444";
+
+export const sans =
+  'LensLatin,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",LensSans,sans-serif';
+export const serif =
+  'LensLatin,"Songti SC","STSong","Noto Serif SC",LensSerif,serif';
+
 export const clamp = (v: number) => Math.max(0, Math.min(1, v));
-export const seg = (f: number, a: number, b: number) =>
-  clamp((f - a) / (b - a));
+export const seg = (f: number, a: number, b: number) => clamp((f - a) / (b - a));
 export const smooth = (p: number) => p * p * (3 - 2 * p);
 export const ease = (f: number, a: number, b: number) => smooth(seg(f, a, b));
-export const out = (f: number, a: number, b: number) =>
-  1 - (1 - seg(f, a, b)) ** 5;
+export const out = (f: number, a: number, b: number) => 1 - (1 - seg(f, a, b)) ** 5;
 export const mix = (x: number, y: number, p: number) => x + (y - x) * p;
 export const tex = (name: string) => "textures/" + name + ".png";
+
 export const shadow =
-  "0 34px 85px -22px #09234240, 0 6px 12px -4px #15365b14, 0 0 0 1px #284e6d12";
+  "0 30px 76px -22px #09234236, 0 6px 14px -4px #15365b14, 0 0 0 1px #284e6d18";
 export const shadowDark =
-  "0 56px 95px -24px #030b19a8, 0 8px 19px #06182955,0 0 0 1px #e5f1ff33";
+  "0 44px 88px -24px #020814b8, 0 8px 20px #06182966, 0 0 0 1px #d9ecff2e";
+
 export const Pic = ({ name, style, ...rest }: any) => (
   <Img
     src={staticFile(tex(name))}
@@ -41,6 +50,7 @@ export const Pic = ({ name, style, ...rest }: any) => (
     {...rest}
   />
 );
+
 let ready: Promise<any> | undefined;
 export function Fonts() {
   useState(() => {
@@ -52,10 +62,10 @@ export function Fonts() {
         ["LensSerif", "Serif", "U+0000-FFFF"],
         ["LensLatin", "inter", "U+0000-00FF"],
       ].map(async ([n, file, unicodeRange]) => {
-        let face = new FontFace(
+        const face = new FontFace(
           n,
           "url(" + staticFile("fonts/" + file + ".woff2") + ")",
-          { unicodeRange, weight: file === "inter" ? "100 900" : "100 900" },
+          { unicodeRange, weight: "100 900" },
         );
         await face.load();
         document.fonts.add(face);
@@ -66,6 +76,7 @@ export function Fonts() {
   });
   return null;
 }
+
 export const Mark = ({ size = 95, color = sky, style }: any) => (
   <svg
     width={size}
@@ -81,17 +92,18 @@ export const Mark = ({ size = 95, color = sky, style }: any) => (
     <path d="M3 9l9-5 9 5-9 5-9-5zm2 4 7 4 7-4M5 17l7 4 7-4" />
   </svg>
 );
-export const Pointer = ({ f, x, y, drag }: any) => {
-  let p = ease(f, -26, -1),
-    k = seg(f, 0, 19);
-  if (f < -30 || f > 29) return null;
+
+export const Pointer = ({ f, x, y }: any) => {
+  const p = ease(f, -22, -1);
+  const k = seg(f, 0, 18);
+  if (f < -26 || f > 26) return null;
   return (
     <div
       style={{
         position: "absolute",
-        left: x + (1 - p) * 47,
-        top: y + (1 - p) * 32 - 12 * Math.sin(p * Math.PI),
-        opacity: ease(f, -30, -19) * (1 - ease(f, 12, 28)),
+        left: x + (1 - p) * 42,
+        top: y + (1 - p) * 28 - 10 * Math.sin(p * Math.PI),
+        opacity: ease(f, -26, -15) * (1 - ease(f, 12, 26)),
         pointerEvents: "none",
       }}
     >
@@ -104,9 +116,9 @@ export const Pointer = ({ f, x, y, drag }: any) => {
             width: 34,
             height: 34,
             borderRadius: "100%",
-            border: "1.6px solid #267edf",
-            background: "#4497ef2b",
-            transform: "scale(" + (0.38 + 1.37 * k) + ")",
+            border: "1.8px solid #267edf",
+            background: "#4497ef33",
+            transform: "scale(" + (0.4 + 1.45 * k) + ")",
             opacity: 1 - k,
           }}
         />
@@ -119,10 +131,9 @@ export const Pointer = ({ f, x, y, drag }: any) => {
           position: "absolute",
           left: -2,
           top: -2,
-          filter: "drop-shadow(0 1.3px 1.6px #08234269)",
+          filter: "drop-shadow(0 1.5px 2px #0823426e)",
           transformOrigin: "2px 2px",
-          transform:
-            "scale(" + (1 - 0.16 * Math.sin(seg(f, -4, 6) * Math.PI)) + ")",
+          transform: "scale(" + (1 - 0.16 * Math.sin(seg(f, -4, 6) * Math.PI)) + ")",
         }}
       >
         <path
@@ -136,52 +147,210 @@ export const Pointer = ({ f, x, y, drag }: any) => {
     </div>
   );
 };
-// Camera keys are CSS coordinates in the original 1920 x 1080 capture. The PageCam
-// scene is clipped by a variable physical aperture while its optical centre is fixed.
-export const panel = (x: number, y: number, w: number, h: number) => [
-  x,
-  y,
-  w,
-  h,
-];
-export const Frame = ({ s, f }: any) => {
-  const [x, y, w, h] = s.box;
-  const intro = out(f, 0, 39);
-  const steps = s.states;
-  let j = steps.findLastIndex((v: any) => v[0] <= f);
+
+export const StageHeader: React.FC<{
+  f: number;
+  duration: number;
+  badge: string;
+  title: string;
+  subtitle?: string;
+  dark?: boolean;
+}> = ({ f, duration, badge, title, subtitle, dark = false }) => {
+  const enter = out(f, 2, 28);
+  const exit = 1 - ease(f, duration - 16, duration - 2);
+  const op = enter * exit;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 72,
+        right: 72,
+        top: 32,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 24,
+        opacity: op,
+        transform: `translateY(${(1 - enter) * 18}px)`,
+        fontFamily: sans,
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 16, minWidth: 0 }}>
+        <div
+          style={{
+            padding: "6px 14px",
+            borderRadius: 999,
+            fontSize: 18,
+            fontWeight: 600,
+            letterSpacing: "0.02em",
+            whiteSpace: "nowrap",
+            background: dark ? "#1a3c61" : "#e3eef9",
+            color: dark ? "#bfe0ff" : blue,
+            border: dark ? "1px solid #4880b855" : "1px solid #275b912b",
+          }}
+        >
+          {badge}
+        </div>
+        <div
+          style={{
+            fontSize: 34,
+            fontWeight: 650,
+            letterSpacing: "-0.025em",
+            color: dark ? "#f5f9ff" : ink,
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}
+        >
+          {title}
+        </div>
+      </div>
+      {subtitle && (
+        <div
+          style={{
+            fontSize: 20,
+            fontWeight: 500,
+            color: dark ? "#93b7dc" : inkMuted,
+            whiteSpace: "nowrap",
+          }}
+        >
+          {subtitle}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const BottomBar: React.FC<{
+  f: number;
+  duration: number;
+  dark?: boolean;
+  items: { label: string; active?: boolean; done?: boolean }[];
+}> = ({ f, duration, dark = false, items }) => {
+  const op = out(f, 8, 30) * (1 - ease(f, duration - 16, duration - 2));
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 72,
+        right: 72,
+        bottom: 24,
+        height: 44,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 14,
+        opacity: op,
+        fontFamily: sans,
+      }}
+    >
+      {items.map((item, idx) => (
+        <React.Fragment key={item.label}>
+          <div
+            style={{
+              padding: "6px 16px",
+              borderRadius: 999,
+              fontSize: 18,
+              fontWeight: item.active ? 650 : 500,
+              background: item.active
+                ? dark
+                  ? "#2b6cb0"
+                  : blue
+                : item.done
+                  ? dark
+                    ? "#143554"
+                    : "#e8f2ec"
+                  : dark
+                    ? "#102136"
+                    : "#edf2f7",
+              color: item.active
+                ? "#ffffff"
+                : item.done
+                  ? dark
+                    ? "#9be7c4"
+                    : emerald
+                  : dark
+                    ? "#8aa8c8"
+                    : inkMuted,
+              border: item.active
+                ? "1px solid #8ec5ff88"
+                : dark
+                  ? "1px solid #2a496966"
+                  : "1px solid #cdd8e4",
+            }}
+          >
+            {item.label}
+          </div>
+          {idx < items.length - 1 && (
+            <span style={{ color: dark ? "#4a6c90" : "#9db1c7", fontSize: 18 }}>
+              →
+            </span>
+          )}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};
+
+export interface StageState {
+  at: number;
+  tex: string;
+  blend?: number;
+}
+
+export const ViewportStage: React.FC<{
+  f: number;
+  duration: number;
+  box: [number, number, number, number];
+  states: StageState[];
+  cam?: [number, number, number, number][];
+  clicks?: [number, number, number][];
+  spotlights?: [number, number, number, number, number, number, string?][];
+  drags?: [number, number, number, number, number, number][];
+  types?: [number, number, number, number, number, number][];
+  dark?: boolean;
+}> = ({
+  f,
+  box: [x, y, w, h],
+  states,
+  cam = [[0, 960, 540, 1]],
+  clicks = [],
+  spotlights = [],
+  drags = [],
+  types = [],
+  dark = false,
+}) => {
+  const intro = out(f, 0, 24);
+  let j = states.findLastIndex((v) => v.at <= f);
   j = Math.max(j, 0);
-  const [at, name, blend = 7] = steps[j];
-  const dissolve = j > 0 ? ease(f, at, at + blend) : 1;
-  const keys = s.cam.map(([frame, cx, cy, zoom, rotY, rotX]: number[]) => ({
+  const cur = states[j];
+  const blend = cur.blend ?? 8;
+  const dissolve = j > 0 ? ease(f, cur.at, cur.at + blend) : 1;
+  const scaleToBox = w / 1920;
+
+  // Map box-relative camera using 1920x1080 natural coordinate space scaled uniformly into box
+  const keys = cam.map(([frame, cx, cy, z]) => ({
     frame,
     cx,
     cy,
-    zoom,
-    ...(rotY != null ? { rotY, rotX: rotX || 0, persp: 2300 } : {}),
+    zoom: z * scaleToBox,
   }));
-  const onGlass = s.edge === 0;
-  const pos: any = {
-    position: "absolute",
-    left: x,
-    top: y,
-    width: w,
-    height: h,
-    borderRadius: onGlass ? 0 : s.edge || 22,
-    overflow: "hidden",
-    boxShadow: onGlass ? "none" : s.dark ? shadowDark : shadow,
-    background: s.bg || "#f6f7f9",
-    transformOrigin: "50% 50%",
-    transform:
-      "perspective(3800px) translateY(" +
-      (1 - intro) * (s.dy ?? 38) +
-      "px) rotateY(" +
-      (s.tilt || 0) * (1 - intro) +
-      "deg) scale(" +
-      (1 - (s.shrink ?? 0.018) * (1 - intro)) +
-      ")",
-  };
+
   return (
-    <div style={pos}>
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: y,
+        width: w,
+        height: h,
+        borderRadius: 18,
+        overflow: "hidden",
+        boxShadow: dark ? shadowDark : shadow,
+        background: "#ffffff",
+        transform: `translateY(${(1 - intro) * 20}px) scale(${0.985 + 0.015 * intro})`,
+      }}
+    >
       <div
         style={{
           position: "absolute",
@@ -191,10 +360,10 @@ export const Frame = ({ s, f }: any) => {
           left: (w - 1920) / 2,
         }}
       >
-        {dissolve < 1 && (
+        {dissolve < 1 && j > 0 && (
           <PageCam
-            frame={at - 1}
-            src={tex(steps[j - 1][1])}
+            frame={cur.at - 1}
+            src={tex(states[j - 1].tex)}
             pageH={1080}
             keys={keys}
             ease={Easing.bezier(0.42, 0, 0.24, 1)}
@@ -203,150 +372,75 @@ export const Frame = ({ s, f }: any) => {
         <div style={{ position: "absolute", inset: 0, opacity: dissolve }}>
           <PageCam
             frame={f}
-            src={tex(name)}
+            src={tex(cur.tex)}
             pageH={1080}
             keys={keys}
             ease={Easing.bezier(0.42, 0, 0.24, 1)}
           >
-            {(s.click || []).map(([t, a, b]: number[], i: number) => (
-              <Pointer key={i} f={f - t} x={a} y={b} />
+            {clicks.map(([t, a, b], idx) => (
+              <Pointer key={idx} f={f - t} x={a} y={b} />
             ))}
-            {(s.type || []).map(
-              ([start, end, a, b, len, chars]: number[], i: number) => {
-                if (f < start || f >= end + 8) return null;
-                let p = Math.floor(seg(f, start, end) * chars) / chars;
-                return (
-                  <div
-                    key={i}
-                    style={{
-                      position: "absolute",
-                      left: a + len * p,
-                      top: b,
-                      width: len * (1 - p) + 2,
-                      height: 20,
-                      background: "white",
-                      borderLeft: "1.15px solid #305f91",
-                    }}
-                  />
-                );
-              },
-            )}
-            {(s.drag || []).map(
-              ([a, b, xx, yy, ww, hh]: number[], i: number) => {
-                let k = ease(f, a, b);
-                if (f < a || f >= b + 2) return null;
-                return (
-                  <div
-                    key={i}
-                    style={{
-                      position: "absolute",
-                      left: xx,
-                      top: yy,
-                      width: ww * k,
-                      height: hh * k,
-                      border: "1.7px solid #2768a8",
-                      background: "#4488da2c",
-                      boxShadow: "0 0 0 1px #fff9",
-                    }}
-                  >
-                    <div
-                      style={{
-                        position: "absolute",
-                        right: -3,
-                        bottom: -3,
-                        width: 6,
-                        height: 6,
-                        borderRadius: 4,
-                        background: "white",
-                        border: "1px solid #275b91",
-                      }}
-                    />
-                  </div>
-                );
-              },
-            )}
-            {(s.focus || []).map(
-              ([a, b, xx, yy, ww, hh]: number[], i: number) => {
-                if (f < a || f > b) return null;
-                let p = ease(f, a, a + 11) * (1 - ease(f, b - 10, b));
-                return (
-                  <div
-                    key={i}
-                    style={{
-                      position: "absolute",
-                      left: xx,
-                      top: yy,
-                      width: ww,
-                      height: hh,
-                      opacity: p,
-                      borderRadius: 6,
-                      outline: "1.8px solid #417ec1",
-                      boxShadow: "0 0 0 2000px #10243932",
-                    }}
-                  />
-                );
-              },
-            )}
+            {types.map(([start, end, a, b, len, chars], idx) => {
+              if (f < start || f >= end + 8) return null;
+              const p = Math.floor(seg(f, start, end) * chars) / chars;
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    position: "absolute",
+                    left: a + len * p,
+                    top: b,
+                    width: len * (1 - p) + 2,
+                    height: 20,
+                    background: "white",
+                    borderLeft: "1.5px solid #305f91",
+                  }}
+                />
+              );
+            })}
+            {drags.map(([a, b, xx, yy, ww, hh], idx) => {
+              if (f < a || f >= b + 4) return null;
+              const k = ease(f, a, b);
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    position: "absolute",
+                    left: xx,
+                    top: yy,
+                    width: ww * k,
+                    height: hh * k,
+                    border: "2.2px solid #2768a8",
+                    background: "#4488da2a",
+                    boxShadow: "0 0 0 1px #ffffffaa",
+                  }}
+                />
+              );
+            })}
+            {spotlights.map(([a, b, xx, yy, ww, hh, tone], idx) => {
+              if (f < a || f > b) return null;
+              const p = ease(f, a, a + 10) * (1 - ease(f, b - 10, b));
+              const col = tone === "emerald" ? "#1b8a5a" : tone === "amber" ? "#d97706" : "#3b82f6";
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    position: "absolute",
+                    left: xx,
+                    top: yy,
+                    width: ww,
+                    height: hh,
+                    opacity: p,
+                    borderRadius: 8,
+                    outline: `2.5px solid ${col}`,
+                    boxShadow: `0 0 0 2200px ${dark ? "#0814223d" : "#10243928"}`,
+                  }}
+                />
+              );
+            })}
           </PageCam>
         </div>
       </div>
     </div>
   );
 };
-export function Copy({
-  text = "",
-  x = 0,
-  y = 0,
-  size = 74,
-  color = ink,
-  accent = blue,
-  align = "left",
-  scene = "",
-  width = 1850,
-  duration = 200,
-  delay = 0,
-}: any) {
-  const f = useCurrentFrame();
-  const lines = text.split("\n");
-  return (
-    <div
-      style={{
-        fontFamily: sans,
-        fontWeight: 620,
-        position: "absolute",
-        left: x,
-        top: y,
-        width,
-        fontSize: size,
-        letterSpacing: "-.038em",
-        lineHeight: 1.35,
-        color,
-        textAlign: align,
-        opacity:
-          (1 - ease(f, duration - 19, duration - 3)) *
-          (scene === "agent" ? 1 - ease(f, 47, 58) + ease(f, 156, 167) : 1),
-      }}
-    >
-      <Fonts />
-      {lines.map((t: string, i: number) => {
-        const k = out(f, delay + 5 * i, delay + 5 * i + 33);
-        return (
-          <div
-            key={i}
-            style={{
-              whiteSpace: "pre",
-              transform: "translateY(" + (1 - k) * 32 + "px)",
-              opacity: k,
-            }}
-          >
-            {t.split("*").map((q, j) => (
-              <span key={j} style={{ color: j % 2 ? accent : color }}>
-                {q}
-              </span>
-            ))}
-          </div>
-        );
-      })}
-    </div>
-  );
-}

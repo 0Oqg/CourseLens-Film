@@ -1,219 +1,93 @@
 [
   {
-    "id": "open",
+    "id": "friction",
     "from": 0,
-    "duration": 180,
-    "copy": "每一页，都有自己的上下文。",
-    "act": "单页倾侧升起 · t-p27-paper · 风声"
-  },
-  {
-    "id": "ask",
-    "from": 180,
     "duration": 240,
-    "copy": "读这张图，先看哪里？",
-    "act": "t-empty → ask → p27 · 匹配归位，提问及回答 · 键声"
+    "act": 1,
+    "copy": "课件、教材与零散对话失焦，上下文丢失。"
   },
   {
-    "id": "switch",
-    "from": 420,
-    "duration": 300,
-    "copy": "同一个问题，换一页再问。",
-    "act": "t-p27 → p28 → back · 翻页回看原讨论 · 两次轻扣"
-  },
-  {
-    "id": "memory",
-    "from": 720,
-    "duration": 180,
-    "copy": "讨论，留在它发生的那一页。",
-    "act": "两组 paper + turn · 多平面横移停驻 · 空气"
-  },
-  {
-    "id": "branch",
-    "from": 900,
-    "duration": 210,
-    "copy": "同一页，也能换个思路。",
-    "act": "t-threads → branch · 开启另一条讨论 · 按键"
-  },
-  {
-    "id": "joint",
-    "from": 1110,
-    "duration": 270,
-    "copy": "把两张图，放在一起问。",
-    "act": "t-thumb → select → joint · 选择 27 和 28 · 轻扣"
-  },
-  {
-    "id": "range",
-    "from": 1380,
-    "duration": 240,
-    "copy": "这一轮，哪些资料可以看？",
-    "act": "t-scope → allow → agent-ask · 教材许可 · 切换"
-  },
-  {
-    "id": "agent",
-    "from": 1620,
-    "duration": 300,
-    "copy": "放大细节，再查讲义。",
-    "act": "t-trace-view → trace-search → trace → answer · 画中推近 · 滑行"
-  },
-  {
-    "id": "evidence",
-    "from": 1920,
-    "duration": 270,
-    "copy": "回到原文，核对一句话。",
-    "act": "t-pair73 → quote → verified · 讲义核验 · 点击"
-  },
-  {
-    "id": "context",
-    "from": 2190,
-    "duration": 180,
-    "copy": "下一轮，从哪里接着聊？",
-    "act": "t-context → compact · 话题历史 · 淡出"
-  },
-  {
-    "id": "review",
-    "from": 2370,
+    "id": "home_enter",
+    "from": 240,
     "duration": 330,
-    "copy": "从学习者角度而不仅仅是“学习”角度的设计可以尝试再增强下。",
-    "act": "Review 原图移至左侧，右侧原文聚焦，学习者落笔 · 留白"
+    "act": 1,
+    "copy": "CourseLens：以页面为锚点的本地优先工作台。"
   },
   {
-    "id": "think",
-    "from": 2700,
-    "duration": 180,
-    "copy": "当 AI 讲清了这一页，\n我就学会了吗？",
-    "act": "从评语到第一人称提问 · 宋体 · 尾韵"
+    "id": "page_thread",
+    "from": 570,
+    "duration": 390,
+    "act": 2,
+    "copy": "每页独立 PageThread，课件与教材双栏同屏。"
   },
   {
-    "id": "think2",
-    "from": 2880,
-    "duration": 210,
-    "copy": "怎么留下自己的理解？\n又怎么知道，自己掌握了多少？",
-    "act": "两问相接 · 逐句显影 · 独奏"
+    "id": "multi_plane",
+    "from": 960,
+    "duration": 330,
+    "act": 2,
+    "copy": "讨论跟页走，换页与分支各留上下文。"
   },
   {
-    "id": "loop",
-    "from": 3090,
-    "duration": 180,
-    "copy": "学习　笔记　复习　自测",
-    "act": "贯穿线连接四阶段 · 温暖和弦进入"
+    "id": "joint_scope",
+    "from": 1290,
+    "duration": 480,
+    "act": 3,
+    "copy": "多页联合讨论，本轮权限 FocusScope 显式授权。"
   },
   {
-    "id": "read",
-    "from": 3270,
-    "duration": 210,
-    "copy": "我再读了一遍登录的过程。",
-    "act": "t-pair → 28 页原图 · 教材对照 · 翻页"
+    "id": "agent_loop",
+    "from": 1770,
+    "duration": 570,
+    "act": 3,
+    "copy": "Learning Agent 自主看图、局部放大、检索并精读教材。"
   },
   {
-    "id": "request",
-    "from": 3480,
+    "id": "evidence_gate",
+    "from": 2340,
+    "duration": 600,
+    "act": 4,
+    "copy": "每条论断可点回原文，ResultGate 拒绝无依据臆测。"
+  },
+  {
+    "id": "formula_note",
+    "from": 2940,
+    "duration": 390,
+    "act": 5,
+    "copy": "公式框选识别、Markdown 与 KaTeX 笔记锚定原页。"
+  },
+  {
+    "id": "review_plan",
+    "from": 3330,
     "duration": 270,
-    "copy": "请把这次讨论，整理成笔记。",
-    "act": "t-note-ask → note-confirm → draft · 输入确认 · 打字"
+    "act": 5,
+    "copy": "加入复习中心，同一本日历统筹各门课程。"
   },
   {
-    "id": "edit",
-    "from": 3750,
-    "duration": 240,
-    "copy": "再写下，我自己的理解。",
-    "act": "l-edit → write → preview · Markdown 公式 · 键盘"
+    "id": "mcq_test",
+    "from": 3600,
+    "duration": 450,
+    "act": 6,
+    "copy": "合上笔记独立自测，AI 出题由本机确定性判分。"
   },
   {
-    "id": "extract",
-    "from": 3990,
-    "duration": 270,
-    "copy": "遇到正文和公式，框起来。",
-    "act": "l-text0 → text → formula0 → formula · 原页选区 · 轻擦"
-  },
-  {
-    "id": "save",
-    "from": 4260,
-    "duration": 270,
-    "copy": "一条笔记，连起两页课件。",
-    "act": "l-attach → link → save → saved · 附件关联保存 · 轻扣"
-  },
-  {
-    "id": "plan",
-    "from": 4530,
-    "duration": 240,
-    "copy": "留个时间，再看一次。",
-    "act": "l-join → plan → joined · 加入并排期 · 时钟轻扣"
-  },
-  {
-    "id": "calendar",
-    "from": 4770,
-    "duration": 300,
-    "copy": "每门课，都在同一本日历里。",
-    "act": "l-calendar → read → done → completed · 跨课日程与记录 · 翻纸"
-  },
-  {
-    "id": "quiz",
-    "from": 5070,
-    "duration": 300,
-    "copy": "合上笔记，试试自己。",
-    "act": "l-setup → difficulty → config → confirm · 数量难度及关联 · 三次点击"
-  },
-  {
-    "id": "answer",
-    "from": 5370,
+    "id": "error_return",
+    "from": 4050,
     "duration": 360,
-    "copy": "这一次，自己答。",
-    "act": "l-test → pick1 → second → pick2 · 独立作答，卷面下移 · 作答声"
+    "act": 6,
+    "copy": "从错题解析直达第 28 页第 5 步，完成学习闭环。"
   },
   {
-    "id": "grade",
-    "from": 5730,
-    "duration": 240,
-    "copy": "错在哪里？",
-    "act": "l-pick2 → score → analysis · 交卷后才露出解析 · 落键"
-  },
-  {
-    "id": "return",
-    "from": 5970,
-    "duration": 210,
-    "copy": "签发令牌的，是安全组件。",
-    "act": "l-sources → back → return · 回到图中的调用 · 柔和回声"
-  },
-  {
-    "id": "home",
-    "from": 6180,
-    "duration": 210,
-    "copy": "下次，接着这一页。",
-    "act": "h-home → 最近阅读、课程卡 · 相机滑轨 · 转场"
-  },
-  {
-    "id": "models",
-    "from": 6390,
-    "duration": 240,
-    "copy": "选用哪个模型，是否联网，都由你决定。",
-    "act": "h-model → h-web · 两处独立设置 · 点击"
-  },
-  {
-    "id": "backup",
-    "from": 6630,
-    "duration": 180,
-    "copy": "学习记录，留在本机。",
-    "act": "h-backup → 备份入口 · 局部推近 · 柔风"
-  },
-  {
-    "id": "theme",
-    "from": 6810,
-    "duration": 210,
-    "copy": "从白天，到深夜。",
-    "act": "h-theme → h-dark → t-p27dark · 原生深浅色主题 · 软切换"
-  },
-  {
-    "id": "gather",
-    "from": 7020,
-    "duration": 180,
-    "copy": "",
-    "act": "课件、笔记、日历和成绩从四方归入工作台 · 收束"
+    "id": "architecture_proof",
+    "from": 4410,
+    "duration": 300,
+    "act": 7,
+    "copy": "本地优先、单轮边界、实证指标与无密钥 ZIP 迁移。"
   },
   {
     "id": "brand",
-    "from": 7200,
-    "duration": 210,
-    "copy": "从读懂这一页，到掌握整门课。",
-    "act": "圆环愈合，标志让位，品牌定格 · 低频落点及亮尾"
+    "from": 4710,
+    "duration": 240,
+    "act": 7,
+    "copy": "从读懂这一页，到掌握整门课。"
   }
 ]

@@ -3,17 +3,16 @@
     {
       "index": 0,
       "codec_name": "h264",
-      "codec_long_name": "unknown",
-      "profile": "100",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
       "codec_type": "video",
       "codec_tag_string": "avc1",
       "codec_tag": "0x31637661",
+      "mime_codec_string": "avc1.640028",
       "width": 1920,
       "height": 1080,
       "coded_width": 1920,
       "coded_height": 1080,
-      "closed_captions": 0,
-      "film_grain": 0,
       "has_b_frames": 2,
       "sample_aspect_ratio": "1:1",
       "display_aspect_ratio": "16:9",
@@ -23,7 +22,6 @@
       "color_space": "bt470bg",
       "chroma_location": "center",
       "field_order": "progressive",
-      "refs": 1,
       "is_avc": "true",
       "nal_length_size": "4",
       "id": "0x1",
@@ -32,11 +30,11 @@
       "time_base": "1/90000",
       "start_pts": 0,
       "start_time": "0.000000",
-      "duration_ts": 22230000,
-      "duration": "247.000000",
-      "bit_rate": "2451375",
+      "duration_ts": 14850000,
+      "duration": "165.000000",
+      "bit_rate": "1393573",
       "bits_per_raw_sample": "8",
-      "nb_frames": "7410",
+      "nb_frames": "4950",
       "extradata_size": 51,
       "disposition": {
         "default": 1,
@@ -62,7 +60,7 @@
       "tags": {
         "language": "und",
         "handler_name": "VideoHandler",
-        "vendor_id": "[0][0][0][0]"
+        "encoder": "Lavc61.19.100 libx264"
       },
       "side_data_list": [
         {
@@ -73,11 +71,12 @@
     {
       "index": 1,
       "codec_name": "aac",
-      "codec_long_name": "unknown",
-      "profile": "1",
+      "codec_long_name": "AAC (Advanced Audio Coding)",
+      "profile": "LC",
       "codec_type": "audio",
       "codec_tag_string": "mp4a",
       "codec_tag": "0x6134706d",
+      "mime_codec_string": "mp4a.40.2",
       "sample_fmt": "fltp",
       "sample_rate": "48000",
       "channels": 2,
@@ -90,10 +89,10 @@
       "time_base": "1/48000",
       "start_pts": 0,
       "start_time": "0.000000",
-      "duration_ts": 11858944,
-      "duration": "247.061333",
+      "duration_ts": 7922688,
+      "duration": "165.056000",
       "bit_rate": "317375",
-      "nb_frames": "11581",
+      "nb_frames": "7737",
       "extradata_size": 2,
       "disposition": {
         "default": 1,
@@ -118,21 +117,21 @@
       },
       "tags": {
         "language": "und",
-        "handler_name": "SoundHandler",
-        "vendor_id": "[0][0][0][0]"
+        "handler_name": "SoundHandler"
       }
     }
   ],
   "format": {
-    "filename": "out\\CourseLens.mp4",
+    "filename": "out/CourseLens.mp4",
     "nb_streams": 2,
     "nb_programs": 0,
     "nb_stream_groups": 0,
     "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "format_long_name": "QuickTime / MOV",
     "start_time": "0.000000",
-    "duration": "247.061333",
-    "size": "85752735",
-    "bit_rate": "2776727",
+    "duration": "165.056000",
+    "size": "35472053",
+    "bit_rate": "1719273",
     "probe_score": 100,
     "tags": {
       "major_brand": "isom",
@@ -142,7 +141,7 @@
       "comment": "Made with Remotion 4.0.484"
     }
   },
-  "picture": "SHA256=aef9f18c9b8b78929286d409b8616abe305465f4f0a8eb051d03473048ee3ea6",
-  "sha256": "77514cb1b727f3b7c3b10a0d302452017541e0086e6a9a252f855b248e8e9b36",
+  "picture": "SHA256=5e6a66d84098725216ae985dad8b28466d2973a5688ca241c7e3c74f28991d6d",
+  "sha256": "02d0e79ec4809e14a6bed378a9046c4cd2c6902baf368a095f389058e87457e3",
   "faststart": true
 }

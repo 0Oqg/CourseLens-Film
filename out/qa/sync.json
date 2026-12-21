@@ -1,65 +1,58 @@
 [
   {
-    "shot": "ask",
-    "kind": "keys",
-    "frame": 220,
-    "offset": -0.32,
-    "correlation": 0.3191
-  },
-  {
-    "shot": "ask",
+    "shot": "home_enter",
     "kind": "click",
-    "frame": 283,
-    "offset": -0.38,
-    "correlation": 0.1794
-  },
-  {
-    "shot": "switch",
-    "kind": "click",
-    "frame": 474,
+    "frame": 390,
     "offset": -0.37,
-    "correlation": 0.1112
+    "correlation": 0.2101
   },
   {
-    "shot": "switch",
-    "kind": "click2",
-    "frame": 598,
-    "offset": -0.38,
-    "correlation": 0.1493
-  },
-  {
-    "shot": "review",
-    "kind": "pencil",
-    "frame": 2524,
-    "offset": -0.2606,
-    "correlation": 0.9974
-  },
-  {
-    "shot": "edit",
+    "shot": "page_thread",
     "kind": "keys",
-    "frame": 3804,
+    "frame": 585,
     "offset": -0.31,
-    "correlation": 0.1946
+    "correlation": 0.1984
   },
   {
-    "shot": "loop",
-    "kind": "air",
-    "frame": 3132,
-    "offset": 0.32,
-    "correlation": 0.1316
+    "shot": "joint_scope",
+    "kind": "click2",
+    "frame": 1610,
+    "offset": -0.3606,
+    "correlation": 0.1842
+  },
+  {
+    "shot": "agent_loop",
+    "kind": "click",
+    "frame": 1845,
+    "offset": -0.37,
+    "correlation": 0.1343
+  },
+  {
+    "shot": "evidence_gate",
+    "kind": "click2",
+    "frame": 2475,
+    "offset": -0.37,
+    "correlation": 0.1653
+  },
+  {
+    "shot": "mcq_test",
+    "kind": "hit",
+    "frame": 3890,
+    "offset": -0.48,
+    "correlation": 0.2388
+  },
+  {
+    "shot": "error_return",
+    "kind": "click2",
+    "frame": 4178,
+    "offset": -0.36,
+    "correlation": 0.1463
   },
   {
     "shot": "brand",
     "kind": "hit",
-    "frame": 7237,
-    "offset": -0.47,
-    "correlation": 0.3446
-  },
-  {
-    "shot": "brand",
-    "kind": "glass",
-    "frame": 7297,
-    "offset": 0.43,
-    "correlation": 0.1302
+    "frame": 4752,
+    "offset": -0.46,
+    "correlation": 0.336
   }
 ]

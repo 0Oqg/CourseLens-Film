@@ -32,7 +32,7 @@
       "start_time": "0.000000",
       "duration_ts": 14850000,
       "duration": "165.000000",
-      "bit_rate": "1393573",
+      "bit_rate": "1295144",
       "bits_per_raw_sample": "8",
       "nb_frames": "4950",
       "extradata_size": 51,
@@ -130,8 +130,8 @@
     "format_long_name": "QuickTime / MOV",
     "start_time": "0.000000",
     "duration": "165.056000",
-    "size": "35472053",
-    "bit_rate": "1719273",
+    "size": "33441902",
+    "bit_rate": "1620875",
     "probe_score": 100,
     "tags": {
       "major_brand": "isom",
@@ -141,7 +141,7 @@
       "comment": "Made with Remotion 4.0.484"
     }
   },
-  "picture": "SHA256=5e6a66d84098725216ae985dad8b28466d2973a5688ca241c7e3c74f28991d6d",
-  "sha256": "02d0e79ec4809e14a6bed378a9046c4cd2c6902baf368a095f389058e87457e3",
+  "picture": "SHA256=85c8ade7d31ee7e11c9be5aab895cb38c4bc5f73abb2ebad9f30604d0a3dd353",
+  "sha256": "9326d70c24966589bf212151c4cbf134656099eb8a9337537664a9eb7f3e07f9",
   "faststart": true
 }

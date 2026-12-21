@@ -44,9 +44,9 @@
   {
     "shot": "error_return",
     "kind": "click2",
-    "frame": 4178,
-    "offset": -0.36,
-    "correlation": 0.1463
+    "frame": 4156,
+    "offset": -0.38,
+    "correlation": 0.1642
   },
   {
     "shot": "brand",

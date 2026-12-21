@@ -200,16 +200,16 @@ function HomeEnter({ f, duration }: any) {
         box={[166, 114, 1588, 893]}
         states={[
           { at: 0, tex: "h-home" },
-          { at: 155, tex: "t-empty", blend: 12 },
+          { at: 155, tex: "t-empty", blend: 6 },
         ]}
         cam={[
           [0, 960, 540, 1],
           [330, 960, 540, 1],
         ]}
-        clicks={[[150, 530, 215]]}
+        clicks={[[150, 565, 225]]}
         spotlights={[
-          [60, 148, 434, 172, 224, 96],
-          [190, 315, 295, 68, 1080, 990],
+          [60, 146, 454, 165, 222, 120],
+          [185, 315, 292, 130, 1099, 925],
         ]}
       />
       <BottomBar
@@ -248,22 +248,22 @@ function PageThread({ f, duration }: any) {
         box={[166, 114, 1588, 893]}
         states={[
           { at: 0, tex: "t-ask" },
-          { at: 48, tex: "t-p27", blend: 10 },
-          { at: 132, tex: "t-p28", blend: 10 },
-          { at: 248, tex: "t-pair", blend: 12 },
+          { at: 48, tex: "t-p27", blend: 6 },
+          { at: 132, tex: "t-p28", blend: 6 },
+          { at: 248, tex: "t-pair", blend: 8 },
         ]}
         cam={[
           [0, 960, 540, 1],
           [390, 960, 540, 1],
         ]}
         clicks={[
-          [44, 1872, 1048],
-          [128, 845, 108],
-          [244, 1300, 72],
+          [44, 1875, 1049],
+          [128, 846, 114],
+          [244, 1298, 74],
         ]}
         spotlights={[
-          [62, 124, 1405, 92, 505, 220],
-          [270, 375, 722, 118, 668, 795, "emerald"],
+          [60, 122, 1407, 155, 506, 178],
+          [265, 375, 730, 130, 661, 886, "emerald"],
         ]}
       />
       <BottomBar
@@ -479,22 +479,22 @@ function JointScope({ f, duration }: any) {
         box={[72, 128, 1236, 695]}
         states={[
           { at: 0, tex: "t-thumb" },
-          { at: 65, tex: "t-select", blend: 8 },
-          { at: 135, tex: "t-joint", blend: 8 },
-          { at: 205, tex: "t-scope", blend: 10 },
-          { at: 325, tex: "t-allow", blend: 8 },
+          { at: 65, tex: "t-select", blend: 6 },
+          { at: 135, tex: "t-joint", blend: 6 },
+          { at: 205, tex: "t-scope", blend: 8 },
+          { at: 325, tex: "t-allow", blend: 6 },
         ]}
         cam={[
           [0, 960, 540, 1],
           [70, 520, 560, 1.15],
           [140, 960, 540, 1],
-          [215, 960, 520, 1.22],
-          [420, 960, 520, 1.22],
+          [215, 960, 540, 1.15],
+          [420, 960, 540, 1.15],
         ]}
         clicks={[
-          [60, 144, 108],
-          [130, 165, 760],
-          [200, 1860, 910],
+          [60, 169, 109],
+          [130, 169, 200],
+          [200, 1863, 910],
           [320, 930, 545],
         ]}
       />
@@ -606,19 +606,19 @@ function AgentLoop({ f, duration }: any) {
         box={[72, 128, 1236, 695]}
         states={[
           { at: 0, tex: "t-agent-ask" },
-          { at: 85, tex: "t-trace-view", blend: 8 },
-          { at: 215, tex: "t-trace-search", blend: 8 },
-          { at: 335, tex: "t-trace", blend: 8 },
-          { at: 435, tex: "t-answer", blend: 10 },
+          { at: 85, tex: "t-trace-view", blend: 6 },
+          { at: 215, tex: "t-trace-search", blend: 6 },
+          { at: 335, tex: "t-trace", blend: 6 },
+          { at: 435, tex: "t-answer", blend: 8 },
         ]}
         cam={[
           [0, 960, 540, 1],
           [570, 960, 540, 1],
         ]}
-        clicks={[[75, 1872, 1048]]}
+        clicks={[[75, 1875, 1049]]}
         spotlights={[
-          [125, 290, 700, 455, 185, 185, "amber"],
-          [460, 555, 1405, 345, 505, 165, "emerald"],
+          [115, 315, 700, 455, 185, 185, "amber"],
+          [455, 555, 1407, 372, 506, 171, "emerald"],
         ]}
       />
 
@@ -722,22 +722,20 @@ function EvidenceGate({ f, duration }: any) {
         box={[72, 128, 1236, 695]}
         states={[
           { at: 0, tex: "t-pair73" },
-          { at: 140, tex: "t-book73", blend: 10 },
-          { at: 265, tex: "t-quote", blend: 8 },
-          { at: 410, tex: "t-verified", blend: 10 },
+          { at: 140, tex: "t-book73", blend: 8 },
+          { at: 265, tex: "t-quote", blend: 6 },
+          { at: 410, tex: "t-verified", blend: 8 },
         ]}
         cam={[
           [0, 960, 540, 1],
-          [400, 960, 540, 1],
-          [430, 960, 520, 1.08],
-          [580, 960, 520, 1.08],
+          [600, 960, 540, 1],
         ]}
         clicks={[
-          [135, 1685, 255],
-          [260, 1495, 285],
-          [405, 1220, 742],
+          [135, 1489, 682],
+          [260, 1797, 1049],
+          [405, 1224, 743],
         ]}
-        spotlights={[[430, 575, 635, 275, 650, 480, "emerald"]]}
+        spotlights={[[425, 580, 624, 268, 672, 543, "emerald"]]}
       />
 
       <div
@@ -862,22 +860,22 @@ function FormulaNote({ f, duration }: any) {
         states={[
           { at: 0, tex: "l-formula0" },
           { at: 65, tex: "l-formula", blend: 6 },
-          { at: 105, tex: "l-formula-result", blend: 10 },
-          { at: 195, tex: "t-draft", blend: 10 },
-          { at: 265, tex: "l-preview", blend: 10 },
+          { at: 105, tex: "l-formula-result", blend: 8 },
+          { at: 195, tex: "t-draft", blend: 8 },
+          { at: 265, tex: "l-preview", blend: 8 },
         ]}
         cam={[
           [0, 960, 540, 1],
           [390, 960, 540, 1],
         ]}
-        drags={[[18, 62, 682, 204, 398, 92]]}
+        drags={[[18, 62, 681, 482, 363, 70]]}
         clicks={[
-          [100, 1210, 495],
-          [260, 1850, 460],
+          [100, 1216, 822],
+          [258, 1818, 551],
         ]}
         spotlights={[
-          [125, 188, 665, 535, 595, 290, "emerald"],
-          [290, 382, 1395, 455, 515, 280],
+          [118, 188, 660, 595, 600, 389, "emerald"],
+          [280, 382, 1408, 441, 504, 199],
         ]}
       />
       <BottomBar
@@ -914,16 +912,14 @@ function ReviewPlan({ f, duration }: any) {
         box={[166, 114, 1588, 893]}
         states={[
           { at: 0, tex: "l-plan" },
-          { at: 120, tex: "l-calendar", blend: 12 },
+          { at: 120, tex: "l-calendar", blend: 8 },
         ]}
         cam={[
           [0, 960, 540, 1],
-          [110, 960, 540, 1.08],
-          [120, 960, 540, 1],
           [270, 960, 540, 1],
         ]}
-        clicks={[[115, 1100, 618]]}
-        spotlights={[[150, 255, 1280, 130, 365, 570]]}
+        clicks={[[115, 1101, 620]]}
+        spotlights={[[140, 255, 1278, 145, 362, 496]]}
       />
       <BottomBar
         f={f}
@@ -958,24 +954,24 @@ function McqTest({ f, duration }: any) {
         box={[166, 114, 1588, 893]}
         states={[
           { at: 0, tex: "l-config" },
-          { at: 110, tex: "l-test", blend: 10 },
+          { at: 110, tex: "l-test", blend: 8 },
           { at: 175, tex: "l-pick1", blend: 6 },
           { at: 235, tex: "l-pick2", blend: 6 },
-          { at: 295, tex: "l-score", blend: 10 },
+          { at: 295, tex: "l-score", blend: 8 },
         ]}
         cam={[
           [0, 960, 540, 1],
           [450, 960, 540, 1],
         ]}
         clicks={[
-          [106, 1122, 806],
-          [170, 670, 365],
-          [230, 670, 810],
-          [290, 1280, 958],
+          [106, 1123, 806],
+          [170, 720, 364],
+          [230, 720, 813],
+          [290, 1279, 958],
         ]}
         spotlights={[
-          [18, 102, 760, 290, 415, 425],
-          [320, 435, 620, 325, 740, 418, "amber"],
+          [16, 102, 740, 232, 440, 616],
+          [315, 435, 612, 344, 752, 428, "amber"],
         ]}
       />
       <BottomBar
@@ -995,7 +991,7 @@ function McqTest({ f, duration }: any) {
 // Act 6.2 (Climax): Wrong Answer -> Direct Jump Back to Slide 28 Step 5 (4050..4410)
 // ---------------------------------------------------------------------------
 function ErrorReturn({ f, duration }: any) {
-  const onSlide = f >= 135;
+  const onSlide = f >= 112;
   const fadeOut = 1 - ease(f, duration - 18, duration - 2);
   return (
     <Fill style={{ background: deep, fontFamily: sans, opacity: fadeOut }}>
@@ -1014,17 +1010,18 @@ function ErrorReturn({ f, duration }: any) {
         box={[166, 114, 1588, 893]}
         states={[
           { at: 0, tex: "l-sources" },
-          { at: 65, tex: "l-back", blend: 8 },
-          { at: 135, tex: "l-return", blend: 12 },
+          { at: 112, tex: "l-back", blend: 6 },
+          { at: 255, tex: "l-return", blend: 8 },
         ]}
         cam={[
           [0, 960, 540, 1],
           [360, 960, 540, 1],
         ]}
-        clicks={[[128, 729, 369]]}
+        clicks={[[106, 747, 369]]}
         spotlights={[
-          [40, 125, 625, 315, 295, 78, "amber"],
-          [165, 345, 710, 465, 160, 175, "emerald"],
+          [20, 104, 636, 286, 260, 104, "amber"],
+          [135, 245, 710, 465, 160, 175, "emerald"],
+          [268, 348, 1408, 182, 496, 346, "emerald"],
         ]}
       />
       <BottomBar

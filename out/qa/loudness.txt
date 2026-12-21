@@ -10,5 +10,5 @@ Integrated loudness:
 
   True peak:
     Peak:       -3.8 dBFS
-[out#0/null @ 0x7903058300] video:0KiB audio:30948KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-size=N/A time=00:02:45.05 bitrate=N/A speed= 204x elapsed=0:00:00.81
+[out#0/null @ 0x7889054300] video:0KiB audio:30948KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:02:45.05 bitrate=N/A speed= 179x elapsed=0:00:00.91

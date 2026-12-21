@@ -431,9 +431,9 @@ export const ViewportStage: React.FC<{
                     width: ww,
                     height: hh,
                     opacity: p,
-                    borderRadius: 8,
-                    outline: `2.5px solid ${col}`,
-                    boxShadow: `0 0 0 2200px ${dark ? "#0814223d" : "#10243928"}`,
+                    borderRadius: 12,
+                    outline: `3px solid ${col}`,
+                    boxShadow: `0 0 0 2200px ${dark ? "#06111e52" : "#0e223836"}`,
                   }}
                 />
               );

@@ -28,7 +28,7 @@ cues = [
     ("agent_loop", "click", 75),
     ("evidence_gate", "click2", 135),
     ("mcq_test", "hit", 290),
-    ("error_return", "click2", 128),
+    ("error_return", "click2", 106),
     ("brand", "hit", 42),
 ]
 for shot, kind, t in cues:

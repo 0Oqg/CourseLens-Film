@@ -51,16 +51,16 @@
   {
     "id": "formula_note",
     "from": 2940,
-    "duration": 390,
+    "duration": 210,
     "act": 5,
-    "copy": "公式框选识别、Markdown 与 KaTeX 笔记锚定原页。"
+    "copy": "公式框选 OCR 识别，一键转为可编辑 LaTeX。"
   },
   {
     "id": "review_plan",
-    "from": 3330,
-    "duration": 270,
+    "from": 3150,
+    "duration": 450,
     "act": 5,
-    "copy": "加入复习中心，同一本日历统筹各门课程。"
+    "copy": "真实操作：AI 整理笔记、加入复习排期并在复习中心发起自测。"
   },
   {
     "id": "mcq_test",

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill as Fill, useCurrentFrame } from "remotion";
+import { AbsoluteFill as Fill, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
 import {
   Fonts,
   Mark,
@@ -839,19 +839,19 @@ function EvidenceGate({ f, duration }: any) {
 }
 
 // ---------------------------------------------------------------------------
-// Act 5.1: Formula OCR + Markdown/KaTeX Note (2940..3330)
+// Act 5.1: Formula OCR (2940..3150, 7.0s)
 // ---------------------------------------------------------------------------
 function FormulaNote({ f, duration }: any) {
-  const inNote = f >= 195;
+  const step = f < 105 ? 0 : 1;
   const fadeOut = 1 - ease(f, duration - 18, duration - 2);
   return (
     <Fill style={{ background: day, fontFamily: sans, opacity: fadeOut }}>
       <StageHeader
         f={f}
         duration={duration}
-        badge="06 · 公式识别与结构化笔记"
-        title="公式直接框选转 LaTeX，把 AI 草稿与自己的理解一起锚回课件"
-        subtitle="支持 OCR · Markdown · KaTeX · 关联原页"
+        badge="06 · 公式框选与 OCR 识别"
+        title="框选课件中的复杂公式，直接识别为可渲染的 LaTeX"
+        subtitle="本地 OCR · Markdown · KaTeX 渲染"
       />
       <ViewportStage
         f={f}
@@ -861,30 +861,21 @@ function FormulaNote({ f, duration }: any) {
           { at: 0, tex: "l-formula0" },
           { at: 65, tex: "l-formula", blend: 6 },
           { at: 105, tex: "l-formula-result", blend: 8 },
-          { at: 195, tex: "t-draft", blend: 8 },
-          { at: 265, tex: "l-preview", blend: 8 },
         ]}
         cam={[
           [0, 960, 540, 1],
-          [390, 960, 540, 1],
+          [210, 960, 540, 1],
         ]}
         drags={[[18, 62, 681, 482, 363, 70]]}
-        clicks={[
-          [100, 1216, 822],
-          [258, 1818, 551],
-        ]}
-        spotlights={[
-          [118, 188, 660, 595, 600, 389, "emerald"],
-          [280, 382, 1408, 441, 504, 199],
-        ]}
+        clicks={[[100, 1216, 822]]}
+        spotlights={[[118, 198, 660, 595, 600, 389, "emerald"]]}
       />
       <BottomBar
         f={f}
         duration={duration}
         items={[
-          { label: "框选页图公式 → LaTeX 渲染", active: !inNote, done: inNote },
-          { label: "一键采纳 AI 讨论为 Markdown 笔记草稿", active: inNote && f < 265, done: f >= 265 },
-          { label: "补写 KaTeX 公式并绑定第 27–28 页", active: f >= 265 },
+          { label: "框选页图公式区域", active: step === 0, done: step > 0 },
+          { label: "一键转为 LaTeX 并渲染预览", active: step === 1 },
         ]}
       />
     </Fill>
@@ -892,41 +883,51 @@ function FormulaNote({ f, duration }: any) {
 }
 
 // ---------------------------------------------------------------------------
-// Act 5.2: Review Center & Cross-Course Calendar (3330..3600)
+// Act 5.2: Live Recording Walkthrough — Note -> Review -> Self-Test (3150..3600, 15.0s)
 // ---------------------------------------------------------------------------
 function ReviewPlan({ f, duration }: any) {
-  const step = f < 130 ? 0 : 1;
+  const step = f < 165 ? 0 : f < 310 ? 1 : f < 375 ? 2 : 3;
+  const fadeIn = ease(f, 0, 12);
   const fadeOut = 1 - ease(f, duration - 18, duration - 2);
+  const intro = out(f, 0, 22);
   return (
-    <Fill style={{ background: day, fontFamily: sans, opacity: fadeOut }}>
+    <Fill style={{ background: day, fontFamily: sans, opacity: fadeIn * fadeOut }}>
       <StageHeader
         f={f}
         duration={duration}
-        badge="07 · 复习中心与跨课统筹"
-        title="为重点笔记排定复习日期，所有课程的待复习与自测入口汇集同一日历"
-        subtitle="系统分析与设计 · 数据结构 · 计算机网络"
+        badge="07 · 实操：笔记 → 复习 → 发起自测"
+        title="AI 一键整理结构化笔记，加入复习排期并在复习中心发起自测"
+        subtitle="真实实操演示 · KaTeX 笔记 · 全局日历联动"
       />
-      <ViewportStage
-        f={f}
-        duration={duration}
-        box={[166, 114, 1588, 893]}
-        states={[
-          { at: 0, tex: "l-plan" },
-          { at: 120, tex: "l-calendar", blend: 8 },
-        ]}
-        cam={[
-          [0, 960, 540, 1],
-          [270, 960, 540, 1],
-        ]}
-        clicks={[[115, 1101, 620]]}
-        spotlights={[[140, 255, 1278, 145, 362, 496]]}
-      />
+      <div
+        style={{
+          position: "absolute",
+          left: 90,
+          top: 136,
+          width: 1740,
+          height: 835,
+          borderRadius: 18,
+          overflow: "hidden",
+          border: "1.5px solid #cbd9e8",
+          boxShadow: shadow,
+          background: "#ffffff",
+          transform: `translateY(${(1 - intro) * 18}px) scale(${0.988 + 0.012 * intro})`,
+        }}
+      >
+        <OffthreadVideo
+          src={staticFile("clips/note-review-quiz-cut.mp4")}
+          muted
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      </div>
       <BottomBar
         f={f}
         duration={duration}
         items={[
-          { label: "设定下次复习时间", active: step === 0, done: step > 0 },
-          { label: "复习中心日历实时同步待办与已复习记录", active: step === 1 },
+          { label: "1. AI 一键生成 KaTeX 笔记", active: step === 0, done: step > 0 },
+          { label: "2. 加入复习并设定排期", active: step === 1, done: step > 1 },
+          { label: "3. 进入全局复习中心", active: step === 2, done: step > 2 },
+          { label: "4. 发起四选一独立自测", active: step === 3 },
         ]}
       />
     </Fill>

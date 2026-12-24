@@ -1,93 +1,72 @@
 [
   {
-    "id": "friction",
+    "id": "home_enter",
     "from": 0,
     "duration": 240,
     "act": 1,
-    "copy": "课件、教材与零散对话失焦，上下文丢失。"
-  },
-  {
-    "id": "home_enter",
-    "from": 240,
-    "duration": 330,
-    "act": 1,
-    "copy": "CourseLens：以页面为锚点的本地优先工作台。"
+    "copy": "打开课程进入三栏工作台"
   },
   {
     "id": "page_thread",
-    "from": 570,
-    "duration": 390,
+    "from": 240,
+    "duration": 360,
     "act": 2,
-    "copy": "每页独立 PageThread，课件与教材双栏同屏。"
-  },
-  {
-    "id": "multi_plane",
-    "from": 960,
-    "duration": 330,
-    "act": 2,
-    "copy": "讨论跟页走，换页与分支各留上下文。"
+    "copy": "按页提问与双栏并排教材"
   },
   {
     "id": "joint_scope",
-    "from": 1290,
-    "duration": 480,
+    "from": 600,
+    "duration": 390,
     "act": 3,
-    "copy": "多页联合讨论，本轮权限 FocusScope 显式授权。"
+    "copy": "多页联合与本轮权限勾选"
   },
   {
     "id": "agent_loop",
-    "from": 1770,
-    "duration": 570,
+    "from": 990,
+    "duration": 450,
     "act": 3,
-    "copy": "Learning Agent 自主看图、局部放大、检索并精读教材。"
+    "copy": "图表局部放大与教材检索"
   },
   {
     "id": "evidence_gate",
-    "from": 2340,
-    "duration": 600,
+    "from": 1440,
+    "duration": 390,
     "act": 4,
-    "copy": "每条论断可点回原文，ResultGate 拒绝无依据臆测。"
+    "copy": "点击引文跳转教材核对原文"
   },
   {
     "id": "formula_note",
-    "from": 2940,
+    "from": 1830,
     "duration": 210,
     "act": 5,
-    "copy": "公式框选 OCR 识别，一键转为可编辑 LaTeX。"
+    "copy": "框选课件公式识别为 LaTeX"
   },
   {
     "id": "review_plan",
-    "from": 3150,
+    "from": 2040,
     "duration": 450,
     "act": 5,
-    "copy": "真实操作：AI 整理笔记、加入复习排期并在复习中心发起自测。"
+    "copy": "实操：AI 整理笔记、加入复习排期并发起自测"
   },
   {
     "id": "mcq_test",
-    "from": 3600,
-    "duration": 450,
+    "from": 2490,
+    "duration": 390,
     "act": 6,
-    "copy": "合上笔记独立自测，AI 出题由本机确定性判分。"
+    "copy": "独立四选一自测与本地即时判分"
   },
   {
     "id": "error_return",
-    "from": 4050,
-    "duration": 360,
-    "act": 6,
-    "copy": "从错题解析直达第 28 页第 5 步，完成学习闭环。"
-  },
-  {
-    "id": "architecture_proof",
-    "from": 4410,
+    "from": 2880,
     "duration": 300,
-    "act": 7,
-    "copy": "本地优先、单轮边界、实证指标与无密钥 ZIP 迁移。"
+    "act": 6,
+    "copy": "点击错题来源一键回到课件原页"
   },
   {
     "id": "brand",
-    "from": 4710,
-    "duration": 240,
+    "from": 3180,
+    "duration": 150,
     "act": 7,
-    "copy": "从读懂这一页，到掌握整门课。"
+    "copy": "CourseLens"
   }
 ]

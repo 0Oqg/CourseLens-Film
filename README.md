@@ -1,38 +1,42 @@
-# CourseLens · 从读懂这一页，到掌握整门课（Phase 8 叙事展示片）
+﻿# CourseLens 产品宣传片
 
-**时长：2 分 45 秒（4950 帧 · 1920×1080 · 30 fps）｜方案 A：原创室内乐 + 拟音 + 动态中文叙事与机制图解（无旁白）**
+这是 CourseLens 的本地产品宣传片工程，使用 Remotion 和 video-shotcraft 制作。全片无旁白，以真实软件界面、真实课程课件、动态排版、原创配乐和拟音完成叙事。
 
-## 成片与渲染说明
+## 当前成片
 
-本仓库基于 Remotion 4 构建。Phase 8 对原始 247 秒 31 段片段进行了完整的叙事重构：从学生“资料、对话与笔记散落四处”的真实痛点切入，沿“首页工作区 → PageThread 双栏对照 → FocusScope 单轮权限与 Learning Agent 工具闭环 → ResultGate 证据核验 → 公式 OCR 与 KaTeX 笔记 → 复习日历与独立单选自测 → 错题直达第 28 页第 5 步闭环 → Phase 8 架构实证与品牌收尾”展开，全片控制在 **165 秒（2 分 45 秒）**。
+- 画面为 1920×1080，30 fps
+- 当前版本约 3 分 8 秒，画面重点放在学习过程的连续性
+- out/CourseLens.mp4 是配乐与拟音版本
+- out/CourseLens-SFX.mp4 是纯拟音版本
+- out/qa/ 保存抽帧与检查结果
 
-- 成片输出位置：`out/CourseLens.mp4`（以及封面图 `out/CourseLens-Cover.jpg`、质量抽检拼接图 `out/qa/sheet-*.jpg`）。
-- 音轨配置：原创室内乐配乐《留一个问题》（`scripts/score/arrangement.py` + `scripts/score.py` 按 165 秒重编并合成至 `public/audio/score.wav`，综合响度 `-18.03 LUFS`，真峰值 `-3.50 dBFS`）+ 33 个经音画同步校准的拟音落点（`src/Film.tsx`）。
+## 学习闭环镜头
 
-> 注：`out/CourseLens*.mp4` 与 `public/audio/score.wav` 在 `.gitattributes` 中配置了 Git LFS。若当前工作机未启用 `git-lfs`，建议保留这两个大文件在本机磁盘直接播放或单独分发，切勿直接将未走 LFS 的大体积二进制强制写入 Git 普通对象。
+学习过程围绕课程《系统分析与设计》和课件 5. Moving into Design 展开。
 
-## 结构速览
+1. AI 助教整理当前讨论，生成结构化笔记草稿
+2. 学习者编辑标题、正文、公式和关联页，并保存到课程笔记
+3. 从已保存的笔记卡片打开“加入复习中心”，确认复习日期
+4. 当前课件侧边栏出现复习标记，复习中心的课程列表和日历同步出现同一条笔记
+5. 从复习中心选中这条笔记进入自测，设置题量与难度，独立作答并查看解析
+6. 答错后回到笔记与课件原页，形成可追溯的学习闭环
 
-| 时间 | 幕次与镜头 | 内容要点 |
-|---|---|---|
-| `00:00 – 00:19` | Act 1 · 学习困境与工作台 | 展示四处分散的学习痛点，切入 CourseLens 完整三栏工作台 |
-| `00:19 – 00:43` | Act 2 · PageThread & 双栏 | 每一页独立讨论串、并排教材第 33 页、数据库绑定图解 |
-| `00:43 – 01:18` | Act 3 · FocusScope & Agent | 多页选区、单轮 `CapabilityGrant` 开关与 `view_page/view_region/search_textbook` 工具轨迹 |
-| `01:18 – 01:38` | Act 4 · ResultGate 核验 | 点击引文 `[1]` 跳教材第 73 页，展示确定性门控与按需语义审查 |
-| `01:38 – 02:00` | Act 5 · 公式识别与复习统筹 | 框选转 LaTeX、Markdown + KaTeX 笔记锚定原页、跨课日历统筹 |
-| `02:00 – 02:27` | Act 6 · 独立自测与闭环高潮 | 四选一自测（本机判分 `1/2`）→ 点击错题出处直达第 28 页第 5 步 |
-| `02:27 – 02:45` | Act 7 · 实证与品牌落定 | Phase 8 六大类校准核心指标（`Recall@5=0.8792`、`0%` 越权泄漏等）与品牌收尾 |
+这些状态全部来自本地隔离采集的真实 UI 页面。课件页面保留原始排版，视频没有制作模拟课件。
 
-## 本地重渲命令
+## 编辑与渲染
 
-```bash
+~~~powershell
 npm ci
-npm run check
-uv run --with numpy --with scipy python -B scripts/score.py
-npx remotion render src/index.ts CourseLens out/CourseLens.mp4
-uv run --with numpy --with scipy --with pillow python scripts/verify.py CourseLens
-```
+node_modules/.bin/tsc.cmd --noEmit
+node scripts/render-stills-fast.mjs src/index.ts CourseLens out/qa/check 2940:note.png 3540:review.png 4140:quiz.png
+node_modules/.bin/remotion.cmd render build CourseLens out/CourseLens.mp4 --concurrency=2 --overwrite
+node_modules/.bin/remotion.cmd render build CourseLens out/CourseLens-SFX.mp4 --props=props-nobgm.json --concurrency=2 --overwrite
+~~~
 
-## 数据边界说明
+主要时间线在 src/timeline.json，镜头实现位于 src/Scenes.tsx，声音事件位于 src/Film.tsx。build/ 是渲染缓存，node_modules/ 是本地依赖，二者没有纳入仓库。
 
-片中课程画面采集自本地隔离演示环境下的真实 React 组件与内置脱敏演示数据（`系统分析与设计` / `5. Moving into Design` / `OOAD, UP and UML`）。`architecture_proof` 中引用的实验数值均来自主仓库 Phase 8 可复现校准套件（`experiments/results/phase-8/`）。
+## 数据与隐私
+
+课程 PDF、个人数据库、API 密钥和原始采集运行目录没有纳入仓库。capture-kit/ 也被 Git 忽略。片中模型响应、识别结果、题组和学习记录使用冻结的离线演示数据。教师评语原图带有课程环境中的班组标识，成片只适合在得到课程授权的范围内展示。
+
+视频工程依赖本地素材目录 public/，仓库中保留用于离线复现的已采集画面和声音素材。发布前请再次确认课件原件、截图和音频素材的使用范围。

@@ -51,41 +51,41 @@
   {
     "id": "formula_note",
     "from": 2940,
-    "duration": 390,
+    "duration": 600,
     "act": 5,
-    "copy": "公式框选识别、Markdown 与 KaTeX 笔记锚定原页。"
+    "copy": "AI 助教把讨论整理成结构化笔记，编辑、保存，再回到课程笔记"
   },
   {
     "id": "review_plan",
-    "from": 3330,
-    "duration": 270,
+    "from": 3540,
+    "duration": 600,
     "act": 5,
-    "copy": "加入复习中心，同一本日历统筹各门课程。"
+    "copy": "从这条笔记加入复习中心，侧边栏与复习日历保持同步"
   },
   {
     "id": "mcq_test",
-    "from": 3600,
-    "duration": 450,
+    "from": 4140,
+    "duration": 600,
     "act": 6,
-    "copy": "合上笔记独立自测，AI 出题由本机确定性判分。"
+    "copy": "从复习中心进入这条笔记的自测，AI 出题并由本机确定性判分"
   },
   {
     "id": "error_return",
-    "from": 4050,
+    "from": 4740,
     "duration": 360,
     "act": 6,
-    "copy": "从错题解析直达第 28 页第 5 步，完成学习闭环。"
+    "copy": "答错后从解析回到笔记与课件原页，完成一次可追溯的学习闭环"
   },
   {
     "id": "architecture_proof",
-    "from": 4410,
+    "from": 5100,
     "duration": 300,
     "act": 7,
     "copy": "本地优先、单轮边界、实证指标与无密钥 ZIP 迁移。"
   },
   {
     "id": "brand",
-    "from": 4710,
+    "from": 5400,
     "duration": 240,
     "act": 7,
     "copy": "从读懂这一页，到掌握整门课。"

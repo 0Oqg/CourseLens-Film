@@ -4,55 +4,55 @@
     "kind": "click",
     "frame": 390,
     "offset": -0.37,
-    "correlation": 0.2101
+    "correlation": 0.1634
   },
   {
     "shot": "page_thread",
     "kind": "keys",
     "frame": 585,
     "offset": -0.31,
-    "correlation": 0.1984
+    "correlation": 0.2894
   },
   {
     "shot": "joint_scope",
     "kind": "click2",
     "frame": 1610,
     "offset": -0.3606,
-    "correlation": 0.1842
+    "correlation": 0.2373
   },
   {
     "shot": "agent_loop",
     "kind": "click",
     "frame": 1845,
     "offset": -0.37,
-    "correlation": 0.1343
+    "correlation": 0.2701
   },
   {
     "shot": "evidence_gate",
     "kind": "click2",
     "frame": 2475,
     "offset": -0.37,
-    "correlation": 0.1653
+    "correlation": 0.9878
   },
   {
     "shot": "mcq_test",
     "kind": "hit",
-    "frame": 3890,
-    "offset": -0.48,
-    "correlation": 0.2388
+    "frame": 4430,
+    "offset": 4.8825,
+    "correlation": 0.0242
   },
   {
     "shot": "error_return",
     "kind": "click2",
-    "frame": 4156,
+    "frame": 4846,
     "offset": -0.38,
-    "correlation": 0.1642
+    "correlation": 0.2095
   },
   {
     "shot": "brand",
     "kind": "hit",
-    "frame": 4752,
+    "frame": 5442,
     "offset": -0.46,
-    "correlation": 0.336
+    "correlation": 0.4027
   }
 ]

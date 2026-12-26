@@ -50,4 +50,5 @@ Thumbs.db
 !/out/SHA256.txt
 !/out/qa/
 /out/qa/v[0-9]*/
+/out/qa/route-v4/
 /out/qa/final/seq*.jpg

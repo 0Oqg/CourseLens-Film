@@ -8,20 +8,16 @@
       "codec_type": "video",
       "codec_tag_string": "avc1",
       "codec_tag": "0x31637661",
-      "width": 1920,
-      "height": 1080,
-      "coded_width": 1920,
-      "coded_height": 1080,
+      "width": 2560,
+      "height": 1440,
+      "coded_width": 2560,
+      "coded_height": 1440,
       "closed_captions": 0,
       "film_grain": 0,
       "has_b_frames": 2,
-      "sample_aspect_ratio": "1:1",
-      "display_aspect_ratio": "16:9",
-      "pix_fmt": "yuvj420p",
-      "level": 40,
-      "color_range": "pc",
-      "color_space": "bt470bg",
-      "chroma_location": "center",
+      "pix_fmt": "yuv420p",
+      "level": 50,
+      "chroma_location": "left",
       "field_order": "progressive",
       "refs": 1,
       "is_avc": "true",
@@ -32,12 +28,12 @@
       "time_base": "1/90000",
       "start_pts": 0,
       "start_time": "0.000000",
-      "duration_ts": 22230000,
-      "duration": "247.000000",
-      "bit_rate": "2451375",
+      "duration_ts": 16920000,
+      "duration": "188.000000",
+      "bit_rate": "1600426",
       "bits_per_raw_sample": "8",
-      "nb_frames": "7410",
-      "extradata_size": 51,
+      "nb_frames": "5640",
+      "extradata_size": 46,
       "disposition": {
         "default": 1,
         "dub": 0,
@@ -63,12 +59,7 @@
         "language": "und",
         "handler_name": "VideoHandler",
         "vendor_id": "[0][0][0][0]"
-      },
-      "side_data_list": [
-        {
-          "side_data_type": "ICC Profile"
-        }
-      ]
+      }
     },
     {
       "index": 1,
@@ -90,10 +81,10 @@
       "time_base": "1/48000",
       "start_pts": 0,
       "start_time": "0.000000",
-      "duration_ts": 11858944,
-      "duration": "247.061333",
+      "duration_ts": 9026560,
+      "duration": "188.053333",
       "bit_rate": "317375",
-      "nb_frames": "11581",
+      "nb_frames": "8815",
       "extradata_size": 2,
       "disposition": {
         "default": 1,
@@ -130,9 +121,9 @@
     "nb_stream_groups": 0,
     "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
     "start_time": "0.000000",
-    "duration": "247.061333",
-    "size": "85752735",
-    "bit_rate": "2776727",
+    "duration": "188.053333",
+    "size": "45276707",
+    "bit_rate": "1926121",
     "probe_score": 100,
     "tags": {
       "major_brand": "isom",
@@ -142,7 +133,7 @@
       "comment": "Made with Remotion 4.0.484"
     }
   },
-  "picture": "SHA256=aef9f18c9b8b78929286d409b8616abe305465f4f0a8eb051d03473048ee3ea6",
-  "sha256": "3e94260fb461da4173126d371d2713dc5bddacefc039de9a6e8418c899441017",
+  "picture": "SHA256=e52a1f5f9964d4c688ee6cd27bb274d340fe45db90fa51bb5140086aa39f2ad1",
+  "sha256": "5ecd085567f80e100e793008c7e305164c8f21b408c37a4d30a4bb381b82d377",
   "faststart": true
 }

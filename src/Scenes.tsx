@@ -842,6 +842,7 @@ function EvidenceGate({ f, duration }: any) {
 // Act 5.1: Formula OCR + Markdown/KaTeX Note (2940..3330)
 // ---------------------------------------------------------------------------
 function FormulaNote({ f, duration }: any) {
+  const noteSaved = f >= 480;
   const inNote = f >= 195;
   const fadeOut = 1 - ease(f, duration - 18, duration - 2);
   return (
@@ -849,9 +850,9 @@ function FormulaNote({ f, duration }: any) {
       <StageHeader
         f={f}
         duration={duration}
-        badge="06 · 公式识别与结构化笔记"
-        title="公式直接框选转 LaTeX，把 AI 草稿与自己的理解一起锚回课件"
-        subtitle="支持 OCR · Markdown · KaTeX · 关联原页"
+        badge="06 · 从讨论到自己的笔记"
+        title="助教先整理，学习者再编辑并保存一条真正属于自己的笔记"
+        subtitle="结构化草稿 · Markdown · KaTeX · 关联原页"
       />
       <ViewportStage
         f={f}
@@ -862,7 +863,9 @@ function FormulaNote({ f, duration }: any) {
           { at: 65, tex: "l-formula", blend: 6 },
           { at: 105, tex: "l-formula-result", blend: 8 },
           { at: 195, tex: "t-draft", blend: 8 },
-          { at: 265, tex: "l-preview", blend: 8 },
+          { at: 285, tex: "l-preview", blend: 8 },
+          { at: 370, tex: "l-edit", blend: 8 },
+          { at: 480, tex: "l-saved", blend: 10 },
         ]}
         cam={[
           [0, 960, 540, 1],
@@ -872,6 +875,7 @@ function FormulaNote({ f, duration }: any) {
         clicks={[
           [100, 1216, 822],
           [258, 1818, 551],
+          [360, 3690, 1110],
         ]}
         spotlights={[
           [118, 188, 660, 595, 600, 389, "emerald"],
@@ -883,8 +887,8 @@ function FormulaNote({ f, duration }: any) {
         duration={duration}
         items={[
           { label: "框选页图公式 → LaTeX 渲染", active: !inNote, done: inNote },
-          { label: "一键采纳 AI 讨论为 Markdown 笔记草稿", active: inNote && f < 265, done: f >= 265 },
-          { label: "补写 KaTeX 公式并绑定第 27–28 页", active: f >= 265 },
+          { label: "一键采纳 AI 讨论为 Markdown 笔记草稿", active: inNote && f < 370, done: f >= 370 },
+          { label: noteSaved ? "已保存到课程笔记 · 可继续复习" : "编辑标题、正文与关联页", active: f >= 370 },
         ]}
       />
     </Fill>
@@ -895,38 +899,50 @@ function FormulaNote({ f, duration }: any) {
 // Act 5.2: Review Center & Cross-Course Calendar (3330..3600)
 // ---------------------------------------------------------------------------
 function ReviewPlan({ f, duration }: any) {
-  const step = f < 130 ? 0 : 1;
+  const step = f < 90 ? 0 : f < 210 ? 1 : f < 350 ? 2 : 3;
   const fadeOut = 1 - ease(f, duration - 18, duration - 2);
   return (
     <Fill style={{ background: day, fontFamily: sans, opacity: fadeOut }}>
       <StageHeader
         f={f}
         duration={duration}
-        badge="07 · 复习中心与跨课统筹"
-        title="为重点笔记排定复习日期，所有课程的待复习与自测入口汇集同一日历"
-        subtitle="系统分析与设计 · 数据结构 · 计算机网络"
+        badge="07 · 笔记进入复习中心"
+        title="从笔记卡片安排复习，侧边栏与复习中心马上同步"
+        subtitle="同一条笔记 · 同一个复习日期 · 同一个入口"
       />
       <ViewportStage
         f={f}
         duration={duration}
         box={[166, 114, 1588, 893]}
         states={[
-          { at: 0, tex: "l-plan" },
-          { at: 120, tex: "l-calendar", blend: 8 },
+          { at: 0, tex: "l-saved" },
+          { at: 90, tex: "l-plan", blend: 8 },
+          { at: 210, tex: "l-joined", blend: 8 },
+          { at: 350, tex: "l-calendar", blend: 10 },
         ]}
         cam={[
           [0, 960, 540, 1],
           [270, 960, 540, 1],
         ]}
-        clicks={[[115, 1101, 620]]}
-        spotlights={[[140, 255, 1278, 145, 362, 496]]}
+        clicks={[
+          [78, 3080, 420],
+          [195, 2205, 1110],
+          [338, 1020, 106],
+        ]}
+        spotlights={[
+          [24, 2380, 180, 980, 180, 170, "emerald"],
+          [120, 1120, 420, 560, 180, 170, "amber"],
+          [235, 2500, 220, 720, 520, 260, "emerald"],
+        ]}
       />
       <BottomBar
         f={f}
         duration={duration}
         items={[
-          { label: "设定下次复习时间", active: step === 0, done: step > 0 },
-          { label: "复习中心日历实时同步待办与已复习记录", active: step === 1 },
+          { label: "从笔记卡片点击加入复习", active: step === 0, done: step > 0 },
+          { label: "确认日期，笔记出现复习标记", active: step === 1, done: step > 1 },
+          { label: "侧边栏显示已加入复习中心", active: step === 2, done: step > 2 },
+          { label: "复习中心日历同步待办", active: step === 3 },
         ]}
       />
     </Fill>
@@ -937,50 +953,54 @@ function ReviewPlan({ f, duration }: any) {
 // Act 6.1: Independent 4-Option MCQ & Local Deterministic Grading (3600..4050)
 // ---------------------------------------------------------------------------
 function McqTest({ f, duration }: any) {
-  const step = f < 115 ? 0 : f < 290 ? 1 : 2;
+  const step = f < 105 ? 0 : f < 220 ? 1 : f < 430 ? 2 : 3;
   const fadeOut = 1 - ease(f, duration - 18, duration - 2);
   return (
     <Fill style={{ background: day, fontFamily: sans, opacity: fadeOut }}>
       <StageHeader
         f={f}
         duration={duration}
-        badge="08 · 独立单选自测"
-        title="合上笔记自测：AI 按笔记生成四选一题目，由本机用标准钥匙确定性判分"
-        subtitle="交卷前答案不外发 · 本地判分 4–8 ms"
+        badge="08 · 从笔记进入自测"
+        title="复习中心的每一条笔记，都可以直接生成一组独立自测"
+        subtitle="选择这条笔记 · 设置题量与难度 · 本地判分"
       />
       <ViewportStage
         f={f}
         duration={duration}
         box={[166, 114, 1588, 893]}
         states={[
-          { at: 0, tex: "l-config" },
-          { at: 110, tex: "l-test", blend: 8 },
-          { at: 175, tex: "l-pick1", blend: 6 },
-          { at: 235, tex: "l-pick2", blend: 6 },
-          { at: 295, tex: "l-score", blend: 8 },
+          { at: 0, tex: "l-related" },
+          { at: 105, tex: "l-config", blend: 8 },
+          { at: 220, tex: "l-test", blend: 8 },
+          { at: 300, tex: "l-pick1", blend: 6 },
+          { at: 380, tex: "l-pick2", blend: 6 },
+          { at: 455, tex: "l-score", blend: 8 },
         ]}
         cam={[
           [0, 960, 540, 1],
           [450, 960, 540, 1],
         ]}
         clicks={[
-          [106, 1123, 806],
-          [170, 720, 364],
-          [230, 720, 813],
-          [290, 1279, 958],
+          [96, 1020, 106],
+          [210, 1090, 780],
+          [298, 720, 364],
+          [378, 720, 813],
+          [452, 1279, 958],
         ]}
         spotlights={[
-          [16, 102, 740, 232, 440, 616],
-          [315, 435, 612, 344, 752, 428, "amber"],
+          [18, 340, 310, 520, 160, 150, "emerald"],
+          [120, 102, 740, 232, 440, 616],
+          [470, 435, 612, 344, 752, 428, "amber"],
         ]}
       />
       <BottomBar
         f={f}
         duration={duration}
         items={[
-          { label: "自定题量与难度（不漏答案）", active: step === 0, done: step > 0 },
-          { label: "独立作答（第 1 题误选 A）", active: step === 1, done: step > 1 },
-          { label: "本地即时批改 · 1/2 题 · 暴露薄弱点", active: step === 2 },
+          { label: "从复习中心选中这条笔记", active: step === 0, done: step > 0 },
+          { label: "设定题量与难度（不漏答案）", active: step === 1, done: step > 1 },
+          { label: "独立作答（第 1 题误选 A）", active: step === 2, done: step > 2 },
+          { label: "本地即时批改 · 暴露薄弱点", active: step === 3 },
         ]}
       />
     </Fill>

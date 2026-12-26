@@ -1,38 +1,52 @@
-[
+﻿[
   {
-    "id": "home_enter",
+    "id": "friction",
     "from": 0,
     "duration": 240,
     "act": 1,
-    "copy": "打开课程进入三栏工作台"
+    "copy": "课件、教材与零散对话失焦，上下文丢失。"
+  },
+  {
+    "id": "home_enter",
+    "from": 240,
+    "duration": 330,
+    "act": 1,
+    "copy": "CourseLens：以页面为锚点的本地优先工作台。"
   },
   {
     "id": "page_thread",
-    "from": 240,
-    "duration": 360,
+    "from": 570,
+    "duration": 390,
     "act": 2,
-    "copy": "按页提问与双栏并排教材"
+    "copy": "每页独立 PageThread，课件与教材双栏同屏。"
+  },
+  {
+    "id": "multi_plane",
+    "from": 960,
+    "duration": 330,
+    "act": 2,
+    "copy": "讨论跟页走，换页与分支各留上下文。"
   },
   {
     "id": "joint_scope",
-    "from": 600,
-    "duration": 390,
+    "from": 1290,
+    "duration": 480,
     "act": 3,
-    "copy": "多页联合与本轮权限勾选"
+    "copy": "多页联合讨论，本轮权限 FocusScope 显式授权。"
   },
   {
     "id": "agent_loop",
-    "from": 990,
-    "duration": 450,
+    "from": 1770,
+    "duration": 570,
     "act": 3,
-    "copy": "图表局部放大与教材检索"
+    "copy": "Learning Agent 自主看图、局部放大、检索并精读教材。"
   },
   {
     "id": "evidence_gate",
-    "from": 1440,
-    "duration": 390,
+    "from": 2340,
+    "duration": 600,
     "act": 4,
-    "copy": "点击引文跳转教材核对原文"
+    "copy": "每条论断可点回原文，ResultGate 拒绝无依据臆测。"
   },
   {
     "id": "formula_note",
@@ -66,14 +80,14 @@
     "id": "architecture_proof",
     "from": 5100,
     "duration": 300,
-    "act": 6,
-    "copy": "点击错题来源一键回到课件原页"
+    "act": 7,
+    "copy": "本地优先、单轮边界、实证指标与无密钥 ZIP 迁移。"
   },
   {
     "id": "brand",
     "from": 5400,
     "duration": 240,
     "act": 7,
-    "copy": "CourseLens"
+    "copy": "从读懂这一页，到掌握整门课。"
   }
 ]

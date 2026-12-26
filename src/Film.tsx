@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { AbsoluteFill, Sequence, Audio, staticFile, useCurrentFrame } from "remotion";
 import { Shot } from "./Scenes";
 import { ease } from "./optics";

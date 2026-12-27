@@ -121,7 +121,7 @@ def selected(key):return not TARGETS or key in TARGETS
 
 def capture(key,parts=None):
     if not selected(key):return
-    p.mouse.move(1,1)
+    if key!='calendar-tip':p.mouse.move(1,1)
     p.evaluate('''()=>{const el=document.activeElement;if(el && el.closest('.tooltip-trigger'))el.blur()}''')
     p.evaluate('document.fonts.ready')
     wait(90 if ARGS.dry else 620)
@@ -204,12 +204,15 @@ def learner():
     capture('link')
     text_button('添加所选页');picker.select_option('');picker.evaluate('e=>e.blur()')
     L('.note-editor button[type=submit]').scroll_into_view_if_needed();capture('save')
-    text_button('保存笔记');click('.notes-workspace:visible .note-card-summary');L('.notes-workspace:visible .note-card .katex').wait_for()
+    text_button('保存笔记');L('.notes-workspace:visible .note-card-summary').first.wait_for();capture('listed');click('.notes-workspace:visible .note-card-summary');L('.notes-workspace:visible .note-card .katex').wait_for()
     capture('saved',{'card':'.notes-workspace:visible .note-card[open]'})
+    L('.note-card[open] [aria-label="加入复习中心"]').hover();wait(650);capture('calendar-tip')
     click('.note-card[open] [aria-label="加入复习中心"]');capture('join')
     L('input[name=reviewAt]').fill('2026-12-21T20:00');L('input[name=reviewAt]').evaluate('e=>e.blur()');capture('plan')
     text_button('确认加入');L('.notes-review-time:visible').wait_for();capture('joined')
-    fixed('20:02');click('.app-rail [aria-label="复习"]');L('.calendar-event').first.wait_for();capture('calendar',{'card':'.review-sidebar'})
+    click('.assistant-tabs button:has-text("复习")');wait(540);capture('sidebar')
+    L('#study-assistant .note-card-summary:visible').first.click();wait(350);capture('sidebar-open');print(L('#study-assistant').inner_text()[:600],flush=True)
+    fixed('20:02');text_button('查看复习中心 →');L('.calendar-event').first.wait_for();capture('calendar',{'card':'.review-sidebar'})
     click('.review-note-title');L('.review-preview .katex').first.wait_for();capture('read')
     fixed('20:08');text_button('完成本次复习');L('.review-feedback').wait_for();capture('done')
     click('.calendar-reviewed summary');capture('completed')

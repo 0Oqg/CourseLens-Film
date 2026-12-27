@@ -3,7 +3,7 @@
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "total": 7410,
+  "total": 8910,
   "background": "#081320",
   "shots": [
     {
@@ -553,10 +553,23 @@
       ]
     },
     {
-      "id": "read",
+      "id": "extract",
       "from": 3270,
+      "duration": 270,
+      "label": "15  遇到正文和公式，框起来。",
+      "props": {
+        "id": "extract"
+      },
+      "durationProp": "duration",
+      "cardId": "film-extract",
+      "cardName": "遇到正文和公式，框起来。",
+      "schema": []
+    },
+    {
+      "id": "read",
+      "from": 3540,
       "duration": 210,
-      "label": "15  我再读了一遍登录的过程。",
+      "label": "16  我再读了一遍登录的过程。",
       "props": {
         "id": "read"
       },
@@ -567,9 +580,9 @@
     },
     {
       "id": "request",
-      "from": 3480,
-      "duration": 270,
-      "label": "16  请把这次讨论，整理成笔记。",
+      "from": 3750,
+      "duration": 330,
+      "label": "17  请把这次讨论，整理成笔记。",
       "props": {
         "id": "request"
       },
@@ -580,9 +593,9 @@
     },
     {
       "id": "edit",
-      "from": 3750,
-      "duration": 240,
-      "label": "17  再写下，我自己的理解。",
+      "from": 4080,
+      "duration": 330,
+      "label": "18  再写下，我自己的理解。",
       "props": {
         "id": "edit"
       },
@@ -592,22 +605,9 @@
       "schema": []
     },
     {
-      "id": "extract",
-      "from": 3990,
-      "duration": 270,
-      "label": "18  遇到正文和公式，框起来。",
-      "props": {
-        "id": "extract"
-      },
-      "durationProp": "duration",
-      "cardId": "film-extract",
-      "cardName": "遇到正文和公式，框起来。",
-      "schema": []
-    },
-    {
       "id": "save",
-      "from": 4260,
-      "duration": 270,
+      "from": 4410,
+      "duration": 390,
       "label": "19  一条笔记，连起两页课件。",
       "props": {
         "id": "save"
@@ -618,10 +618,23 @@
       "schema": []
     },
     {
+      "id": "saved",
+      "from": 4800,
+      "duration": 210,
+      "label": "20  一条笔记，连着两页课件。",
+      "props": {
+        "id": "saved"
+      },
+      "durationProp": "duration",
+      "cardId": "film-saved",
+      "cardName": "一条笔记，连着两页课件。",
+      "schema": []
+    },
+    {
       "id": "plan",
-      "from": 4530,
-      "duration": 240,
-      "label": "20  留个时间，再看一次。",
+      "from": 5010,
+      "duration": 360,
+      "label": "21  留个时间，再看一次。",
       "props": {
         "id": "plan"
       },
@@ -631,10 +644,23 @@
       "schema": []
     },
     {
-      "id": "calendar",
-      "from": 4770,
+      "id": "sidebar",
+      "from": 5370,
       "duration": 300,
-      "label": "21  每门课，都在同一本日历里。",
+      "label": "22  翻到这一页，就能复习。",
+      "props": {
+        "id": "sidebar"
+      },
+      "durationProp": "duration",
+      "cardId": "film-sidebar",
+      "cardName": "翻到这一页，就能复习。",
+      "schema": []
+    },
+    {
+      "id": "calendar",
+      "from": 5670,
+      "duration": 480,
+      "label": "23  每门课，都在同一本日历里。",
       "props": {
         "id": "calendar"
       },
@@ -644,10 +670,23 @@
       "schema": []
     },
     {
-      "id": "quiz",
-      "from": 5070,
+      "id": "again",
+      "from": 6150,
       "duration": 300,
-      "label": "22  合上笔记，试试自己。",
+      "label": "24  下一次，用这条笔记考考自己。",
+      "props": {
+        "id": "again"
+      },
+      "durationProp": "duration",
+      "cardId": "film-again",
+      "cardName": "下一次，用这条笔记考考自己。",
+      "schema": []
+    },
+    {
+      "id": "quiz",
+      "from": 6450,
+      "duration": 420,
+      "label": "25  合上笔记，试试自己。",
       "props": {
         "id": "quiz"
       },
@@ -658,9 +697,9 @@
     },
     {
       "id": "answer",
-      "from": 5370,
+      "from": 6870,
       "duration": 360,
-      "label": "23  这一次，自己答。",
+      "label": "26  这一次，自己答。",
       "props": {
         "id": "answer"
       },
@@ -671,9 +710,9 @@
     },
     {
       "id": "grade",
-      "from": 5730,
+      "from": 7230,
       "duration": 240,
-      "label": "24  错在哪里？",
+      "label": "27  错在哪里？",
       "props": {
         "id": "grade"
       },
@@ -684,9 +723,9 @@
     },
     {
       "id": "return",
-      "from": 5970,
+      "from": 7470,
       "duration": 210,
-      "label": "25  签发令牌的，是安全组件。",
+      "label": "28  签发令牌的，是安全组件。",
       "props": {
         "id": "return"
       },
@@ -697,9 +736,9 @@
     },
     {
       "id": "home",
-      "from": 6180,
+      "from": 7680,
       "duration": 210,
-      "label": "26  下次，接着这一页。",
+      "label": "29  下次，接着这一页。",
       "props": {
         "id": "home"
       },
@@ -710,9 +749,9 @@
     },
     {
       "id": "models",
-      "from": 6390,
+      "from": 7890,
       "duration": 240,
-      "label": "27  选用哪个模型，是否联网，都由你决定。",
+      "label": "30  选用哪个模型，是否联网，都由你决定。",
       "props": {
         "id": "models"
       },
@@ -723,9 +762,9 @@
     },
     {
       "id": "backup",
-      "from": 6630,
+      "from": 8130,
       "duration": 180,
-      "label": "28  学习记录，留在本机。",
+      "label": "31  学习记录，留在本机。",
       "props": {
         "id": "backup"
       },
@@ -736,9 +775,9 @@
     },
     {
       "id": "theme",
-      "from": 6810,
+      "from": 8310,
       "duration": 210,
-      "label": "29  从白天，到深夜。",
+      "label": "32  从白天，到深夜。",
       "props": {
         "id": "theme"
       },
@@ -749,9 +788,9 @@
     },
     {
       "id": "gather",
-      "from": 7020,
+      "from": 8520,
       "duration": 180,
-      "label": "30  工作台合影",
+      "label": "33  工作台合影",
       "props": {
         "id": "gather",
         "text": "CourseLens",
@@ -768,9 +807,9 @@
     },
     {
       "id": "brand",
-      "from": 7200,
+      "from": 8700,
       "duration": 210,
-      "label": "31  从读懂这一页，到掌握整门课。",
+      "label": "34  从读懂这一页，到掌握整门课。",
       "props": {
         "id": "brand",
         "text": "从读懂这一页，到掌握整门课。",
@@ -1299,7 +1338,7 @@
     },
     {
       "id": "caption-read",
-      "from": 3270,
+      "from": 3540,
       "duration": 210,
       "label": "对照讲义，再读一遍登录过程。",
       "props": {
@@ -1365,140 +1404,8 @@
       "durationProp": "duration"
     },
     {
-      "id": "caption-request",
-      "from": 3480,
-      "duration": 270,
-      "label": "把这两页，整理成一份复习笔记。",
-      "props": {
-        "text": "把这两页，\n整理成一份\n*复习笔记。*",
-        "size": 76,
-        "x": 105,
-        "y": 375,
-        "width": 700,
-        "color": "#172839",
-        "accent": "#275b91",
-        "scene": "request"
-      },
-      "schema": [
-        {
-          "type": "textarea",
-          "key": "text",
-          "label": "文案",
-          "default": "把这两页，\n整理成一份\n*复习笔记。*"
-        },
-        {
-          "type": "color",
-          "key": "color",
-          "label": "文字",
-          "default": "#172839"
-        },
-        {
-          "type": "color",
-          "key": "accent",
-          "label": "强调色",
-          "default": "#275b91"
-        },
-        {
-          "type": "number",
-          "key": "size",
-          "label": "字号",
-          "min": 24,
-          "max": 190,
-          "step": 1,
-          "default": 76
-        },
-        {
-          "type": "number",
-          "key": "x",
-          "label": "横向位置",
-          "min": -500,
-          "max": 1900,
-          "step": 1,
-          "default": 105
-        },
-        {
-          "type": "number",
-          "key": "y",
-          "label": "纵向位置",
-          "min": 0,
-          "max": 1060,
-          "step": 1,
-          "default": 375
-        }
-      ],
-      "cardId": "film-words",
-      "cardName": "旁题",
-      "durationProp": "duration"
-    },
-    {
-      "id": "caption-edit",
-      "from": 3750,
-      "duration": 240,
-      "label": "再写下，我的理解。",
-      "props": {
-        "text": "再写下，\n*我的理解。*",
-        "size": 79,
-        "x": 1310,
-        "y": 411,
-        "width": 700,
-        "color": "#172839",
-        "accent": "#275b91",
-        "scene": "edit"
-      },
-      "schema": [
-        {
-          "type": "textarea",
-          "key": "text",
-          "label": "文案",
-          "default": "再写下，\n*我的理解。*"
-        },
-        {
-          "type": "color",
-          "key": "color",
-          "label": "文字",
-          "default": "#172839"
-        },
-        {
-          "type": "color",
-          "key": "accent",
-          "label": "强调色",
-          "default": "#275b91"
-        },
-        {
-          "type": "number",
-          "key": "size",
-          "label": "字号",
-          "min": 24,
-          "max": 190,
-          "step": 1,
-          "default": 79
-        },
-        {
-          "type": "number",
-          "key": "x",
-          "label": "横向位置",
-          "min": -500,
-          "max": 1900,
-          "step": 1,
-          "default": 1310
-        },
-        {
-          "type": "number",
-          "key": "y",
-          "label": "纵向位置",
-          "min": 0,
-          "max": 1060,
-          "step": 1,
-          "default": 411
-        }
-      ],
-      "cardId": "film-words",
-      "cardName": "旁题",
-      "durationProp": "duration"
-    },
-    {
       "id": "caption-extract",
-      "from": 3990,
+      "from": 3270,
       "duration": 270,
       "label": "正文和公式，框起来。",
       "props": {
@@ -1563,27 +1470,26 @@
       "durationProp": "duration"
     },
     {
-      "id": "caption-save",
-      "from": 4260,
-      "duration": 270,
-      "label": "附件和关联页，一起保存。",
+      "id": "caption-request",
+      "from": 3750,
+      "duration": 330,
+      "label": "请助教把讨论整理成草稿。",
       "props": {
-        "text": "附件和关联页，*一起保存。*",
+        "text": "请助教把讨论\n整理成*草稿。*",
         "size": 73,
-        "x": 0,
-        "y": 60,
-        "width": 1920,
-        "align": "center",
+        "x": 105,
+        "y": 419,
+        "width": 700,
         "color": "#172839",
         "accent": "#275b91",
-        "scene": "save"
+        "scene": "request"
       },
       "schema": [
         {
           "type": "textarea",
           "key": "text",
           "label": "文案",
-          "default": "附件和关联页，*一起保存。*"
+          "default": "请助教把讨论\n整理成*草稿。*"
         },
         {
           "type": "color",
@@ -1605,72 +1511,6 @@
           "max": 190,
           "step": 1,
           "default": 73
-        },
-        {
-          "type": "number",
-          "key": "x",
-          "label": "横向位置",
-          "min": -500,
-          "max": 1900,
-          "step": 1,
-          "default": 0
-        },
-        {
-          "type": "number",
-          "key": "y",
-          "label": "纵向位置",
-          "min": 0,
-          "max": 1060,
-          "step": 1,
-          "default": 60
-        }
-      ],
-      "cardId": "film-words",
-      "cardName": "旁题",
-      "durationProp": "duration"
-    },
-    {
-      "id": "caption-plan",
-      "from": 4530,
-      "duration": 240,
-      "label": "留个时间，再看一次。",
-      "props": {
-        "text": "留个时间，\n*再看一次。*",
-        "size": 78,
-        "x": 105,
-        "y": 424,
-        "width": 700,
-        "color": "#172839",
-        "accent": "#275b91",
-        "scene": "plan"
-      },
-      "schema": [
-        {
-          "type": "textarea",
-          "key": "text",
-          "label": "文案",
-          "default": "留个时间，\n*再看一次。*"
-        },
-        {
-          "type": "color",
-          "key": "color",
-          "label": "文字",
-          "default": "#172839"
-        },
-        {
-          "type": "color",
-          "key": "accent",
-          "label": "强调色",
-          "default": "#275b91"
-        },
-        {
-          "type": "number",
-          "key": "size",
-          "label": "字号",
-          "min": 24,
-          "max": 190,
-          "step": 1,
-          "default": 78
         },
         {
           "type": "number",
@@ -1688,7 +1528,7 @@
           "min": 0,
           "max": 1060,
           "step": 1,
-          "default": 424
+          "default": 419
         }
       ],
       "cardId": "film-words",
@@ -1696,27 +1536,26 @@
       "durationProp": "duration"
     },
     {
-      "id": "caption-calendar",
-      "from": 4770,
-      "duration": 300,
-      "label": "每门课，都在同一本日历里。",
+      "id": "caption-edit",
+      "from": 4080,
+      "duration": 330,
+      "label": "再写下自己的记法。",
       "props": {
-        "text": "每门课，*都在同一本日历里。*",
-        "size": 73,
-        "x": 0,
-        "y": 77,
-        "width": 1920,
-        "align": "center",
+        "text": "再写下\n*自己的记法。*",
+        "size": 77,
+        "x": 105,
+        "y": 425,
+        "width": 700,
         "color": "#172839",
         "accent": "#275b91",
-        "scene": "calendar"
+        "scene": "edit"
       },
       "schema": [
         {
           "type": "textarea",
           "key": "text",
           "label": "文案",
-          "default": "每门课，*都在同一本日历里。*"
+          "default": "再写下\n*自己的记法。*"
         },
         {
           "type": "color",
@@ -1737,7 +1576,338 @@
           "min": 24,
           "max": 190,
           "step": 1,
-          "default": 73
+          "default": 77
+        },
+        {
+          "type": "number",
+          "key": "x",
+          "label": "横向位置",
+          "min": -500,
+          "max": 1900,
+          "step": 1,
+          "default": 105
+        },
+        {
+          "type": "number",
+          "key": "y",
+          "label": "纵向位置",
+          "min": 0,
+          "max": 1060,
+          "step": 1,
+          "default": 425
+        }
+      ],
+      "cardId": "film-words",
+      "cardName": "旁题",
+      "durationProp": "duration"
+    },
+    {
+      "id": "caption-save",
+      "from": 4410,
+      "duration": 390,
+      "label": "把两页课件，连在一起。",
+      "props": {
+        "text": "把两页课件，\n连在*一起。*",
+        "size": 75,
+        "x": 105,
+        "y": 423,
+        "width": 700,
+        "color": "#172839",
+        "accent": "#275b91",
+        "scene": "save"
+      },
+      "schema": [
+        {
+          "type": "textarea",
+          "key": "text",
+          "label": "文案",
+          "default": "把两页课件，\n连在*一起。*"
+        },
+        {
+          "type": "color",
+          "key": "color",
+          "label": "文字",
+          "default": "#172839"
+        },
+        {
+          "type": "color",
+          "key": "accent",
+          "label": "强调色",
+          "default": "#275b91"
+        },
+        {
+          "type": "number",
+          "key": "size",
+          "label": "字号",
+          "min": 24,
+          "max": 190,
+          "step": 1,
+          "default": 75
+        },
+        {
+          "type": "number",
+          "key": "x",
+          "label": "横向位置",
+          "min": -500,
+          "max": 1900,
+          "step": 1,
+          "default": 105
+        },
+        {
+          "type": "number",
+          "key": "y",
+          "label": "纵向位置",
+          "min": 0,
+          "max": 1060,
+          "step": 1,
+          "default": 423
+        }
+      ],
+      "cardId": "film-words",
+      "cardName": "旁题",
+      "durationProp": "duration"
+    },
+    {
+      "id": "caption-saved",
+      "from": 4800,
+      "duration": 210,
+      "label": "我的笔记，就在原页旁。",
+      "props": {
+        "text": "我的笔记，\n就在*原页旁。*",
+        "size": 75,
+        "x": 105,
+        "y": 420,
+        "width": 700,
+        "color": "#172839",
+        "accent": "#275b91",
+        "scene": "saved"
+      },
+      "schema": [
+        {
+          "type": "textarea",
+          "key": "text",
+          "label": "文案",
+          "default": "我的笔记，\n就在*原页旁。*"
+        },
+        {
+          "type": "color",
+          "key": "color",
+          "label": "文字",
+          "default": "#172839"
+        },
+        {
+          "type": "color",
+          "key": "accent",
+          "label": "强调色",
+          "default": "#275b91"
+        },
+        {
+          "type": "number",
+          "key": "size",
+          "label": "字号",
+          "min": 24,
+          "max": 190,
+          "step": 1,
+          "default": 75
+        },
+        {
+          "type": "number",
+          "key": "x",
+          "label": "横向位置",
+          "min": -500,
+          "max": 1900,
+          "step": 1,
+          "default": 105
+        },
+        {
+          "type": "number",
+          "key": "y",
+          "label": "纵向位置",
+          "min": 0,
+          "max": 1060,
+          "step": 1,
+          "default": 420
+        }
+      ],
+      "cardId": "film-words",
+      "cardName": "旁题",
+      "durationProp": "duration"
+    },
+    {
+      "id": "caption-plan",
+      "from": 5010,
+      "duration": 360,
+      "label": "今晚八点，再看一遍。",
+      "props": {
+        "text": "今晚八点，\n*再看一遍。*",
+        "size": 77,
+        "x": 105,
+        "y": 420,
+        "width": 700,
+        "color": "#172839",
+        "accent": "#275b91",
+        "scene": "plan"
+      },
+      "schema": [
+        {
+          "type": "textarea",
+          "key": "text",
+          "label": "文案",
+          "default": "今晚八点，\n*再看一遍。*"
+        },
+        {
+          "type": "color",
+          "key": "color",
+          "label": "文字",
+          "default": "#172839"
+        },
+        {
+          "type": "color",
+          "key": "accent",
+          "label": "强调色",
+          "default": "#275b91"
+        },
+        {
+          "type": "number",
+          "key": "size",
+          "label": "字号",
+          "min": 24,
+          "max": 190,
+          "step": 1,
+          "default": 77
+        },
+        {
+          "type": "number",
+          "key": "x",
+          "label": "横向位置",
+          "min": -500,
+          "max": 1900,
+          "step": 1,
+          "default": 105
+        },
+        {
+          "type": "number",
+          "key": "y",
+          "label": "纵向位置",
+          "min": 0,
+          "max": 1060,
+          "step": 1,
+          "default": 420
+        }
+      ],
+      "cardId": "film-words",
+      "cardName": "旁题",
+      "durationProp": "duration"
+    },
+    {
+      "id": "caption-sidebar",
+      "from": 5370,
+      "duration": 300,
+      "label": "回到这一页，就能复习。",
+      "props": {
+        "text": "回到这一页，\n就能*复习。*",
+        "size": 75,
+        "x": 105,
+        "y": 420,
+        "width": 700,
+        "color": "#172839",
+        "accent": "#275b91",
+        "scene": "sidebar"
+      },
+      "schema": [
+        {
+          "type": "textarea",
+          "key": "text",
+          "label": "文案",
+          "default": "回到这一页，\n就能*复习。*"
+        },
+        {
+          "type": "color",
+          "key": "color",
+          "label": "文字",
+          "default": "#172839"
+        },
+        {
+          "type": "color",
+          "key": "accent",
+          "label": "强调色",
+          "default": "#275b91"
+        },
+        {
+          "type": "number",
+          "key": "size",
+          "label": "字号",
+          "min": 24,
+          "max": 190,
+          "step": 1,
+          "default": 75
+        },
+        {
+          "type": "number",
+          "key": "x",
+          "label": "横向位置",
+          "min": -500,
+          "max": 1900,
+          "step": 1,
+          "default": 105
+        },
+        {
+          "type": "number",
+          "key": "y",
+          "label": "纵向位置",
+          "min": 0,
+          "max": 1060,
+          "step": 1,
+          "default": 420
+        }
+      ],
+      "cardId": "film-words",
+      "cardName": "旁题",
+      "durationProp": "duration"
+    },
+    {
+      "id": "caption-calendar",
+      "from": 5670,
+      "duration": 480,
+      "label": "到了八点，日历里也有这条笔记。",
+      "props": {
+        "text": "到了八点，*日历里也有这条笔记。*",
+        "size": 69,
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "align": "center",
+        "color": "#172839",
+        "accent": "#275b91",
+        "scene": "calendar"
+      },
+      "schema": [
+        {
+          "type": "textarea",
+          "key": "text",
+          "label": "文案",
+          "default": "到了八点，*日历里也有这条笔记。*"
+        },
+        {
+          "type": "color",
+          "key": "color",
+          "label": "文字",
+          "default": "#172839"
+        },
+        {
+          "type": "color",
+          "key": "accent",
+          "label": "强调色",
+          "default": "#275b91"
+        },
+        {
+          "type": "number",
+          "key": "size",
+          "label": "字号",
+          "min": 24,
+          "max": 190,
+          "step": 1,
+          "default": 69
         },
         {
           "type": "number",
@@ -1755,7 +1925,7 @@
           "min": 0,
           "max": 1060,
           "step": 1,
-          "default": 77
+          "default": 65
         }
       ],
       "cardId": "film-words",
@@ -1763,26 +1933,27 @@
       "durationProp": "duration"
     },
     {
-      "id": "caption-quiz",
-      "from": 5070,
+      "id": "caption-again",
+      "from": 6150,
       "duration": 300,
-      "label": "合上笔记。试试自己。",
+      "label": "这条笔记，还能用来出题。",
       "props": {
-        "text": "合上笔记。\n*试试自己。*",
-        "size": 86,
-        "x": 139,
-        "y": 417,
-        "width": 700,
+        "text": "这条笔记，还能*用来出题。*",
+        "size": 72,
+        "x": 0,
+        "y": 64,
+        "width": 1920,
+        "align": "center",
         "color": "#172839",
         "accent": "#275b91",
-        "scene": "quiz"
+        "scene": "again"
       },
       "schema": [
         {
           "type": "textarea",
           "key": "text",
           "label": "文案",
-          "default": "合上笔记。\n*试试自己。*"
+          "default": "这条笔记，还能*用来出题。*"
         },
         {
           "type": "color",
@@ -1803,7 +1974,7 @@
           "min": 24,
           "max": 190,
           "step": 1,
-          "default": 86
+          "default": 72
         },
         {
           "type": "number",
@@ -1812,7 +1983,73 @@
           "min": -500,
           "max": 1900,
           "step": 1,
-          "default": 139
+          "default": 0
+        },
+        {
+          "type": "number",
+          "key": "y",
+          "label": "纵向位置",
+          "min": 0,
+          "max": 1060,
+          "step": 1,
+          "default": 64
+        }
+      ],
+      "cardId": "film-words",
+      "cardName": "旁题",
+      "durationProp": "duration"
+    },
+    {
+      "id": "caption-quiz",
+      "from": 6450,
+      "duration": 420,
+      "label": "再带上另一条笔记。",
+      "props": {
+        "text": "再带上\n*另一条笔记。*",
+        "size": 82,
+        "x": 125,
+        "y": 417,
+        "width": 700,
+        "color": "#172839",
+        "accent": "#275b91",
+        "scene": "quiz"
+      },
+      "schema": [
+        {
+          "type": "textarea",
+          "key": "text",
+          "label": "文案",
+          "default": "再带上\n*另一条笔记。*"
+        },
+        {
+          "type": "color",
+          "key": "color",
+          "label": "文字",
+          "default": "#172839"
+        },
+        {
+          "type": "color",
+          "key": "accent",
+          "label": "强调色",
+          "default": "#275b91"
+        },
+        {
+          "type": "number",
+          "key": "size",
+          "label": "字号",
+          "min": 24,
+          "max": 190,
+          "step": 1,
+          "default": 82
+        },
+        {
+          "type": "number",
+          "key": "x",
+          "label": "横向位置",
+          "min": -500,
+          "max": 1900,
+          "step": 1,
+          "default": 125
         },
         {
           "type": "number",
@@ -1830,7 +2067,7 @@
     },
     {
       "id": "caption-answer",
-      "from": 5370,
+      "from": 6870,
       "duration": 360,
       "label": "这一次，自己答。",
       "props": {
@@ -1897,7 +2134,7 @@
     },
     {
       "id": "caption-grade",
-      "from": 5730,
+      "from": 7230,
       "duration": 240,
       "label": "错在哪里？",
       "props": {
@@ -1964,7 +2201,7 @@
     },
     {
       "id": "caption-return",
-      "from": 5970,
+      "from": 7470,
       "duration": 210,
       "label": "原来，签发令牌的是安全组件。",
       "props": {
@@ -2031,7 +2268,7 @@
     },
     {
       "id": "caption-home",
-      "from": 6180,
+      "from": 7680,
       "duration": 210,
       "label": "下次，接着这一页。",
       "props": {
@@ -2098,7 +2335,7 @@
     },
     {
       "id": "caption-models",
-      "from": 6390,
+      "from": 7890,
       "duration": 240,
       "label": "用哪个模型，是否联网，都由你决定。",
       "props": {
@@ -2165,7 +2402,7 @@
     },
     {
       "id": "caption-backup",
-      "from": 6630,
+      "from": 8130,
       "duration": 180,
       "label": "学习记录，留在本机。",
       "props": {
@@ -2232,7 +2469,7 @@
     },
     {
       "id": "caption-theme",
-      "from": 6810,
+      "from": 8310,
       "duration": 210,
       "label": "从白天，到深夜。",
       "props": {
@@ -2435,7 +2672,7 @@
     {
       "id": "veil-read",
       "label": "光影过渡",
-      "from": 3257,
+      "from": 3527,
       "duration": 26,
       "props": {
         "color": "#f6f7f9"
@@ -2454,7 +2691,7 @@
     {
       "id": "veil-extract",
       "label": "光影过渡",
-      "from": 3982,
+      "from": 3262,
       "duration": 16,
       "props": {
         "color": "#f6f7f9"
@@ -2471,9 +2708,9 @@
       ]
     },
     {
-      "id": "veil-save",
+      "id": "veil-request",
       "label": "光影过渡",
-      "from": 4252,
+      "from": 3742,
       "duration": 16,
       "props": {
         "color": "#f6f7f9"
@@ -2492,7 +2729,7 @@
     {
       "id": "veil-quiz",
       "label": "光影过渡",
-      "from": 5062,
+      "from": 6442,
       "duration": 16,
       "props": {
         "color": "#f6f7f9"
@@ -2511,7 +2748,7 @@
     {
       "id": "veil-home",
       "label": "光影过渡",
-      "from": 6167,
+      "from": 7667,
       "duration": 26,
       "props": {
         "color": "#f6f7f9"
@@ -2530,7 +2767,7 @@
     {
       "id": "veil-gather",
       "label": "光影过渡",
-      "from": 7007,
+      "from": 8507,
       "duration": 26,
       "props": {
         "color": "#0a1b2d"
@@ -2549,7 +2786,7 @@
     {
       "id": "veil-brand",
       "label": "光影过渡",
-      "from": 7192,
+      "from": 8692,
       "duration": 16,
       "props": {
         "color": "#0a1b2d"
@@ -2712,43 +2949,7 @@
       "at": 105
     },
     {
-      "from": 3564,
-      "duration": 8,
-      "src": "audio/foley/click.wav",
-      "volume": 0.4902,
-      "label": "轻触",
-      "shot": "request",
-      "at": 90
-    },
-    {
-      "from": 3620,
-      "duration": 11,
-      "src": "audio/foley/click2.wav",
-      "volume": 0.259,
-      "label": "轻触",
-      "shot": "request",
-      "at": 143
-    },
-    {
-      "from": 3737,
-      "duration": 8,
-      "src": "audio/foley/click.wav",
-      "volume": 0.583,
-      "label": "轻触",
-      "shot": "request",
-      "at": 263
-    },
-    {
-      "from": 3885,
-      "duration": 11,
-      "src": "audio/foley/click2.wav",
-      "volume": 0.259,
-      "label": "轻触",
-      "shot": "edit",
-      "at": 138
-    },
-    {
-      "from": 4055,
+      "from": 3335,
       "duration": 8,
       "src": "audio/foley/click.wav",
       "volume": 0.4902,
@@ -2757,187 +2958,295 @@
       "at": 71
     },
     {
-      "from": 4192,
+      "from": 3472,
       "duration": 11,
       "src": "audio/foley/click2.wav",
-      "volume": 0.308,
+      "volume": 0.259,
       "label": "轻触",
       "shot": "extract",
       "at": 205
     },
     {
-      "from": 4286,
-      "duration": 8,
-      "src": "audio/foley/click.wav",
-      "volume": 0.4902,
-      "label": "轻触",
-      "shot": "save",
-      "at": 32
-    },
-    {
-      "from": 4337,
-      "duration": 11,
-      "src": "audio/foley/click2.wav",
-      "volume": 0.259,
-      "label": "轻触",
-      "shot": "save",
-      "at": 80
-    },
-    {
-      "from": 4365,
+      "from": 3834,
       "duration": 8,
       "src": "audio/foley/click.wav",
       "volume": 0.583,
       "label": "轻触",
-      "shot": "save",
-      "at": 111
+      "shot": "request",
+      "at": 90
     },
     {
-      "from": 4410,
+      "from": 3910,
       "duration": 11,
       "src": "audio/foley/click2.wav",
       "volume": 0.259,
       "label": "轻触",
-      "shot": "save",
-      "at": 153
-    },
-    {
-      "from": 4454,
-      "duration": 8,
-      "src": "audio/foley/click.wav",
-      "volume": 0.4902,
-      "label": "轻触",
-      "shot": "save",
-      "at": 200
-    },
-    {
-      "from": 4565,
-      "duration": 11,
-      "src": "audio/foley/click2.wav",
-      "volume": 0.308,
-      "label": "轻触",
-      "shot": "plan",
-      "at": 38
-    },
-    {
-      "from": 4621,
-      "duration": 8,
-      "src": "audio/foley/click.wav",
-      "volume": 0.4902,
-      "label": "轻触",
-      "shot": "plan",
-      "at": 97
-    },
-    {
-      "from": 4690,
-      "duration": 11,
-      "src": "audio/foley/click2.wav",
-      "volume": 0.259,
-      "label": "轻触",
-      "shot": "plan",
+      "shot": "request",
       "at": 163
     },
     {
-      "from": 4869,
-      "duration": 8,
-      "src": "audio/foley/click.wav",
-      "volume": 0.583,
-      "label": "轻触",
-      "shot": "calendar",
-      "at": 105
-    },
-    {
-      "from": 4963,
-      "duration": 11,
-      "src": "audio/foley/click2.wav",
-      "volume": 0.259,
-      "label": "轻触",
-      "shot": "calendar",
-      "at": 196
-    },
-    {
-      "from": 5000,
+      "from": 4065,
       "duration": 8,
       "src": "audio/foley/click.wav",
       "volume": 0.4902,
       "label": "轻触",
-      "shot": "calendar",
-      "at": 236
+      "shot": "request",
+      "at": 321
     },
     {
-      "from": 5105,
+      "from": 4255,
       "duration": 11,
       "src": "audio/foley/click2.wav",
       "volume": 0.308,
       "label": "轻触",
-      "shot": "quiz",
-      "at": 38
+      "shot": "edit",
+      "at": 178
     },
     {
-      "from": 5129,
+      "from": 4383,
       "duration": 8,
       "src": "audio/foley/click.wav",
       "volume": 0.4902,
       "label": "轻触",
-      "shot": "quiz",
-      "at": 65
+      "shot": "edit",
+      "at": 309
     },
     {
-      "from": 5183,
+      "from": 4456,
       "duration": 11,
       "src": "audio/foley/click2.wav",
       "volume": 0.259,
       "label": "轻触",
-      "shot": "quiz",
+      "shot": "save",
+      "at": 49
+    },
+    {
+      "from": 4520,
+      "duration": 8,
+      "src": "audio/foley/click.wav",
+      "volume": 0.583,
+      "label": "轻触",
+      "shot": "save",
       "at": 116
     },
     {
-      "from": 5216,
+      "from": 4583,
+      "duration": 11,
+      "src": "audio/foley/click2.wav",
+      "volume": 0.259,
+      "label": "轻触",
+      "shot": "save",
+      "at": 176
+    },
+    {
+      "from": 4640,
+      "duration": 8,
+      "src": "audio/foley/click.wav",
+      "volume": 0.4902,
+      "label": "轻触",
+      "shot": "save",
+      "at": 236
+    },
+    {
+      "from": 4741,
+      "duration": 11,
+      "src": "audio/foley/click2.wav",
+      "volume": 0.308,
+      "label": "轻触",
+      "shot": "save",
+      "at": 334
+    },
+    {
+      "from": 4846,
+      "duration": 8,
+      "src": "audio/foley/click.wav",
+      "volume": 0.4902,
+      "label": "轻触",
+      "shot": "saved",
+      "at": 52
+    },
+    {
+      "from": 5088,
+      "duration": 11,
+      "src": "audio/foley/click2.wav",
+      "volume": 0.259,
+      "label": "轻触",
+      "shot": "plan",
+      "at": 81
+    },
+    {
+      "from": 5174,
       "duration": 8,
       "src": "audio/foley/click.wav",
       "volume": 0.583,
       "label": "轻触",
-      "shot": "quiz",
-      "at": 152
+      "shot": "plan",
+      "at": 170
     },
     {
-      "from": 5267,
+      "from": 5264,
+      "duration": 11,
+      "src": "audio/foley/click2.wav",
+      "volume": 0.259,
+      "label": "轻触",
+      "shot": "plan",
+      "at": 257
+    },
+    {
+      "from": 5431,
+      "duration": 8,
+      "src": "audio/foley/click.wav",
+      "volume": 0.4902,
+      "label": "轻触",
+      "shot": "sidebar",
+      "at": 67
+    },
+    {
+      "from": 5502,
+      "duration": 11,
+      "src": "audio/foley/click2.wav",
+      "volume": 0.308,
+      "label": "轻触",
+      "shot": "sidebar",
+      "at": 135
+    },
+    {
+      "from": 5659,
+      "duration": 8,
+      "src": "audio/foley/click.wav",
+      "volume": 0.4902,
+      "label": "轻触",
+      "shot": "sidebar",
+      "at": 295
+    },
+    {
+      "from": 5865,
+      "duration": 11,
+      "src": "audio/foley/click2.wav",
+      "volume": 0.259,
+      "label": "轻触",
+      "shot": "calendar",
+      "at": 198
+    },
+    {
+      "from": 5996,
+      "duration": 8,
+      "src": "audio/foley/click.wav",
+      "volume": 0.583,
+      "label": "轻触",
+      "shot": "calendar",
+      "at": 332
+    },
+    {
+      "from": 6067,
+      "duration": 11,
+      "src": "audio/foley/click2.wav",
+      "volume": 0.259,
+      "label": "轻触",
+      "shot": "calendar",
+      "at": 400
+    },
+    {
+      "from": 6197,
+      "duration": 8,
+      "src": "audio/foley/click.wav",
+      "volume": 0.4902,
+      "label": "轻触",
+      "shot": "again",
+      "at": 53
+    },
+    {
+      "from": 6293,
+      "duration": 11,
+      "src": "audio/foley/click2.wav",
+      "volume": 0.308,
+      "label": "轻触",
+      "shot": "again",
+      "at": 146
+    },
+    {
+      "from": 6439,
+      "duration": 8,
+      "src": "audio/foley/click.wav",
+      "volume": 0.4902,
+      "label": "轻触",
+      "shot": "again",
+      "at": 295
+    },
+    {
+      "from": 6510,
       "duration": 11,
       "src": "audio/foley/click2.wav",
       "volume": 0.259,
       "label": "轻触",
       "shot": "quiz",
-      "at": 200
+      "at": 63
     },
     {
-      "from": 5335,
+      "from": 6556,
+      "duration": 8,
+      "src": "audio/foley/click.wav",
+      "volume": 0.583,
+      "label": "轻触",
+      "shot": "quiz",
+      "at": 112
+    },
+    {
+      "from": 6623,
+      "duration": 11,
+      "src": "audio/foley/click2.wav",
+      "volume": 0.259,
+      "label": "轻触",
+      "shot": "quiz",
+      "at": 176
+    },
+    {
+      "from": 6685,
       "duration": 8,
       "src": "audio/foley/click.wav",
       "volume": 0.4902,
       "label": "轻触",
       "shot": "quiz",
-      "at": 271
+      "at": 241
     },
     {
-      "from": 5496,
+      "from": 6752,
       "duration": 11,
       "src": "audio/foley/click2.wav",
       "volume": 0.308,
+      "label": "轻触",
+      "shot": "quiz",
+      "at": 305
+    },
+    {
+      "from": 6831,
+      "duration": 8,
+      "src": "audio/foley/click.wav",
+      "volume": 0.4902,
+      "label": "轻触",
+      "shot": "quiz",
+      "at": 387
+    },
+    {
+      "from": 6996,
+      "duration": 11,
+      "src": "audio/foley/click2.wav",
+      "volume": 0.259,
       "label": "轻触",
       "shot": "answer",
       "at": 129
     },
     {
-      "from": 5650,
+      "from": 7150,
       "duration": 8,
       "src": "audio/foley/click.wav",
-      "volume": 0.4902,
+      "volume": 0.583,
       "label": "轻触",
       "shot": "answer",
       "at": 286
     },
     {
-      "from": 5767,
+      "from": 7267,
       "duration": 11,
       "src": "audio/foley/click2.wav",
       "volume": 0.259,
@@ -2946,19 +3255,19 @@
       "at": 40
     },
     {
-      "from": 6018,
+      "from": 7518,
       "duration": 8,
       "src": "audio/foley/click.wav",
-      "volume": 0.583,
+      "volume": 0.4902,
       "label": "轻触",
       "shot": "return",
       "at": 54
     },
     {
-      "from": 6878,
+      "from": 8378,
       "duration": 11,
       "src": "audio/foley/click2.wav",
-      "volume": 0.259,
+      "volume": 0.308,
       "label": "轻触",
       "shot": "theme",
       "at": 71
@@ -3099,7 +3408,7 @@
       "at": 140
     },
     {
-      "from": 3380,
+      "from": 3650,
       "duration": 34,
       "src": "audio/foley/page.wav",
       "volume": 0.306,
@@ -3108,7 +3417,7 @@
       "at": 139
     },
     {
-      "from": 3500,
+      "from": 3770,
       "duration": 46,
       "src": "audio/foley/keys.wav",
       "volume": 0.6375,
@@ -3117,25 +3426,25 @@
       "at": 23
     },
     {
-      "from": 3659,
+      "from": 3959,
       "duration": 7,
       "src": "audio/foley/air.wav",
       "volume": 0.366,
       "label": "草稿",
       "shot": "request",
-      "at": 181
+      "at": 211
     },
     {
-      "from": 3801,
+      "from": 4166,
       "duration": 46,
       "src": "audio/foley/keys.wav",
       "volume": 0.459,
       "label": "补写理解",
       "shot": "edit",
-      "at": 54
+      "at": 89
     },
     {
-      "from": 4021,
+      "from": 3301,
       "duration": 10,
       "src": "audio/foley/pencil.wav",
       "volume": 0.2247,
@@ -3144,7 +3453,7 @@
       "at": 39
     },
     {
-      "from": 4151,
+      "from": 3431,
       "duration": 10,
       "src": "audio/foley/pencil.wav",
       "volume": 0.1891,
@@ -3153,25 +3462,25 @@
       "at": 169
     },
     {
-      "from": 4464,
+      "from": 4750,
       "duration": 72,
       "src": "audio/foley/paper.wav",
       "volume": 0.3623,
       "label": "保存笔记",
       "shot": "save",
-      "at": 216
+      "at": 352
     },
     {
-      "from": 4905,
+      "from": 5883,
       "duration": 7,
       "src": "audio/foley/air.wav",
       "volume": 0.3355,
       "label": "复习笔记",
       "shot": "calendar",
-      "at": 137
+      "at": 215
     },
     {
-      "from": 5553,
+      "from": 7053,
       "duration": 72,
       "src": "audio/foley/paper.wav",
       "volume": 0.345,
@@ -3180,7 +3489,7 @@
       "at": 195
     },
     {
-      "from": 5801,
+      "from": 7301,
       "duration": 53,
       "src": "audio/foley/hit.wav",
       "volume": 0.0762,
@@ -3189,7 +3498,7 @@
       "at": 78
     },
     {
-      "from": 6067,
+      "from": 7567,
       "duration": 7,
       "src": "audio/foley/air.wav",
       "volume": 0.4575,
@@ -3198,7 +3507,7 @@
       "at": 99
     },
     {
-      "from": 6304,
+      "from": 7804,
       "duration": 72,
       "src": "audio/foley/paper.wav",
       "volume": 0.276,
@@ -3207,7 +3516,7 @@
       "at": 136
     },
     {
-      "from": 6527,
+      "from": 8027,
       "duration": 11,
       "src": "audio/foley/click2.wav",
       "volume": 0.259,
@@ -3216,7 +3525,7 @@
       "at": 140
     },
     {
-      "from": 6949,
+      "from": 8449,
       "duration": 7,
       "src": "audio/foley/air.wav",
       "volume": 0.5185,
@@ -3225,7 +3534,7 @@
       "at": 141
     },
     {
-      "from": 7051,
+      "from": 8551,
       "duration": 72,
       "src": "audio/foley/paper.wav",
       "volume": 0.4313,
@@ -3234,7 +3543,7 @@
       "at": 43
     },
     {
-      "from": 7147,
+      "from": 8647,
       "duration": 53,
       "src": "audio/foley/hit.wav",
       "volume": 0.136,
@@ -3243,7 +3552,7 @@
       "at": 134
     },
     {
-      "from": 7158,
+      "from": 8658,
       "duration": 90,
       "src": "audio/foley/rise.wav",
       "volume": 0.2475,
@@ -3252,7 +3561,7 @@
       "at": 28
     },
     {
-      "from": 7230,
+      "from": 8730,
       "duration": 53,
       "src": "audio/foley/hit.wav",
       "volume": 0.2788,
@@ -3261,7 +3570,7 @@
       "at": 37
     },
     {
-      "from": 7296,
+      "from": 8796,
       "duration": 13,
       "src": "audio/foley/glass.wav",
       "volume": 0.1501,
@@ -3273,7 +3582,7 @@
   "bgm": [
     {
       "from": 0,
-      "duration": 7410,
+      "duration": 8910,
       "src": "audio/score.wav",
       "volume": 0.96,
       "label": "留一个问题"

@@ -2,13 +2,15 @@
 
 这是 CourseLens 的本地产品宣传片工程，使用 Remotion 和 video-shotcraft 制作。全片无旁白，以真实软件界面、真实课程课件、动态排版、原创配乐和拟音完成叙事。
 
-## 当前成片
+## 待渲染版本
+
+**请先读 [换机渲染交接](RENDER-HANDOFF.md)。仓库已有 MP4 和终检记录属于旧版，以下为新时间线的目标规格。**
 
 - 画面为 1920×1080，30 fps
 - 当前版本约 4 分 57 秒，新增了从笔记保存到复习中心再到自测的完整中间过程
-- out/CourseLens.mp4 是配乐与拟音版本
-- out/CourseLens-SFX.mp4 是纯拟音版本
-- out/qa/ 保存抽帧与检查结果
+- out/297s/CourseLens.mp4 是配乐与拟音版本
+- out/297s/CourseLens-SFX.mp4 是纯拟音版本
+- 请在 out/297s/ 另存本版检查结果
 
 ## 学习闭环镜头
 
@@ -26,11 +28,11 @@
 ## 编辑与渲染
 
 ~~~powershell
-npm ci
-node_modules/.bin/tsc.cmd --noEmit
-node scripts/render-stills-fast.mjs src/index.ts CourseLens out/qa/check 2940:note.png 3540:review.png 4140:quiz.png
-node_modules/.bin/remotion.cmd render build CourseLens out/CourseLens.mp4 --concurrency=2 --overwrite
-node_modules/.bin/remotion.cmd render build CourseLens out/CourseLens-SFX.mp4 --props=props-nobgm.json --concurrency=2 --overwrite
+git lfs pull
+node scripts/preflight.cjs
+npm.cmd ci
+npm.cmd run check
+npm.cmd run render:pair
 ~~~
 
 主要时间线在 src/timeline.json，镜头实现位于 src/Scenes.tsx，声音事件位于 src/Film.tsx。build/ 是渲染缓存，node_modules/ 是本地依赖，二者没有纳入仓库。
